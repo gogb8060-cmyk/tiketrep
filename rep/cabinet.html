@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSA · Личный кабинет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden]{display:none !important}
+.cab-top{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.78);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
+.cab-top-inner{display:flex;align-items:center;gap:14px}
+.cab-user{margin-left:auto;color:var(--muted);font:600 .85rem var(--font-body)}
+.auth-wrap{min-height:calc(100vh - 70px);display:grid;place-items:center;padding:40px 0}
+.auth-card{width:100%;max-width:430px;padding:34px;border-radius:24px}
+.auth-card h1{font:800 1.6rem/1.2 var(--font-display);margin-bottom:6px}
+.auth-sub{color:var(--muted);font-size:.85rem;margin-bottom:22px}
+.auth-card .field{margin-bottom:14px}
+.field-err2{color:var(--red);font-size:.78rem;min-height:18px;margin-bottom:10px}
+.auth-note{margin-top:18px;font-size:.75rem;color:#888;line-height:1.6;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}
+.auth-note a{color:var(--green)}
+.cab-layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:22px;padding:26px 0 70px}
+.cab-side{border-radius:20px;padding:18px;position:sticky;top:86px;align-self:start;max-height:calc(100vh - 110px);overflow-y:auto}
+.cab-logo{display:flex;align-items:center;gap:12px;margin:4px 4px 18px}
+.cab-logo img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid var(--border-strong)}
+.cab-logo b{display:block;font:800 .78rem/1.2 var(--font-display);letter-spacing:1px}
+.cab-logo span{color:var(--muted);font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase}
+.cab-nav button{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin-bottom:6px;padding:13px 14px;border-radius:14px;border:1px solid transparent;background:none;color:var(--muted);font:600 .9rem/1 var(--font-body);cursor:pointer;text-align:left;transition:all .2s}
+.cab-nav button svg{width:20px;height:20px;flex:none}
+.cab-nav button:hover{color:#fff;background:rgba(255,255,255,.05)}
+.cab-nav button.active{color:var(--green);background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.3)}
+.cab-nav button.active::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--green)}
+.cab-main h2{font:800 1.7rem/1.2 var(--font-display);margin-bottom:6px}
+.cab-sub{color:var(--muted);font-size:.9rem;margin-bottom:22px}
+.cab-card{padding:24px;border-radius:20px;margin-bottom:16px}
+.cab-card h3{font:800 1rem/1.3 var(--font-display);margin-bottom:14px}
+.cab-card > b{display:block;margin-bottom:4px}
+.cab-card > span{display:block}
+/* Профиль-карточка строками */
+.sec-label{display:flex;align-items:center;gap:8px;font:800 .78rem/1 var(--font-display);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:26px 0 12px}
+.sec-label::before{content:"";width:8px;height:8px;background:var(--green);border-radius:2px}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.07);font-size:.88rem}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--muted)}
+.kv .v{font-weight:600;text-align:right;word-break:break-all;display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.kv-edit input{width:220px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:#fff;font:500 .88rem var(--font-body);text-align:right}
+.kv-edit input:focus{outline:none;border-color:#fff}
+.icon-btn{width:32px;height:32px;flex:none;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:.8rem;transition:all .2s}
+.icon-btn:hover{color:var(--green);border-color:rgba(74,222,128,.4)}
+/* Рефералка */
+.ref-linkbox{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.ref-linkbox code{flex:1;color:var(--green);font:600 .82rem/1.5 ui-monospace,Monaco,Consolas,monospace;word-break:break-all}
+.ref-steps{counter-reset:rs;list-style:none;display:grid;gap:12px;margin:0}
+.ref-steps li{position:relative;padding:0 0 0 36px;color:#d5d5d5;font-size:.88rem;line-height:1.6}
+.ref-steps li::before{counter-increment:rs;content:counter(rs);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:8px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);color:var(--green);font:800 .75rem/24px var(--font-display);text-align:center}
+.pay-row{display:flex;justify-content:space-between;gap:12px;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.07);font-size:.86rem}
+.pay-row:last-child{border-bottom:0}
+.pay-row b{font:800 .9rem var(--font-display);color:var(--green)}
+/* Направления / модули / читалка */
+.dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.dir-card{border-radius:18px;overflow:hidden;cursor:pointer;position:relative;border:1px solid var(--border);background:var(--card);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.dir-card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:0 0 50px rgba(255,255,255,.08)}
+.dir-cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:#111}
+.dir-cover img{width:100%;height:100%;object-fit:cover;opacity:.65;filter:grayscale(100%) contrast(1.15);transition:all .5s var(--ease)}
+.dir-card:hover .dir-cover img{opacity:1;filter:grayscale(0%) contrast(1.05);transform:scale(1.06)}
+.dir-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(5,5,5,.9));display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.dir-overlay b{font:800 1rem/1.3 var(--font-display)}
+.dir-overlay span{color:var(--muted);font-size:.72rem;margin-top:2px}
+.dir-count{position:absolute;top:10px;right:10px;background:rgba(10,10,10,.7);backdrop-filter:blur(8px);border:1px solid var(--border-strong);border-radius:50px;padding:5px 11px;font:700 .68rem/1 var(--font-display);color:var(--green)}
+.dir-prog{height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}
+.dir-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),rgba(74,222,128,.4));border-radius:3px}
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--border);border-radius:50px;padding:9px 16px;color:var(--muted);font:600 .8rem var(--font-body);cursor:pointer;margin-bottom:18px;transition:all .2s}
+.back-btn:hover{color:#fff;border-color:var(--border-strong)}
+.mod-row2{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--border);border-radius:16px;cursor:pointer;background:var(--card);margin-bottom:10px;transition:all .25s var(--ease)}
+.mod-row2:hover{transform:translateX(4px);border-color:var(--border-strong);background:rgba(255,255,255,.05)}
+.mod-num{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font:800 .95rem var(--font-display);background:rgba(74,222,128,.1);color:var(--green);border:1px solid rgba(74,222,128,.3)}
+.mod-row2.done .mod-num{background:var(--green);color:#04150a;border-color:var(--green)}
+.mod-info{flex:1;min-width:200px}
+.mod-info b{font:700 .95rem/1.3 var(--font-display);display:block}
+.mod-info span{color:var(--muted);font-size:.78rem}
+.mod-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mod-badges i{font-style:normal;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:50px;padding:4px 10px;font:600 .68rem/1 var(--font-body);color:var(--muted)}
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:8px}
+.sub-card{border:1px solid var(--border);border-radius:16px;padding:18px;background:var(--card);backdrop-filter:blur(14px);cursor:pointer;transition:all .25s var(--ease);display:flex;flex-direction:column;gap:12px}
+.sub-card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:0 0 40px rgba(255,255,255,.07)}
+.sub-top{display:flex;align-items:center;gap:8px}
+.sub-done{width:22px;height:22px;flex:none;border-radius:50%;border:1px solid var(--border-strong);display:grid;place-items:center;font:800 .68rem/1 var(--font-display);color:transparent}
+.sub-card.done .sub-done{background:var(--green);border-color:var(--green);color:#04150a}
+.sub-type{margin-left:auto;border-radius:50px;padding:5px 11px;font:700 .62rem/1 var(--font-display);letter-spacing:1px;text-transform:uppercase}
+.sub-type.video{background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.4);color:var(--green)}
+.sub-type.audio{background:rgba(255,255,255,.07);border:1px solid var(--border-strong);color:#ddd}
+.sub-type.text{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted)}
+.sub-title{font:700 .95rem/1.4 var(--font-display)}
+.sub-foot{display:flex;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px;color:var(--muted);font-size:.75rem}
+.sub-foot .arr{margin-left:auto;color:var(--green);font-size:1rem}
+.sub-sec-h{font:800 1rem/1.3 var(--font-display);margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.sub-sec-h::before{content:"";width:8px;height:8px;background:var(--green);border-radius:2px}
+.mod-view{max-width:820px}
+.mod-view h2{margin-bottom:8px}
+.mod-desc{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.att-grid{display:grid;gap:12px;margin-top:20px}
+.att-card{display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:14px;padding:12px 16px;background:var(--card)}
+.att-card .ic{font-size:1.3rem}
+.att-card .nm{flex:1;min-width:150px;font:600 .85rem var(--font-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-card .sz{color:var(--muted);font-size:.7rem}
+.att-card.col{flex-direction:column;align-items:stretch}
+.att-card audio{width:100%;margin-top:8px}
+.att-card img{width:100%;border-radius:10px;margin-top:8px}
+.done-btn{margin-top:22px}
+.done-btn.is-done{background:rgba(74,222,128,.12);color:var(--green);border-color:rgba(74,222,128,.4)}
+.prog-row{margin-bottom:14px}
+.prog-top{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:6px}
+.prog-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--green),rgba(74,222,128,.4))}
+.lead-row{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.85rem}
+.lead-row:last-child{border-bottom:0}
+.cab-card .field{margin-bottom:16px}
+.cab-card .field:last-of-type{margin-bottom:0}
+.cab-card .goal-row{margin-top:6px;margin-bottom:2px}
+@media (max-width:900px){.cab-layout{grid-template-columns:1fr}.cab-side{position:static;max-height:none;padding:12px}.cab-nav{display:flex;overflow-x:auto;gap:6px}.cab-nav button{width:auto;flex:none;margin-bottom:0}.cab-nav button.active::before{display:none}.kv-edit input{width:150px}}
+/* ===== Кастомный аудио-плеер LSA ===== */
+.lsa-player{display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.lsa-player-row{display:flex;align-items:center;gap:12px}
+.lsa-play{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--border-strong);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;transition:all .2s}
+.lsa-play:hover{background:#4ade80;color:#04150a;border-color:#4ade80;box-shadow:0 0 18px rgba(74,222,128,.45)}
+.lsa-play svg{width:15px;height:15px}
+.lsa-track{flex:1;min-width:120px}
+.lsa-seek{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.12);cursor:pointer;touch-action:none}
+.lsa-seek-fill{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:3px;background:linear-gradient(90deg,#4ade80,rgba(74,222,128,.45))}
+.lsa-seek-handle{position:absolute;top:50%;left:0%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 10px rgba(74,222,128,.6)}
+.lsa-time{font:600 .7rem/1 var(--font-body);color:#a0a0a0;font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
+.lsa-vol{width:64px;accent-color:#4ade80;cursor:pointer}
+@media (max-width:480px){.lsa-vol{display:none}.lsa-time{min-width:70px}}
+</style>
+</head>
+<body>
+<header class="cab-top">
+<div class="container cab-top-inner">
+<a class="brand" href="index.html" aria-label="LSA — на главную">
+<span class="brand-mark" aria-hidden="true"><img src="newimg/lsalogo.webp" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.outerHTML='LSA'"></span>
+<span class="brand-text">LIVE SYSTEM <b>ATLAS</b></span>
+</a>
+<span class="cab-user" id="topUser"></span>
+<button class="btn btn-ghost btn-sm" id="logoutBtn" hidden>Выйти</button>
+</div>
+</header>
+<main class="container">
+<section id="loginScreen" class="auth-wrap">
+<div class="glass auth-card">
+<h1>Кабинет LSA</h1>
+<p class="auth-sub">Франшиза, модули Академии, рефералка и ваш прогресс</p>
+<form id="loginForm" novalidate>
+<div class="field"><label for="liEmail">Email (логин)</label><input type="text" id="liEmail" autocomplete="username"></div>
+<div class="field"><label for="liPass">Пароль</label><input type="password" id="liPass" autocomplete="current-password"></div>
+<div class="field-err2" id="liErr"></div>
+<button class="btn btn-primary btn-block" type="submit">Войти</button>
+</form>
+<button class="btn btn-ghost btn-block" id="demoLogin" style="margin-top:10px" hidden>🧪 Демо-вход (аккаунтов ещё нет)</button>
+<p class="auth-note">🔑 Доступ выдаёт администратор после покупки. Нет логина? <a href="index.html#franchise">Купить Франшизу</a> или напишите в чат на сайте.</p>
+</div>
+</section>
+<div id="appScreen" class="cab-layout" hidden>
+<aside class="cab-side glass">
+<div class="cab-logo"><img src="newimg/lsalogo.webp" alt="LSA"><div><b>LIVE SYSTEM ATLAS</b><span>Личный кабинет</span></div></div>
+<nav class="cab-nav" id="cabNav">
+<button data-view="dash" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Дашборд</button>
+<button data-view="academy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 10 5-10 5L2 8z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>Академия</button>
+<button data-view="manuals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6c-1.5-1.6-3.7-2-6-2v14c2.3 0 4.5.4 6 2 1.5-1.6 3.7-2 6-2V4c-2.3 0-4.5.4-6 2z"/><path d="M12 6v14"/></svg>Франшиза</button>
+<button data-view="referral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Рефералка</button>
+<button data-view="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Профиль</button>
+<button data-view="tariff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18"/><path d="M16.5 6.5H9.75a3.25 3.25 0 0 0 0 6.5h4.5a3.25 3.25 0 0 1 0 6.5H6.5"/></svg>Тариф</button>
+<button data-view="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 1.5 1.5L7 5"/></svg>Заявки</button>
+</nav>
+</aside>
+<section class="cab-main" id="cabMain"></section>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p class="footer-legal">ИП «ЛСА» · <a href="offer.html" style="color:var(--green)">Оферта</a> · <a href="privacy.html" style="color:var(--green)">Политика конфиденциальности</a> · Поддержка: <a href="mailto:hello@lsa-atlas.com" style="color:var(--green)">hello@lsa-atlas.com</a></p>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="sync.js"></script>
+<script src="files.js"></script>
+<script src="editor.js"></script>
+<script>
+(() => {
+'use strict';
+const LS_USERS='lsa_users',LS_SESSION='lsa_session',LS_LEADS='lsa_leads',LS_ACADEMY='lsa_academy',LS_MANUAL='lsa_manual',LS_SETTINGS='lsa_settings',LS_PAYOUTS='lsa_payouts';
+const CURATOR_TG='https://t.me/lsa_curator'; // ← ЗАМЕНИ на telegram своего куратора
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escA=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const COVERS={body:'newimg/program-body.webp',style:'newimg/program-style.webp',mind:'newimg/program-mindset.webp',relations:'newimg/program-relations.webp',money:'newimg/program-career.webp'};
+let user=null,academyNav={level:'dirs',di:0,mi:0,si:0},currentViewName='dash',profileEdit=false;
+const getUsers=()=>{try{return JSON.parse(localStorage.getItem(LS_USERS))||[]}catch{return[]}};
+const saveUsers=l=>localStorage.setItem(LS_USERS,JSON.stringify(l));
+const getSession=()=>{try{return JSON.parse(localStorage.getItem(LS_SESSION))}catch{return null}};
+const getLeads=()=>{try{return JSON.parse(localStorage.getItem(LS_LEADS))||[]}catch{return[]}};
+const getSettings=()=>{try{return JSON.parse(localStorage.getItem(LS_SETTINGS))||{}}catch{return{}}};
+const getPayouts=()=>{try{return JSON.parse(localStorage.getItem(LS_PAYOUTS))||[]}catch{return[]}};
+const savePayouts=l=>localStorage.setItem(LS_PAYOUTS,JSON.stringify(l));
+const DEFAULT_ACADEMY={directions:[]};
+function getAcademy(){try{const a=JSON.parse(localStorage.getItem(LS_ACADEMY));return (a&&Array.isArray(a.directions))?a:DEFAULT_ACADEMY;}catch(e){return DEFAULT_ACADEMY;}}
+function getManual(){try{const m=JSON.parse(localStorage.getItem(LS_MANUAL));return (m&&Array.isArray(m.chapters))?m:{title:'',intro:'',chapters:[]};}catch(e){return {title:'',intro:'',chapters:[]};}}
+function fallbackHash(str){let h=5381;for(let i=0;i<str.length;i++){h=((h<<5)+h+str.charCodeAt(i))|0;}return 'f'+(h>>>0).toString(16);}
+async function hashPass(pass,salt){const s=salt+':'+pass;if(window.crypto&&crypto.subtle){try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');}catch(e){}}return fallbackHash(s);}
+const genRef=()=>('L'+Math.random().toString(36).slice(2,8)).toUpperCase();
+function ensureRefCode(){if(user&&!user.refCode){const list=getUsers();const u=list.find(x=>x.id===user.id);if(u){u.refCode=genRef();u.refStats=u.refStats||{count:0,earned:0,tx:[]};saveUsers(list);user=u;}}}
+/* ---------- Вход ---------- */
+const users0=getUsers();
+if(!users0.length)$('#demoLogin').hidden=false;
+$('#demoLogin').addEventListener('click',async()=>{
+const salt='demo';
+const u={id:'U-DEMO',name:'Демо Пользователь',email:'demo@lsa',tg:'',phone:'',salt:salt,passHash:await hashPass('demo123',salt),createdAt:new Date().toISOString(),franchise:true,academy:true,active:true,progress:{},done:{},refCode:genRef(),refStats:{count:0,earned:0,tx:[]}};
+saveUsers([u]);localStorage.setItem(LS_SESSION,JSON.stringify({userId:u.id,t:Date.now()}));user=u;showApp();});
+$('#loginForm').addEventListener('submit',async e=>{
+e.preventDefault();const err=$('#liErr');err.textContent='';
+const email=$('#liEmail').value.trim().toLowerCase(),pass=$('#liPass').value;
+const u=getUsers().find(x=>x.email===email);
+if(!u){err.textContent='Аккаунт не найден. Доступ выдаёт администратор.';return;}
+if(u.active===false){err.textContent='Доступ заблокирован. Свяжитесь с поддержкой.';return;}
+const h=await hashPass(pass,u.salt);
+if(h!==u.passHash){err.textContent='Неверный пароль';return;}
+localStorage.setItem(LS_SESSION,JSON.stringify({userId:u.id,t:Date.now()}));user=u;showApp();});
+$('#logoutBtn').addEventListener('click',()=>{localStorage.removeItem(LS_SESSION);location.reload();});
+function showApp(){ensureRefCode();$('#loginScreen').hidden=true;$('#appScreen').hidden=false;$('#topUser').textContent=user.name;$('#logoutBtn').hidden=false;switchView('dash');}
+/* ---------- Навигация ---------- */
+$('#cabNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)switchView(b.dataset.view);});
+function switchView(v){currentViewName=v;profileEdit=false;$$('#cabNav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+if(v==='academy')academyNav={level:'dirs',di:0,mi:0};
+({dash:renderDash,academy:renderAcademy,manuals:renderManuals,referral:renderReferral,profile:renderProfile,tariff:renderTariff,leads:renderLeads})[v]();}
+/* ---------- ЖИВОЙ КОНТРОЛЬ ДОСТУПА ---------- */
+function toastMsg(t){
+let el=document.getElementById('cabToast');
+if(!el){el=document.createElement('div');el.id='cabToast';el.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:300;background:rgba(14,14,14,.95);border:1px solid rgba(239,68,68,.5);color:#fca5a5;border-radius:14px;padding:12px 20px;font:600 .85rem var(--font-body);box-shadow:0 10px 40px rgba(0,0,0,.6);max-width:90vw;text-align:center';document.body.appendChild(el);}
+el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true;},3500);}
+function toastOk(t){toastMsg(t);const el=document.getElementById('cabToast');if(el){el.style.borderColor='rgba(74,222,128,.5)';el.style.color='var(--green)';}}
+function forceLogout(reason){localStorage.removeItem(LS_SESSION);user=null;$('#appScreen').hidden=true;$('#loginScreen').hidden=false;$('#logoutBtn').hidden=true;$('#topUser').textContent='';$('#liErr').textContent=reason;}
+function refreshUser(){
+const s=getSession();if(!s||!s.userId)return;
+const u=getUsers().find(x=>x.id===s.userId);
+if(!u){forceLogout('Аккаунт удалён администратором');return;}
+if(u.active===false){forceLogout('Доступ заблокирован администратором');return;}
+const prev=user;user=u;$('#topUser').textContent=u.name;
+if(!prev)return;
+if(prev.academy&&!u.academy){toastMsg('🔒 Доступ к Академии закрыт');if(currentViewName==='academy')switchView('academy');}
+if(!prev.academy&&u.academy){toastMsg('✅ Доступ к Академии открыт');if(currentViewName==='academy')switchView('academy');}
+if(prev.franchise&&!u.franchise){toastMsg('🔒 Доступ к Франшизе закрыт');if(currentViewName==='manuals')switchView('manuals');}
+if(!prev.franchise&&u.franchise){toastMsg('✅ Доступ к Франшизе открыт');if(currentViewName==='manuals')switchView('manuals');}
+if(prev.academy!==u.academy||prev.franchise!==u.franchise||prev.name!==u.name||JSON.stringify(prev.refStats||{})!==JSON.stringify(u.refStats||{})){
+if(currentViewName==='dash'||currentViewName==='tariff'||currentViewName==='referral'||currentViewName==='profile')switchView(currentViewName);}
+}
+window.addEventListener('storage',e=>{
+if(e.key===LS_USERS)refreshUser();
+if((e.key===LS_LEADS||e.key===LS_PAYOUTS)&&(currentViewName==='referral'||currentViewName==='dash'))switchView(currentViewName);
+});
+let lastRefSig='';
+setInterval(()=>{if(user&&!$('#appScreen').hidden){refreshUser();
+if(currentViewName==='referral'||currentViewName==='dash'){
+const ls=getLeads();const ps=getPayouts();
+const sig=ls.length+'|'+(ls[0]?ls[0].id:'')+'|'+ps.length+'|'+(ps[0]?ps[0].id+ps[0].status:'');
+if(sig!==lastRefSig){lastRefSig=sig;switchView(currentViewName);}
+}}},2500);
+/* ---------- Прогресс ---------- */
+function subDoneCount(m,doneMap){return (m.subs||[]).filter(s=>doneMap[s.id]).length;}
+function isModDone(m,doneMap){return (m.subs&&m.subs.length)?subDoneCount(m,doneMap)===m.subs.length:!!doneMap[m.id];}
+function dirDone(d){const doneMap=(user.done&&user.done[d.key])||{};return (d.modules||[]).filter(m=>isModDone(m,doneMap)).length;}
+function dirPercent(d){return (d.modules&&d.modules.length)?Math.round(dirDone(d)/d.modules.length*100):0;}
+/* ---------- Дашборд ---------- */
+function renderDash(){const leads=myLeads();const dirs=getAcademy().directions;const st=user.refStats||{};
+const avg=dirs.length?Math.round(dirs.reduce((s,d)=>s+dirPercent(d),0)/dirs.length):0;
+$('#cabMain').innerHTML='<h2>Привет, '+esc(user.name)+' 👋</h2><p class="cab-sub">Ваше пространство системы LSA: Академия, Франшиза, рефералка и прогресс.</p>'+
+'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">'+
+'<div class="glass cab-card" style="margin:0;min-width:140px"><b style="font:900 1.3rem var(--font-display);color:'+(user.academy?'var(--green)':'var(--orange)')+'">'+(user.academy?'Открыта':'Закрыта')+'</b><span style="color:var(--muted);font-size:.72rem">Академия</span></div>'+
+'<div class="glass cab-card" style="margin:0;min-width:140px"><b style="font:900 1.3rem var(--font-display);color:'+(user.franchise?'var(--green)':'var(--orange)')+'">'+(user.franchise?'Активна':'Не куплена')+'</b><span style="color:var(--muted);font-size:.72rem">Франшиза</span></div>'+
+'<div class="glass cab-card" style="margin:0;min-width:140px"><b style="font:900 1.3rem var(--font-display)">'+avg+'%</b><span style="color:var(--muted);font-size:.72rem">Прогресс</span></div>'+
+'<div class="glass cab-card" style="margin:0;min-width:140px"><b style="font:900 1.3rem var(--font-display);color:var(--green)">$'+(+st.earned||0).toFixed(2)+'</b><span style="color:var(--muted);font-size:.72rem">Реферальный баланс</span></div></div>'+
+'<div class="glass cab-card"><h3>Прогресс по направлениям</h3>'+(dirs.length?dirs.map(d=>'<div class="prog-row"><div class="prog-top"><b>'+esc(d.title)+'</b><span>'+dirPercent(d)+'%</span></div><div class="prog-bar"><div class="prog-fill" style="width:'+dirPercent(d)+'%"></div></div></div>').join(''):'<p style="color:var(--muted);font-size:.85rem">Направления появятся после публикации в админке.</p>')+'</div>'+
+'<div class="glass cab-card"><h3>Быстрые действия</h3><div style="display:flex;gap:10px;flex-wrap:wrap">'+
+'<button class="btn btn-ghost btn-sm" data-go="academy">🎓 Академия</button>'+
+'<button class="btn btn-ghost btn-sm" data-go="manuals">📘 Франшиза</button>'+
+'<button class="btn btn-ghost btn-sm" data-go="referral">🔗 Рефералка</button></div></div>';
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.go)));}
+/* ---------- АКАДЕМИЯ: 3 уровня ---------- */
+function renderAcademy(){
+if(!user.academy){$('#cabMain').innerHTML='<h2>Академия</h2><p class="cab-sub">Направления, модули, статьи и материалы.</p><div class="glass cab-card" style="border-color:rgba(74,222,128,.35)"><h3>🔒 Академия закрыта</h3><p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">Доступ открывает администратор после подключения Академии ($99/мес).</p><a class="btn btn-primary btn-sm" href="index.html#academy">Узнать условия</a></div>';return;}
+if(academyNav.level==='dirs')return renderDirs();
+if(academyNav.level==='mods')return renderMods();
+if(academyNav.level==='sub')return renderSub();
+return renderMod();}
+function renderDirs(){const dirs=getAcademy().directions;
+$('#cabMain').innerHTML='<h2>Академия</h2><p class="cab-sub">Выберите направление — внутри модули со статьями и материалами.</p>'+
+'<div class="dir-grid">'+dirs.map((d,i)=>'<div class="dir-card" data-dir="'+i+'"><div class="dir-cover">'+
+'<img src="'+(COVERS[d.key]||'newimg/program-body.webp')+'" alt="'+esc(d.title)+'" loading="lazy">'+
+'<span class="dir-count">'+(d.modules||[]).length+' мод.</span>'+
+'<div class="dir-overlay"><b>'+esc(d.title)+'</b><span>'+esc(d.subtitle||'')+'</span><div class="dir-prog"><i style="width:'+dirPercent(d)+'%"></i></div></div></div></div>').join('')+'</div>';
+$$('[data-dir]').forEach(el=>el.addEventListener('click',()=>{academyNav={level:'mods',di:+el.dataset.dir,mi:0};renderAcademy();}));}
+function renderMods(){const d=getAcademy().directions[academyNav.di];if(!d){academyNav={level:'dirs',di:0,mi:0};return renderDirs();}
+const doneMap=(user.done&&user.done[d.key])||{};
+$('#cabMain').innerHTML='<button class="back-btn" id="backDirs">← Все направления</button>'+
+'<h2>'+esc(d.title)+'</h2><p class="cab-sub">'+esc(d.subtitle||'')+' · '+dirDone(d)+' из '+(d.modules||[]).length+' модулей завершено</p>'+
+'<div>'+(d.modules||[]).map((m,mi)=>{
+const pdfs=(m.files||[]).filter(f=>f.type&&f.type.includes('pdf')).length;
+const auds=(m.files||[]).filter(f=>f.type&&f.type.includes('audio')).length;
+const imgs=(m.files||[]).filter(f=>f.type&&f.type.startsWith('image/')).length;
+return '<div class="mod-row2 '+(doneMap[m.id]?'done':'')+'" data-mod="'+mi+'"><span class="mod-num">'+(doneMap[m.id]?'✓':mi+1)+'</span>'+
+'<div class="mod-info"><b>'+esc(m.title)+'</b><span>'+esc(m.desc||'')+'</span></div>'+
+'<div class="mod-badges">'+((m.subs||[]).length?'<i>📚 '+m.subs.length+'</i>':'')+(m.article?'<i>📄 статья</i>':'')+(pdfs?'<i>📕 '+pdfs+'</i>':'')+(auds?'<i>🎧 '+auds+'</i>':'')+(imgs?'<i>🖼 '+imgs+'</i>':'')+'</div></div>';}).join('')+'</div>';
+$('#backDirs').addEventListener('click',()=>{academyNav={level:'dirs',di:0,mi:0};renderAcademy();});
+$$('[data-mod]').forEach(el=>el.addEventListener('click',()=>{academyNav.level='mod';academyNav.mi=+el.dataset.mod;renderAcademy();}));}
+async function renderMod(){const d=getAcademy().directions[academyNav.di];const m=(d.modules||[])[academyNav.mi];
+if(!m){academyNav={level:'mods',di:academyNav.di,mi:0};return renderMods();}
+const doneMap=(user.done&&user.done[d.key])||{};
+const subs=m.subs||[];const sd=subDoneCount(m,doneMap);const isDone=isModDone(m,doneMap);
+$('#cabMain').innerHTML='<button class="back-btn" id="backMods">← Модули: '+esc(d.title)+'</button>'+
+'<div class="mod-view"><h2>'+esc(m.title)+'</h2><p class="mod-desc">'+esc(m.desc||'')+(subs.length?' · прогресс: <b style="color:var(--green)">'+sd+' из '+subs.length+' подмодулей</b>':'')+'</p>'+
+'<div class="art" id="modArt">'+(window.LSAEditor?LSAEditor.render(m.article):'<p style="color:var(--muted)">Текст не добавлен.</p>')+'</div>'+
+'<div class="att-grid" id="modAtt"></div>'+
+subsSectionHTML(m,d)+
+(subs.length?'':'<button class="btn '+(isDone?'btn-ghost done-btn is-done':'btn-primary done-btn')+'" id="doneBtn">'+(isDone?'✓ Модуль завершён — нажать для сброса':'Отметить модуль завершённым')+'</button>')+
+'</div>';
+$('#backMods').addEventListener('click',()=>{academyNav={level:'mods',di:academyNav.di,mi:0};renderAcademy();});
+const db=$('#doneBtn');if(db)db.addEventListener('click',()=>{setDone(d.key,m.id,!isDone);renderMod();});
+$$('#cabMain .sub-card').forEach(el=>el.addEventListener('click',()=>{academyNav.level='sub';academyNav.si=+el.dataset.sub;renderAcademy();}));
+if(window.LSAEditor)LSAEditor.resolveImages($('#modArt'));
+await renderAttachments($('#modAtt'),m.files);}
+
+function subsSectionHTML(m,d){
+const subs=m.subs||[];if(!subs.length)return '';
+const doneMap=(user.done&&user.done[d.key])||{};
+return '<div class="sub-sec-h">Подмодули · '+subs.length+'</div><div class="sub-grid">'+subs.map((s,si)=>{
+const done=!!doneMap[s.id];
+return '<div class="sub-card '+(done?'done':'')+'" data-sub="'+si+'">'+
+'<div class="sub-top"><span class="sub-done">'+(done?'✓':'')+'</span><span class="sub-type '+(s.type||'text')+'">'+(s.type==='video'?'Видео':s.type==='audio'?'Аудио':'Текст')+'</span></div>'+
+'<div class="sub-title">'+esc(s.title)+'</div>'+
+'<div class="sub-foot"><span>'+((s.files||[]).length?'📎 '+s.files.length+' · ':'')+(s.dur?s.dur+' мин':'~'+Math.max(3,Math.round(String(s.article||'').length/1000))+' мин')+'</span><span class="arr">→</span></div>'+
+'</div>';}).join('')+'</div>';}
+async function renderSub(){
+const d=getAcademy().directions[academyNav.di];const m=((d||{}).modules||[])[academyNav.mi];const s=((m||{}).subs||[])[academyNav.si];
+if(!m||!s){academyNav.level='mod';return renderMod();}
+const doneMap=(user.done&&user.done[d.key])||{};const isDone=!!doneMap[s.id];
+$('#cabMain').innerHTML='<button class="back-btn" id="backMod">← '+esc(m.title)+'</button>'+
+'<div class="mod-view"><h2>'+esc(s.title)+'</h2>'+
+'<p class="mod-desc">'+(s.type==='video'?'🎬 Видео':s.type==='audio'?'🎧 Аудио':'📄 Текстовый материал')+(s.dur?' · '+s.dur+' мин':'')+' · модуль «'+esc(m.title)+'»</p>'+
+'<div class="art" id="subArt">'+(window.LSAEditor?LSAEditor.render(s.article):'<p style="color:var(--muted)">Текст не добавлен.</p>')+'</div>'+
+'<div class="att-grid" id="subAtt"></div>'+
+'<button class="btn '+(isDone?'btn-ghost done-btn is-done':'btn-primary done-btn')+'" id="subDoneBtn">'+(isDone?'✓ Подмодуль завершён — нажать для сброса':'Отметить подмодуль завершённым')+'</button></div>';
+$('#backMod').addEventListener('click',()=>{academyNav.level='mod';renderAcademy();});
+$('#subDoneBtn').addEventListener('click',()=>{setDone(d.key,s.id,!isDone);renderSub();});
+if(window.LSAEditor)LSAEditor.resolveImages($('#subArt'));
+await renderAttachments($('#subAtt'),s.files);}
+
+function setDone(dirKey,modId,val){const list=getUsers();const u=list.find(x=>x.id===user.id);
+u.done=u.done||{};u.done[dirKey]=u.done[dirKey]||{};
+if(val)u.done[dirKey][modId]=true;else delete u.done[dirKey][modId];
+saveUsers(list);user=u;}
+async function renderAttachments(el,files){if(!el)return;
+if(!files||!files.length){el.innerHTML='';return;}
+if(!window.LSAFiles){el.innerHTML='<div class="att-card"><span class="nm" style="color:var(--muted)">Файлы недоступны</span></div>';return;}
+let out='';
+for(const f of files){const u=await LSAFiles.url(f.id);
+if(!u){out+='<div class="att-card"><span class="ic">⚠️</span><span class="nm">'+esc(f.name)+'</span><span class="sz">файл не найден в этом браузере</span></div>';continue;}
+if(f.type&&f.type.includes('audio')){out+='<div class="att-card col"><div style="display:flex;gap:10px;align-items:center"><span class="ic">🎧</span><span class="nm">'+esc(f.name)+'</span><span class="sz">'+LSAFiles.fmtSize(f.size)+'</span></div><audio class="lsa-audio" src="'+u+'"></audio></div>';}
+else if(f.type&&f.type.startsWith('image/')){out+='<div class="att-card col"><div style="display:flex;gap:10px;align-items:center"><span class="ic">🖼</span><span class="nm">'+esc(f.name)+'</span><span class="sz">'+LSAFiles.fmtSize(f.size)+'</span></div><img src="'+u+'" alt="'+esc(f.name)+'"></div>';}
+else{out+='<div class="att-card"><span class="ic">📕</span><span class="nm">'+esc(f.name)+'</span><span class="sz">'+LSAFiles.fmtSize(f.size)+'</span><a class="btn btn-ghost btn-sm" href="'+u+'" download="'+escA(f.name)+'" target="_blank" rel="noopener">Скачать PDF</a></div>';}}
+el.innerHTML=out||'';
+if(window.initAudioPlayers)initAudioPlayers(el);}
+/* ---------- ФРАНШИЗА (главы) ---------- */
+function renderManuals(){
+if(!user.franchise){$('#cabMain').innerHTML='<h2>Франшиза</h2><p class="cab-sub">Текстовое руководство системы: главы, статьи и файлы.</p><div class="glass cab-card" style="border-color:rgba(74,222,128,.35)"><h3>🔒 Франшиза закрыта</h3><p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">Доступ открывается после покупки Франшизы ($39 единоразово).</p><a class="btn btn-primary btn-sm" href="index.html#franchise">Купить Франшизу</a></div>';return;}
+const m=getManual();
+$('#cabMain').innerHTML='<h2>Франшиза</h2><p class="cab-sub">'+esc(m.title||'')+(m.intro?' · '+esc(m.intro):'')+'</p>'+
+'<div>'+(m.chapters||[]).map((c,ci)=>'<div class="mod-row2" data-ch="'+ci+'"><span class="mod-num">'+(ci+1)+'</span><div class="mod-info"><b>'+esc(c.title)+'</b><span>'+(c.article?esc(String(c.article).split('\n')[0].slice(0,70))+'…':'без текста')+'</span></div><div class="mod-badges">'+(c.article?'<i>📄 статья</i>':'')+((c.files||[]).length?'<i>📎 '+(c.files||[]).length+'</i>':'')+'</div></div>').join('')+'</div>';
+$$('[data-ch]').forEach(el=>el.addEventListener('click',()=>openChapter(+el.dataset.ch)));}
+async function openChapter(ci){const c=getManual().chapters[ci];if(!c)return renderManuals();
+$('#cabMain').innerHTML='<button class="back-btn" id="backCh">← Франшиза</button>'+
+'<div class="mod-view"><h2>'+esc(c.title)+'</h2><div class="art" id="chArt">'+(window.LSAEditor?LSAEditor.render(c.article):'<p style="color:var(--muted)">Текст не добавлен.</p>')+'</div><div class="att-grid" id="chAtt"></div></div>';
+$('#backCh').addEventListener('click',renderManuals);
+if(window.LSAEditor)LSAEditor.resolveImages($('#chArt'));
+await renderAttachments($('#chAtt'),c.files);}
+/* ---------- РЕФЕРАЛЬНАЯ СИСТЕМА (20%) ---------- */
+function normContact(c){return String(c||'').replace(/\s+/g,'').toLowerCase();}
+function refLeadsAll(){return getLeads().filter(l=>l.refCode&&l.refCode===user.refCode);}
+function refLeads(){
+const self=new Set([normContact(user.tg),normContact(user.email),normContact(user.phone),user.id].filter(Boolean));
+return refLeadsAll().filter(l=>{
+if(l.userId&&l.userId===user.id)return false;
+if(self.has(normContact(l.contact)))return false;
+const tags=(l.tags||[]).map(t=>t.toLowerCase());
+if(tags.some(t=>t==='спам'||t==='spam'||t==='тест'||t==='test'))return false;
+return true;});}
+function refPeople(){return new Set(refLeads().map(l=>normContact(l.contact)||l.id)).size;}
+function chip(v,l){return '<div class="glass cab-card" style="margin:0;min-width:140px"><b style="font:900 1.3rem var(--font-display);color:var(--green)">'+v+'</b><span style="color:var(--muted);font-size:.72rem">'+l+'</span></div>';}
+function myPayouts(){return getPayouts().filter(p=>p.userId===user.id).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));}
+function heldAmount(){return myPayouts().filter(p=>p.status==='pending'||p.status==='paid').reduce((s,p)=>s+(+p.amount||0),0);}
+function availableBalance(){const st=user.refStats||{};return Math.max(0,(+st.earned||0)-heldAmount());}
+const PAY_METHODS={'card':'Банковская карта','sbp':'СБП','usdt':'USDT TRC-20','other':'Другое'};
+const PAY_PLACE={'card':'Номер карты: 0000 0000 0000 0000','sbp':'Номер телефона, привязанный к СБП','usdt':'Адрес кошелька USDT TRC-20','other':'Ваши реквизиты для выплаты'};
+const PAY_STATUS={pending:['На рассмотрении','var(--orange)'],paid:['Выплачено','var(--green)'],rejected:['Отклонено','var(--red)']};
+function copyText(t){
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toastOk('✅ Скопировано'));}
+else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toastOk('✅ Скопировано');}catch(e){prompt('Скопируйте:',t);}ta.remove();}}
+function refLink(){const base=location.href.split('cabinet.html')[0];return base+'index.html?ref='+(user.refCode||'');}
+function renderReferral(){
+const st=user.refStats||{count:0,earned:0,tx:[]};
+const s=getSettings();
+const pf=+s.priceFranchise||39, pa=+s.priceAcademy||99;
+const link=refLink();
+const avail=availableBalance();
+const pays=myPayouts();
+const refs=refLeads();
+$('#cabMain').innerHTML='<h2>Реферальная система</h2><p class="cab-sub">20% с каждой покупки по вашей ссылке — на ваш баланс.</p>'+
+'<div class="glass cab-card" style="max-width:640px"><h3>Ваша ссылка</h3>'+
+'<div class="ref-linkbox"><code>'+esc(link)+'</code><button class="btn btn-ghost btn-sm" id="refCopy">Копировать</button></div>'+
+'<p style="color:var(--muted);font-size:.75rem;margin-top:10px">Ваш код: <b style="color:var(--green)">'+esc(user.refCode||'—')+'</b> · друг может назвать его куратору при покупке</p></div>'+
+'<div style="display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 18px">'+
+chip(refPeople(),'Приведено людей')+
+chip(refs.length,'Заявок по ссылке')+
+chip((st.tx||[]).length,'Оплаченных покупок')+
+chip('$'+(+st.earned||0).toFixed(2),'Начислено')+
+chip('$'+avail.toFixed(2),'Доступно к выводу')+'</div>'+
+'<div class="glass cab-card" style="max-width:640px"><h3>Выплаты — 20% с каждого платежа</h3>'+
+'<div class="pay-row"><span>Франшиза · $'+pf+' единоразово</span><b>$'+(pf*0.2).toFixed(2)+'</b></div>'+
+'<div class="pay-row"><span>Академия · $'+pa+'/мес</span><b>$'+(pa*0.2).toFixed(2)+' с каждого платежа</b></div>'+
+'<p style="color:var(--muted);font-size:.75rem;margin-top:10px">Процент фиксируется от актуальной цены на момент покупки.</p></div>'+
+'<div class="glass cab-card" style="max-width:640px"><h3>Как это работает</h3><ol class="ref-steps">'+
+'<li>Делитесь ссылкой или кодом с друзьями и в соцсетях.</li>'+
+'<li>Человек переходит по ссылке и оставляет заявку, затем покупает.</li>'+
+'<li>После подтверждения покупки админом 20% падает на ваш баланс.</li>'+
+'<li>Запрашиваете выплату — админ переводит на ваши реквизиты.</li>'+
+'</ol></div>'+
+'<div class="glass cab-card" style="max-width:640px"><h3>Ваши рефералы</h3>'+
+(refs.length?refs.map(l=>{const tx=(st.tx||[]).find(t=>t.id===l.id);
+const stt=({new:['Новая','var(--muted)'],processing:['В работе','var(--orange)'],done:['Закрыта','var(--green)']})[l.status]||['—','var(--muted)'];
+return '<div class="pay-row"><span>'+new Date(l.createdAt).toLocaleDateString('ru-RU')+' · <span style="color:'+stt[1]+'">'+stt[0]+'</span></span><b>'+(tx?'+$'+(+tx.amount).toFixed(2):'ожидает оплаты')+'</b></div>';}).join('')
+:'<p style="color:var(--muted);font-size:.85rem">Пока никто не переходил по вашей ссылке.</p>')+'</div>'+
+'<div class="glass cab-card" style="max-width:640px"><h3>Мои выплаты</h3>'+
+(pays.length?pays.map(p=>{const stt=PAY_STATUS[p.status]||['—','var(--muted)'];
+return '<div class="pay-row"><span>'+new Date(p.createdAt).toLocaleDateString('ru-RU')+' · $'+(+p.amount).toFixed(2)+' · '+esc(PAY_METHODS[p.method]||p.method)+' · <span style="color:'+stt[1]+'">'+stt[0]+'</span>'+
+(p.adminNote?'<span style="display:block;color:var(--muted);font-size:.72rem;margin-top:2px">'+(p.status==='rejected'?'Причина: ':'')+esc(p.adminNote)+'</span>':'')+'</span><b>'+(p.status==='paid'?'✅':p.status==='rejected'?'✕':'⏳')+'</b></div>';}).join('')
+:'<p style="color:var(--muted);font-size:.85rem">Заявок пока нет.</p>')+'</div>'+
+'<div style="display:flex;gap:10px;flex-wrap:wrap;max-width:640px">'+
+(avail>0?'<button class="btn btn-primary" id="payReqBtn">💸 Запросить выплату · $'+avail.toFixed(2)+'</button>'
+:'<button class="btn btn-ghost" disabled style="opacity:.5;cursor:not-allowed">💸 Запросить выплату</button>')+
+'<a class="btn btn-ghost" href="'+CURATOR_TG+'" target="_blank" rel="noopener">👤 Вопрос куратору</a></div>'+
+(avail<=0?'<p style="color:var(--muted);font-size:.75rem;margin-top:10px">Выплата доступна с начисленного баланса.</p>':'');
+$('#refCopy').addEventListener('click',()=>copyText(link));
+const pb=$('#payReqBtn');if(pb&&avail>0)pb.addEventListener('click',renderPayoutForm);}
+/* ---------- Форма запроса выплаты ---------- */
+function renderPayoutForm(){
+const avail=availableBalance();
+$('#cabMain').innerHTML='<button class="back-btn" id="backRef">← Реферальная система</button>'+
+'<div class="mod-view" style="max-width:560px"><h2>Запрос на выплату</h2>'+
+'<p class="mod-desc">Доступно: <b style="color:var(--green)">$'+avail.toFixed(2)+'</b>. Заявка уйдёт администратору: он переведёт деньги по вашим реквизитам или отклонит с причиной.</p>'+
+'<div class="glass cab-card">'+
+'<div class="field"><label for="pqAmount">Сумма ($)</label><input type="number" id="pqAmount" min="1" max="'+avail+'" step="0.01" value="'+avail.toFixed(2)+'"></div>'+
+'<div class="field"><label>Способ получения</label><div class="goal-row" style="margin-top:6px">'+
+Object.keys(PAY_METHODS).map((k,i)=>'<label class="goal-opt"><input type="radio" name="pqMethod" value="'+k+'"'+(i===0?' checked':'')+'><span>'+PAY_METHODS[k]+'</span></label>').join('')+
+'</div></div>'+
+'<div class="field"><label for="pqReq">Реквизиты *</label><textarea id="pqReq" rows="2" placeholder="'+PAY_PLACE['card']+'"></textarea></div>'+
+'<div class="field"><label for="pqComment">Комментарий (необязательно)</label><input type="text" id="pqComment" placeholder="Например: срочно, пожалуйста"></div>'+
+'<div class="field-err2" id="pqErr"></div>'+
+'<button class="btn btn-primary btn-block" id="pqSubmit">Отправить заявку</button></div></div>';
+$('#backRef').addEventListener('click',()=>switchView('referral'));
+$$('input[name="pqMethod"]').forEach(r=>r.addEventListener('change',()=>{$('#pqReq').placeholder=PAY_PLACE[r.value]||'Ваши реквизиты';}));
+$('#pqSubmit').addEventListener('click',()=>{
+const err=$('#pqErr');err.textContent='';
+const amount=+($('#pqAmount').value||0);
+const checked=$('#cabMain input[name="pqMethod"]:checked');
+const method=checked?checked.value:'card';
+const req=$('#pqReq').value.trim();
+const comment=$('#pqComment').value.trim();
+if(!(amount>0)){err.textContent='Укажите сумму';return;}
+if(amount>avail+0.001){err.textContent='Нельзя запросить больше доступного ($'+avail.toFixed(2)+')';return;}
+if(req.length<6){err.textContent='Заполните реквизиты';return;}
+const list=getPayouts();
+list.unshift({id:'P-'+Date.now().toString(36).toUpperCase(),userId:user.id,userName:user.name,userEmail:user.email,
+amount:+amount.toFixed(2),method:method,requisites:req,comment:comment,
+status:'pending',adminNote:'',createdAt:new Date().toISOString(),processedAt:null});
+savePayouts(list);
+toastOk('✅ Заявка отправлена администратору');
+switchView('referral');});}
+/* ---------- ПРОФИЛЬ (карточка строками) ---------- */
+function kvRow(k,v,extra){return '<div class="kv"><span class="k">'+k+'</span><span class="v">'+v+(extra||'')+'</span></div>';}
+function renderProfile(){
+$('#cabMain').innerHTML='<h2>Профиль</h2><p class="cab-sub">Аккаунт и контактные данные.</p>'+
+'<div class="sec-label">Аккаунт</div>'+
+'<div class="glass cab-card" style="max-width:560px">'+(profileEdit?profileEditRows():profileRows())+'</div>'+
+'<div class="sec-label">Сообщество</div>'+
+'<div style="display:grid;gap:10px;max-width:560px">'+
+'<a class="btn btn-primary" style="justify-content:flex-start" href="'+CURATOR_TG+'" target="_blank" rel="noopener">👤 Связаться с куратором</a>'+
+'<a class="btn btn-ghost" style="justify-content:flex-start" href="index.html?chat=1">💬 Чат поддержки</a></div>';
+const ed=$('#pfEdit');if(ed)ed.addEventListener('click',()=>{profileEdit=true;renderProfile();});
+const sv=$('#pfSave');if(sv)sv.addEventListener('click',()=>{
+const name=$('#pfName').value.trim();if(name.length<2){toastMsg('Укажите имя');return;}
+const list=getUsers();const u=list.find(x=>x.id===user.id);
+u.name=name;u.tg=$('#pfTg').value.trim();u.phone=$('#pfPhone').value.trim();
+saveUsers(list);user=u;profileEdit=false;$('#topUser').textContent=user.name;renderProfile();toastOk('✅ Профиль сохранён');});
+const cn=$('#pfCancel');if(cn)cn.addEventListener('click',()=>{profileEdit=false;renderProfile();});}
+function profileRows(){
+return kvRow('Имя',esc(user.name),'<button class="icon-btn" id="pfEdit" title="Редактировать">✏️</button>')+
+kvRow('ID',esc(user.id))+
+kvRow('Telegram',esc(user.tg||'—'))+
+kvRow('Телефон',esc(user.phone||'—'))+
+kvRow('Email',esc(user.email));}
+function profileEditRows(){
+return '<div class="kv kv-edit"><span class="k">Имя</span><span class="v"><input id="pfName" value="'+escA(user.name)+'"></span></div>'+
+'<div class="kv kv-edit"><span class="k">Telegram</span><span class="v"><input id="pfTg" value="'+escA(user.tg||'')+'" placeholder="@username"></span></div>'+
+'<div class="kv kv-edit"><span class="k">Телефон</span><span class="v"><input id="pfPhone" value="'+escA(user.phone||'')+'" placeholder="+7…"></span></div>'+
+'<div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-primary btn-sm" id="pfSave">Сохранить</button><button class="btn btn-ghost btn-sm" id="pfCancel">Отмена</button></div>';}
+/* ---------- Тариф / заявки ---------- */
+function renderTariff(){$('#cabMain').innerHTML='<h2>Мой тариф</h2><p class="cab-sub">Статусы продуктов.</p>'+
+'<div class="glass cab-card" style="max-width:560px"><h3>Франшиза LSA</h3><p style="font:900 2rem var(--font-display);margin:6px 0">$39</p><p style="color:var(--muted);font-size:.82rem;margin-bottom:12px">Единоразово · текстовое руководство, инструменты, обновления навсегда</p><span class="badge '+(user.franchise?'ac':'fr')+'" style="display:inline-block;border-radius:50px;padding:6px 14px;font:700 .72rem/1 var(--font-display)">'+(user.franchise?'Активна':'Не куплена')+'</span></div>'+
+'<div class="glass cab-card" style="max-width:560px"><h3>Академия LSA</h3><p style="font:900 2rem var(--font-display);margin:6px 0">$99<span style="font:500 .9rem var(--font-body);color:var(--muted)"> / мес</span></p><p style="color:var(--muted);font-size:.82rem;margin-bottom:12px">Модули, статьи, материалы, сопровождение</p><span class="badge '+(user.academy?'ac':'fr')+'" style="display:inline-block;border-radius:50px;padding:6px 14px;font:700 .72rem/1 var(--font-display)">'+(user.academy?'Активна':'Открытие скоро')+'</span></div>';}
+function myLeads(){return getLeads().filter(l=>(l.userId&&l.userId===user.id)||(!l.userId&&l.email&&l.email.toLowerCase()===user.email)).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));}
+function renderLeads(){const leads=myLeads();const STATUS={new:['Новая','var(--green)'],processing:['В работе','var(--orange)'],done:['Закрыта','var(--muted)']};
+$('#cabMain').innerHTML='<h2>Мои заявки</h2><p class="cab-sub">История обращений и статусы.</p><div class="glass cab-card" style="max-width:640px">'+
+(leads.length?leads.map(l=>{const st=STATUS[l.status]||['—','var(--muted)'];
+return '<div class="lead-row"><span><b>'+esc(l.goal)+'</b><span style="display:block;color:var(--muted);font-size:.72rem">'+new Date(l.createdAt).toLocaleDateString('ru-RU')+(l.refCode?' · по реф. коду':'')+'</span></span><span style="color:'+st[1]+';font:700 .78rem var(--font-display)">'+st[0]+'</span></div>';}).join(''):'<p style="color:var(--muted);font-size:.88rem">Заявок пока нет. <a href="index.html#franchise" style="color:var(--green)">Оставить заявку →</a></p>')+'</div>';}
+/* ---------- Кастомный аудио-плеер ---------- */
+function fmtTime(s){if(!isFinite(s)||s<0)s=0;s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function initAudioPlayers(root){
+(root||document).querySelectorAll('audio.lsa-audio').forEach(audio=>{
+if(audio.dataset.playerReady)return;
+audio.dataset.playerReady='1';audio.removeAttribute('controls');audio.preload='metadata';
+const wrap=document.createElement('div');wrap.className='lsa-player';
+wrap.innerHTML='<div class="lsa-player-row">'+
+'<button type="button" class="lsa-play" aria-label="Играть / пауза">'+
+'<svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'+
+'<svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>'+
+'<div class="lsa-track"><div class="lsa-seek"><div class="lsa-seek-fill"></div><div class="lsa-seek-handle"></div></div></div>'+
+'<span class="lsa-time">0:00 / 0:00</span>'+
+'<input class="lsa-vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Громкость"></div>';
+audio.parentNode.insertBefore(wrap,audio);audio.style.display='none';wrap.appendChild(audio);
+const btn=wrap.querySelector('.lsa-play'),icPlay=wrap.querySelector('.ic-play'),icPause=wrap.querySelector('.ic-pause'),
+seek=wrap.querySelector('.lsa-seek'),fill=wrap.querySelector('.lsa-seek-fill'),handle=wrap.querySelector('.lsa-seek-handle'),
+time=wrap.querySelector('.lsa-time'),vol=wrap.querySelector('.lsa-vol');
+const setIcons=()=>{icPlay.style.display=audio.paused?'':'none';icPause.style.display=audio.paused?'none':'';};
+const setProgress=()=>{const d=audio.duration||0,c=audio.currentTime||0,p=d?(c/d*100):0;fill.style.width=p+'%';handle.style.left=p+'%';time.textContent=fmtTime(c)+' / '+fmtTime(d);};
+btn.addEventListener('click',()=>{if(audio.paused){const pr=audio.play();if(pr&&pr.catch)pr.catch(()=>{});}else audio.pause();});
+['play','pause','ended','timeupdate','loadedmetadata','durationchange','progress'].forEach(ev=>audio.addEventListener(ev,()=>{setIcons();setProgress();}));
+audio.addEventListener('ended',()=>{audio.currentTime=0;setProgress();});
+const seekTo=e=>{const r=seek.getBoundingClientRect();const ratio=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));if(audio.duration)audio.currentTime=ratio*audio.duration;setProgress();};
+seek.addEventListener('pointerdown',e=>{seek.setPointerCapture(e.pointerId);seekTo(e);
+const mv=ev=>seekTo(ev);const up=()=>{seek.removeEventListener('pointermove',mv);seek.removeEventListener('pointerup',up);};
+seek.addEventListener('pointermove',mv);seek.addEventListener('pointerup',up);});
+vol.addEventListener('input',()=>{audio.volume=+vol.value;});
+setIcons();setProgress();});}
+/* ---------- Старт ---------- */
+(function init(){const s=getSession();if(s&&s.userId){const u=getUsers().find(x=>x.id===s.userId);if(u&&u.active!==false){user=u;showApp();}}})();
+})();
+</script>
+<script src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSA · Админка — CRM, чат, аналитика, CMS, Академия, Выплаты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--card:rgba(17,17,17,.6);--text:#fff;--muted:#a0a0a0;--green:#4ade80;--orange:#f59e0b;--red:#ef4444;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.3);--fd:'Montserrat',sans-serif;--fb:'Manrope',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 var(--fb);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60vw 60vw at 15% -10%,rgba(255,255,255,.05),transparent 60%),radial-gradient(50vw 50vw at 90% 110%,rgba(74,222,128,.05),transparent 60%);pointer-events:none}
+.wrap{width:min(1280px,94%);margin-inline:auto;position:relative;z-index:1}
+.glass{background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 .85rem/1 var(--fd);padding:12px 20px;border-radius:11px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-white{background:#fff;color:#000}
+.btn-white:hover{box-shadow:0 6px 24px rgba(255,255,255,.25)}
+.btn-ghost{background:rgba(255,255,255,.04);color:#fff;border-color:var(--border-strong)}
+.btn-danger{background:rgba(239,68,68,.1);color:#fca5a5;border-color:rgba(239,68,68,.4)}
+.btn-sm{padding:9px 14px;font-size:.75rem;border-radius:9px}
+input,textarea,select{font-family:var(--fb)}
+.login{max-width:380px;margin:14vh auto;padding:40px;text-align:center}
+.login h1{font:800 1.4rem/1.2 var(--fd);margin-bottom:6px}
+.login p{color:var(--muted);font-size:.85rem;margin-bottom:24px}
+.login input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;padding:14px;color:#fff;text-align:center;font:700 1.2rem/1 var(--fd);letter-spacing:8px;margin-bottom:16px}
+.login input:focus{outline:none;border-color:#fff}
+.login .err{color:var(--red);font-size:.8rem;min-height:20px;margin-bottom:8px}
+.login.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 0 14px}
+.head h1{font:800 1.3rem/1 var(--fd);letter-spacing:-.5px}
+.live{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(74,222,128,.4);background:rgba(74,222,128,.1);color:var(--green);border-radius:50px;padding:7px 14px;font:800 .68rem/1 var(--fd);letter-spacing:1.5px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}50%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+.tg-state{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;color:var(--muted)}
+.tg-state i{width:8px;height:8px;border-radius:50%;background:#555}
+.tg-state.on i{background:var(--green);box-shadow:0 0 10px rgba(74,222,128,.7)}
+.head-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:10px;margin:6px 0 20px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);border-radius:50px;padding:11px 22px;font:700 .82rem/1 var(--fd);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center}
+.tabs button:hover{color:#fff;border-color:var(--border-strong)}
+.tabs button.active{background:#fff;color:#000;border-color:#fff}
+.tab-badge{min-width:18px;height:18px;border-radius:9px;background:var(--green);color:#04150a;font:800 .65rem/18px var(--fd);text-align:center;padding:0 5px;margin-left:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stat{padding:18px}
+.stat b{display:block;font:900 1.9rem/1 var(--fd);font-variant-numeric:tabular-nums;margin-bottom:6px}
+.stat span{font-size:.76rem;color:var(--muted);letter-spacing:.4px}
+.stat.green b{color:var(--green)} .stat.orange b{color:var(--orange)}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 16px;margin-bottom:12px}
+.toolbar input[type=search]{flex:1;min-width:200px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:11px;padding:11px 16px;color:#fff;font:500 .88rem var(--fb)}
+.toolbar input:focus{outline:none;border-color:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button,.qchip{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);border-radius:50px;padding:8px 16px;font:600 .78rem var(--fb);cursor:pointer;transition:all .2s}
+.filters button.active{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.qchip.active{background:rgba(74,222,128,.15);border-color:rgba(74,222,128,.5);color:var(--green);font-weight:700}
+.quickrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 16px 14px}
+.quickrow .sep{width:1px;height:20px;background:var(--border);margin:0 6px}
+.tagcloud{display:flex;gap:8px;flex-wrap:wrap}
+.tagcloud button{border:1px dashed var(--border-strong);background:none;color:var(--muted);border-radius:50px;padding:7px 14px;font:600 .74rem var(--fb);cursor:pointer}
+.tagcloud button.active{border-style:solid;background:rgba(255,255,255,.1);color:#fff}
+.table-wrap{overflow-x:auto;padding:8px}
+table{width:100%;min-width:940px;border-collapse:collapse}
+th{font:800 .68rem/1 var(--fd);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 16px;border-bottom:1px solid var(--border)}
+td{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06);font-size:.88rem;vertical-align:middle}
+tbody tr{transition:background .25s;cursor:pointer}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+tbody tr:last-child td{border-bottom:0}
+tr.flash{animation:flash 1.6s ease}
+@keyframes flash{0%{background:rgba(74,222,128,.22)}100%{background:transparent}}
+.l-name{font:700 .92rem var(--fd)}
+.l-sub{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}
+.l-about{color:var(--muted);font-size:.8rem;max-width:200px}
+.mini-tag{display:inline-block;border:1px solid var(--border-strong);border-radius:50px;padding:2px 9px;font-size:.64rem;font-weight:700;margin:3px 4px 0 0;color:#ddd}
+.od-icon{color:var(--orange);font-size:.8rem;margin-left:6px}
+.badge{display:inline-block;border-radius:50px;padding:5px 12px;font:700 .68rem/1 var(--fd);letter-spacing:.6px}
+.badge.fr{background:rgba(255,255,255,.1);border:1px solid var(--border-strong)}
+.badge.ac{background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.4);color:var(--green)}
+select.status{background:rgba(255,255,255,.06);border:1px solid var(--border);color:#fff;border-radius:9px;padding:8px 10px;font:600 .78rem var(--fb);cursor:pointer}
+select.status option{background:#111}
+.del{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;transition:color .2s}
+.del:hover{color:var(--red)}
+.empty{padding:60px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;font:800 1.1rem var(--fd);color:#fff;margin-bottom:6px}
+a.contact{color:#fff;text-decoration:none;border-bottom:1px dashed var(--border-strong)}
+a.contact:hover{color:var(--green)}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.3s;z-index:120}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:460px;max-width:100vw;z-index:121;display:flex;flex-direction:column;background:rgba(12,12,12,.94);backdrop-filter:blur(24px);border-left:1px solid var(--border-strong);transform:translateX(105%);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.drawer.open{transform:none}
+.drawer header{padding:20px 22px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px}
+.drawer header b{font:800 1.15rem/1.2 var(--fd);display:block}
+.drawer header .d-sub{color:var(--muted);font-size:.75rem;margin-top:4px}
+.drawer header .del{margin-left:auto;font-size:1.1rem}
+.drawer-body{overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.d-sec{border:1px solid var(--border);border-radius:14px;padding:16px}
+.d-sec h4{font:800 .68rem/1 var(--fd);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.d-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.88rem}
+.d-row + .d-row{margin-top:8px}
+.d-muted{color:var(--muted);font-size:.82rem}
+.d-sec input[type=date],.d-sec input[type=text],.d-sec textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:#fff;font-size:.86rem}
+.d-sec textarea{resize:vertical;min-height:64px}
+.tchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border-strong);border-radius:50px;padding:5px 12px;font-size:.72rem;font-weight:700;margin:0 6px 6px 0}
+.tchip button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.8rem}
+.note-item,.hist-item{border-left:2px solid var(--border-strong);padding:4px 0 4px 12px;margin-bottom:10px;font-size:.84rem}
+.note-item time,.hist-item time{display:block;color:var(--muted);font-size:.68rem;margin-bottom:3px}
+.hist-item{border-left-color:rgba(74,222,128,.4);color:var(--muted)}
+.od-warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);color:var(--orange);border-radius:10px;padding:10px 14px;font-size:.8rem;font-weight:700}
+.chat-console{display:grid;grid-template-columns:290px 1fr;gap:14px;height:600px}
+.conv-list{overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:4px}
+.conv{padding:13px 14px;border-radius:12px;cursor:pointer;border:1px solid transparent;position:relative}
+.conv.active{background:rgba(255,255,255,.07);border-color:var(--border-strong)}
+.conv-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.conv b{font:700 .84rem/1 var(--fd)}
+.conv time{margin-left:auto;font-size:.68rem;color:var(--muted)}
+.conv span{display:block;color:var(--muted);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-unread{position:absolute;top:10px;right:10px;min-width:18px;height:18px;border-radius:9px;background:var(--green);color:#04150a;font:800 .64rem/18px var(--fd);text-align:center;padding:0 5px}
+.thread{display:flex;flex-direction:column;overflow:hidden}
+.thread-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.thread-head b{font:700 .95rem var(--fd)}
+.thread-head .hint{font-size:.72rem;color:var(--muted)}
+.thread-head .btn{margin-left:auto}
+.thread-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.tm{max-width:72%;padding:10px 14px;border-radius:14px;font-size:.86rem;line-height:1.5}
+.tm.user{align-self:flex-start;background:rgba(255,255,255,.08);border:1px solid var(--border)}
+.tm.bot{align-self:flex-start;background:rgba(255,255,255,.03);border:1px dashed var(--border);color:var(--muted)}
+.tm.admin{align-self:flex-end;background:#fff;color:#000;font-weight:600}
+.tm-meta{display:block;font-size:.64rem;opacity:.55;margin-top:5px}
+.reply{display:flex;gap:10px;padding:14px;border-top:1px solid var(--border)}
+.reply input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:11px;padding:12px 16px;color:#fff;font:500 .9rem var(--fb)}
+.chat-empty{margin:auto;text-align:center;color:var(--muted);padding:30px}
+.chat-empty b{display:block;color:#fff;font:800 1.05rem var(--fd);margin-bottom:6px}
+.an-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.an-card{padding:22px}
+.an-card h3{font:800 .95rem/1 var(--fd);margin-bottom:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.col-fill{width:100%;background:linear-gradient(180deg,#fff,rgba(255,255,255,.2));border-radius:6px 6px 0 0;min-height:2px}
+.col span{font-size:.6rem;color:var(--muted)}
+.hbar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hb-label{width:130px;flex:none;font-size:.8rem;color:#ddd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-track{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden}
+.hb-fill{height:100%;border-radius:5px}
+.hbar b{width:34px;text-align:right;font:800 .85rem var(--fd)}
+.fun-toggle{margin-left:auto;display:flex;gap:6px}
+.fun-toggle button{border:1px solid var(--border);background:none;color:var(--muted);border-radius:50px;padding:5px 12px;font:600 .7rem var(--fb);cursor:pointer}
+.fun-toggle button.active{background:#fff;color:#000;border-color:#fff}
+.fun-stage{margin-bottom:14px}
+.fun-top{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:6px}
+.fun-top b{font:800 .9rem var(--fd)}
+.fun-top .conv{color:var(--green);font-size:.72rem;font-weight:700}
+.fun-bar{height:14px;border-radius:7px;background:rgba(255,255,255,.06);overflow:hidden}
+.fun-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,var(--green),rgba(74,222,128,.35))}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.setting-item{display:flex;flex-direction:column;gap:6px}
+.setting-item label{font:700 .75rem/1 var(--fd);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.setting-item input[type="number"],.setting-item input[type="text"],.setting-item input[type="date"],.setting-item textarea{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:#fff;font:500 .9rem var(--fb);width:100%}
+.setting-item small{font-size:.75rem;color:var(--muted);line-height:1.4}
+.setting-full{grid-column:1/-1}
+.chk-label{display:flex;align-items:center;gap:8px;cursor:pointer;font:500 .85rem var(--fb);color:#ddd;text-transform:none;letter-spacing:0}
+.content-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ctab{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);border-radius:50px;padding:8px 16px;font:600 .78rem var(--fb);cursor:pointer}
+.ctab.active{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.content-row{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.content-row:last-child{border-bottom:0}
+.content-row label{font:700 .75rem/1 var(--fd);letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding-top:10px}
+.content-row input,.content-row textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:#fff;font:500 .9rem var(--fb)}
+.content-row textarea{min-height:80px;resize:vertical}
+.content-array-item{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;position:relative}
+.content-array-item .del-item{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;z-index:2}
+.add-item-btn{border:1px dashed var(--border-strong);background:none;color:var(--muted);border-radius:10px;padding:10px 16px;font:600 .82rem var(--fb);cursor:pointer;width:100%}
+.ct-head{margin:20px 0 10px;color:var(--green);font:800 .9rem var(--fd)}
+.mod-row{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.03);margin-bottom:8px}
+.mod-row b{font:700 .88rem var(--fd)}
+.mod-row .md{display:block;color:var(--muted);font-size:.75rem}
+.att-row{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:.8rem}
+.att-row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-row .sz{color:var(--muted);font-size:.7rem}
+.upload-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.upload-btn{position:relative;overflow:hidden}
+.upload-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.modal-overlay{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.3s}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:rgba(14,14,14,.92);backdrop-filter:blur(24px);border:1px solid var(--border-strong);border-radius:20px;padding:30px}
+.modal-wide{max-width:720px}
+.modal-overlay.top{z-index:140}
+.modal h3{font:800 1.15rem var(--fd);margin-bottom:6px}
+.modal p{color:var(--muted);font-size:.8rem;margin-bottom:18px;line-height:1.6}
+.modal label{display:block;font:700 .72rem/1 var(--fd);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:14px 0 7px}
+.modal input[type=text],.modal input[type=password]{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:#fff;font-size:.88rem}
+.modal .chk{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:.85rem;color:#ddd}
+.modal .chk input{width:16px;height:16px;accent-color:var(--green)}
+.modal-actions{display:flex;gap:10px;margin-top:22px}
+.modal-actions .btn{flex:1}
+.tg-test-result{font-size:.78rem;margin-top:10px;min-height:18px}
+.tg-test-result.ok{color:var(--green)} .tg-test-result.err{color:var(--red)}
+.pay-req{border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;background:rgba(255,255,255,.03)}
+.pay-req .pq-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.pay-req .pq-sum{font:900 1.2rem/1 var(--fd);color:var(--green)}
+.pay-req .pq-meta{color:var(--muted);font-size:.78rem}
+.pay-req .pq-req{font-size:.85rem;word-break:break-all;margin:6px 0}
+.pay-req .pq-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+footer{padding:26px 0 40px;color:#555;font-size:.75rem;text-align:center}
+@media (max-width:900px){.chat-console{grid-template-columns:1fr;height:auto}.conv-list{max-height:200px}.thread{height:480px}.an-grid{grid-template-columns:1fr}.drawer{width:100vw}}
+@media (max-width:700px){.content-row{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="loginScreen">
+<div class="login glass" id="loginBox">
+<h1>Админка LSA</h1>
+<p>PIN-код для доступа к CRM, чату, аналитике и CMS</p>
+<input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="••••" aria-label="PIN-код">
+<div class="err" id="pinErr"></div>
+<button class="btn btn-white" style="width:100%" id="pinBtn">Войти</button>
+</div>
+</div>
+<div class="wrap" id="dash" hidden>
+<header class="head">
+<h1>LSA · Админка</h1>
+<span class="live"><i></i>LIVE</span>
+<span class="tg-state" id="tgState"><i></i>Telegram</span>
+<div class="head-actions">
+<a class="btn btn-ghost" href="index.html" target="_blank">Открыть сайт</a>
+<button class="btn btn-ghost" id="tgBtn">⚙ Telegram</button>
+<button class="btn btn-ghost" id="demoBtn">Демо-заявка</button>
+<button class="btn btn-ghost" id="exportBtn">Экспорт CSV</button>
+<button class="btn btn-danger" id="clearBtn">Очистить</button>
+<button class="btn btn-ghost" id="logoutBtn">Выйти</button>
+</div>
+</header>
+<nav class="tabs" aria-label="Разделы">
+<button class="active" data-tab="leads">Заявки</button>
+<button data-tab="chat">Чат<span class="tab-badge" id="chatBadge" hidden>0</span></button>
+<button data-tab="analytics">Аналитика</button>
+<button data-tab="academy">🎓 Академия</button>
+<button data-tab="manual">📘 Франшиза</button>
+<button data-tab="settings">⚙ Настройки</button>
+<button data-tab="content">📝 Контент</button>
+<button data-tab="users">👥 Пользователи</button>
+<button data-tab="payouts">💸 Выплаты</button>
+</nav>
+<section id="viewLeads">
+<div class="stats">
+<div class="stat glass"><b id="stTotal">0</b><span>Всего заявок</span></div>
+<div class="stat glass green"><b id="stNew">0</b><span>Новые</span></div>
+<div class="stat glass orange"><b id="stProc">0</b><span>В работе</span></div>
+<div class="stat glass"><b id="stDone">0</b><span>Закрыто</span></div>
+<div class="stat glass"><b id="stToday">0</b><span>Сегодня</span></div>
+</div>
+<div class="toolbar glass">
+<input type="search" id="search" placeholder="Поиск: имя, контакт, цель, тег…">
+<div class="filters" id="filters">
+<button data-f="all" class="active">Все</button>
+<button data-f="new">Новые</button>
+<button data-f="processing">В работе</button>
+<button data-f="done">Закрыто</button>
+</div>
+</div>
+<div class="quickrow glass" style="padding-top:12px">
+<button class="qchip" data-q="tg">@ Telegram</button>
+<button class="qchip" data-q="overdue">⏰ Просрочено</button>
+<button class="qchip" data-q="next">📅 Есть след. шаг</button>
+<span class="sep"></span>
+<span class="tagcloud" id="tagCloud"></span>
+</div>
+<div class="glass table-wrap" style="margin-top:12px">
+<table aria-label="Заявки">
+<thead><tr><th>Время</th><th>Заявитель</th><th>Контакт</th><th>Цель</th><th>Источник</th><th>След. шаг</th><th>Статус</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="empty" id="empty" hidden><b>Пока пусто</b>Оставьте заявку на сайте или нажмите «Демо-заявка».</div>
+</div>
+</section>
+<section id="viewChat" hidden>
+<div class="chat-console">
+<aside class="conv-list glass" id="convList" aria-label="Диалоги"></aside>
+<section class="thread glass">
+<header class="thread-head">
+<b id="threadTitle">Диалог не выбран</b>
+<span class="hint" id="threadHint"></span>
+<button class="btn btn-ghost btn-sm" id="simBtn">＋ сообщение клиента (тест)</button>
+</header>
+<div class="thread-msgs" id="threadMsgs"><div class="chat-empty"><b>Нет диалогов</b>Напишите из виджета чата на сайте.</div></div>
+<form class="reply" id="replyForm">
+<input type="text" id="replyText" placeholder="Ответить клиенту… (Enter — отправить)" autocomplete="off">
+<button class="btn btn-white" type="submit">Отправить</button>
+</form>
+</section>
+</div>
+</section>
+<section id="viewAnalytics" hidden>
+<div class="stats" id="kpiRow"></div>
+<div class="an-grid">
+<div class="glass an-card"><h3>Заявки за 14 дней</h3><div class="bars" id="chartDays"></div></div>
+<div class="glass an-card"><h3>Источники</h3><div id="chartSource"></div></div>
+<div class="glass an-card"><h3>Цели заявок</h3><div id="chartGoals"></div></div>
+<div class="glass an-card"><h3>Воронка заявки<span class="fun-toggle" id="funToggle"><button data-p="all" class="active">Всё время</button><button data-p="today">Сегодня</button></span></h3><div id="funnelBox"></div></div>
+</div>
+</section>
+<section id="viewAcademy" hidden>
+<div class="glass an-card" style="margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+<h3 style="margin:0">🎓 Академия: направления и модули</h3>
+<button class="btn btn-white" id="addDirBtn" style="margin-left:auto">＋ Направление</button>
+</div>
+<div id="dirList"></div>
+</section>
+<section id="viewManual" hidden>
+<div class="glass an-card">
+<h3>📘 Франшиза</h3>
+<div class="content-row"><label>Название</label><input type="text" id="manTitle"></div>
+<div class="content-row"><label>Вступление</label><textarea id="manIntro" style="min-height:80px"></textarea></div>
+<button class="btn btn-white btn-sm" id="manSaveHead">Сохранить шапку</button>
+</div>
+<div class="glass an-card" style="margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+<h3 style="margin:0">Главы</h3>
+<button class="btn btn-white" id="addChBtn" style="margin-left:auto">＋ Глава</button>
+</div>
+<div id="chList"></div>
+</section>
+<section id="viewSettings" hidden>
+<div class="glass an-card"><h3>🛒 Цены</h3><div class="settings-grid">
+<div class="setting-item"><label>Цена франшизы ($)</label><input type="number" id="priceFranchise" value="39" min="1"><small>Основная цена на сайте</small></div>
+<div class="setting-item"><label>Старая цена ($)</label><input type="number" id="priceFranchiseOld" value="99" min="1"><small>Зачёркнутая цена</small></div>
+<div class="setting-item"><label>Академия ($/мес)</label><input type="number" id="priceAcademy" value="99" min="1"><small>Подписка</small></div>
+</div></div>
+<div class="glass an-card" style="margin-top:14px"><h3>📅 Набор в поток</h3><div class="settings-grid">
+<div class="setting-item"><label>Всего мест</label><input type="number" id="spotsTotal" value="20" min="1"></div>
+<div class="setting-item"><label>Занято мест</label><input type="number" id="spotsTaken" value="0" min="0"></div>
+<div class="setting-item"><label>Дата набора</label><input type="date" id="nextStartDate"></div>
+</div></div>
+<div class="glass an-card" style="margin-top:14px"><h3>📢 Объявления</h3><div class="settings-grid">
+<div class="setting-item setting-full"><label>Текст объявления</label><textarea id="announcementText" rows="3"></textarea></div>
+<div class="setting-item"><label class="chk-label"><input type="checkbox" id="announcementActive"> Показывать на сайте</label></div>
+</div></div>
+<div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+<button class="btn btn-white" id="saveSettings">💾 Сохранить настройки</button>
+<button class="btn btn-ghost" id="resetSettings">↺ Сбросить</button>
+<button class="btn btn-ghost" id="previewSettings">👁 Открыть сайт</button>
+</div>
+<div id="settingsMsg" style="margin-top:16px;font-size:.85rem"></div>
+</section>
+<section id="viewContent" hidden>
+<div class="glass an-card" style="margin-bottom:14px">
+<h3>📝 Редактор контента сайта</h3>
+<p style="color:var(--muted);font-size:.82rem;margin-bottom:16px">Маркетинговые тексты лендинга. Содержание модулей и глав — во вкладках «Академия» и «Франшиза».</p>
+<div class="content-tabs" id="contentTabs">
+<button class="ctab active" data-ctab="hero">🏠 Hero</button>
+<button class="ctab" data-ctab="programs">📚 Программы</button>
+<button class="ctab" data-ctab="bonuses">🎁 Бонусы</button>
+<button class="ctab" data-ctab="results">✅ Результаты</button>
+<button class="ctab" data-ctab="faq">❓ FAQ</button>
+<button class="ctab" data-ctab="reviews">💬 Отзывы</button>
+<button class="ctab" data-ctab="footer">🔻 Футер</button>
+</div>
+</div>
+<div id="contentEditor" class="glass an-card"></div>
+<div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+<button class="btn btn-white" id="saveContent">💾 Сохранить контент</button>
+<button class="btn btn-ghost" id="resetContent">↺ Сбросить</button>
+<button class="btn btn-ghost" id="exportContent">📤 Экспорт JSON</button>
+<button class="btn btn-ghost" id="importContentBtn">📥 Импорт JSON</button>
+<input type="file" id="importFile" accept=".json" hidden>
+</div>
+<div id="contentMsg" style="margin-top:16px;font-size:.85rem"></div>
+</section>
+<section id="viewUsers" hidden>
+<div class="stats" style="margin-bottom:14px">
+<div class="stat glass"><b id="refPartners">0</b><span>Активных партнёров</span></div>
+<div class="stat glass green"><b id="refAccrued">$0</b><span>Начислено реферальных</span></div>
+<div class="stat glass"><b id="refTx">0</b><span>Покупок по рефералке</span></div>
+</div>
+<div class="glass an-card" style="margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+<h3 style="margin:0">👥 Доступы к кабинету</h3>
+<button class="btn btn-white" id="addUserBtn" style="margin-left:auto">＋ Выдать доступ</button>
+</div>
+<div class="glass table-wrap">
+<table aria-label="Пользователи">
+<thead><tr><th>Создан</th><th>Имя</th><th>Email</th><th>Telegram</th><th>Рефералка</th><th>Франшиза</th><th>Академия</th><th>Вход</th><th></th></tr></thead>
+<tbody id="userRows"></tbody>
+</table>
+<div class="empty" id="usersEmpty" hidden><b>Пока нет пользователей</b>Нажмите «＋ Выдать доступ».</div>
+</div>
+</section>
+<section id="viewPayouts" hidden>
+<div class="stats" id="payStats"></div>
+<div id="payList"></div>
+</section>
+<footer>Realtime: localStorage + Supabase sync между устройствами.</footer>
+</div>
+<div class="drawer-backdrop" id="drawerBack"></div>
+<aside class="drawer" id="drawer" aria-label="Карточка заявки">
+<header><div><b id="dName">—</b><span class="d-sub" id="dSub"></span></div><button class="del" id="dClose" aria-label="Закрыть карточку">✕</button></header>
+<div class="drawer-body" id="drawerBody"></div>
+</aside>
+<div class="modal-overlay" id="tgModal"><div class="modal">
+<h3>Telegram-уведомления</h3>
+<p>Токен от <b>@BotFather</b>; chat_id — через getUpdates после сообщения боту.</p>
+<label for="tgToken">Bot token</label><input type="text" id="tgToken">
+<label for="tgChatId">Chat ID</label><input type="text" id="tgChatId">
+<label class="chk"><input type="checkbox" id="tgOn"> Уведомления включены</label>
+<label class="chk"><input type="checkbox" id="tgLeads" checked> Новые заявки</label>
+<label class="chk"><input type="checkbox" id="tgChat" checked> Сообщения чата</label>
+<div class="modal-actions"><button class="btn btn-ghost" id="tgCancel">Отмена</button><button class="btn btn-ghost" id="tgTest">Тест</button><button class="btn btn-white" id="tgSave">Сохранить</button></div>
+<div class="tg-test-result" id="tgResult"></div>
+</div></div>
+<div class="modal-overlay" id="dirModal"><div class="modal">
+<h3>Направление Академии</h3>
+<label for="dirKey">Ключ (латиницей)</label><input type="text" id="dirKey" placeholder="body">
+<label for="dirTitle">Название</label><input type="text" id="dirTitle">
+<label for="dirSub">Подзаголовок</label><input type="text" id="dirSub">
+<label for="dirFlow">Flow (через →)</label><input type="text" id="dirFlow">
+<div class="modal-actions"><button class="btn btn-ghost" id="dirCancel">Отмена</button><button class="btn btn-white" id="dirSave">Сохранить</button></div>
+</div></div>
+<div class="modal-overlay" id="modModal"><div class="modal modal-wide">
+<h3 id="modModalTitle">Модуль</h3>
+<label for="modTitle">Название</label><input type="text" id="modTitle">
+<label for="modDesc">Краткое описание</label><input type="text" id="modDesc">
+<label>Текст статьи</label><div id="modArticleBox"></div>
+<label>Файлы (PDF / аудио / фото)</label>
+<div id="modFilesList"></div>
+<div class="upload-row">
+<button class="btn btn-ghost btn-sm upload-btn">📕 PDF<input type="file" id="modUpPdf" accept="application/pdf"></button>
+<button class="btn btn-ghost btn-sm upload-btn">🎧 Аудио<input type="file" id="modUpAudio" accept="audio/*"></button>
+<button class="btn btn-ghost btn-sm upload-btn">🖼 Фото<input type="file" id="modUpImg" accept="image/*"></button>
+</div>
+<label>Подмодули</label>
+<div id="modSubsList"></div>
+<button class="add-item-btn" id="addSubBtn" type="button">＋ Подмодуль</button>
+<div class="modal-actions"><button class="btn btn-ghost" id="modCancel">Отмена</button><button class="btn btn-white" id="modSave">Сохранить</button></div>
+</div></div>
+<div class="modal-overlay" id="chModal"><div class="modal modal-wide">
+<h3>Глава</h3>
+<label for="chTitle">Название главы</label><input type="text" id="chTitle">
+<label>Текст главы</label><div id="chArticleBox"></div>
+<label>Файлы (PDF / аудио / фото)</label>
+<div id="chFilesList"></div>
+<div class="upload-row">
+<button class="btn btn-ghost btn-sm upload-btn">📕 PDF<input type="file" id="chUpPdf" accept="application/pdf"></button>
+<button class="btn btn-ghost btn-sm upload-btn">🎧 Аудио<input type="file" id="chUpAudio" accept="audio/*"></button>
+<button class="btn btn-ghost btn-sm upload-btn">🖼 Фото<input type="file" id="chUpImg" accept="image/*"></button>
+</div>
+<div class="modal-actions"><button class="btn btn-ghost" id="chCancel">Отмена</button><button class="btn btn-white" id="chSave">Сохранить</button></div>
+</div></div>
+<div class="modal-overlay top" id="subModal"><div class="modal modal-wide">
+<h3>Подмодуль</h3>
+<label for="subTitle">Название</label><input type="text" id="subTitle">
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<div style="flex:1;min-width:160px"><label for="subType">Тип материала</label>
+<select id="subType" class="status" style="width:100%"><option value="text">📄 Текст</option><option value="video">🎬 Видео</option><option value="audio">🎧 Аудио</option></select></div>
+<div style="flex:1;min-width:120px"><label for="subDur">Длительность (мин)</label><input type="number" id="subDur" min="0" placeholder="например 25"></div>
+</div>
+<label>Текст / конспект подмодуля</label><div id="subArticleBox"></div>
+<label>Файлы (PDF / аудио / фото)</label>
+<div id="subFilesList"></div>
+<div class="upload-row">
+<button class="btn btn-ghost btn-sm upload-btn">📕 PDF<input type="file" id="subUpPdf" accept="application/pdf"></button>
+<button class="btn btn-ghost btn-sm upload-btn">🎧 Аудио<input type="file" id="subUpAudio" accept="audio/*"></button>
+<button class="btn btn-ghost btn-sm upload-btn">🖼 Фото<input type="file" id="subUpImg" accept="image/*"></button>
+</div>
+<div class="modal-actions"><button class="btn btn-ghost" id="subCancel">Отмена</button><button class="btn btn-white" id="subSave">Сохранить</button></div>
+</div></div>
+<div class="modal-overlay" id="userModal"><div class="modal">
+<h3>Выдать доступ к кабинету</h3>
+<p>Клиент входит по email + паролю. Реферальный код выдаётся автоматически.</p>
+<label for="uName">Имя</label><input type="text" id="uName">
+<label for="uEmail">Email (логин)</label><input type="text" id="uEmail">
+<label for="uTg">Telegram</label><input type="text" id="uTg" placeholder="@username">
+<label for="uPass">Пароль</label><input type="text" id="uPass" placeholder="мин. 6 символов">
+<label class="chk"><input type="checkbox" id="uFr" checked> Франшиза оплачена</label>
+<label class="chk"><input type="checkbox" id="uAc"> Академия подключена</label>
+<div class="modal-actions"><button class="btn btn-ghost" id="uCancel">Отмена</button><button class="btn btn-white" id="uSave">Создать аккаунт</button></div>
+<div class="tg-test-result" id="uErr"></div>
+</div></div>
+<div class="modal-overlay" id="payModal"><div class="modal">
+<h3 id="payModalTitle">Выплата</h3>
+<div id="payModalBody"></div>
+<div class="modal-actions"><button class="btn btn-ghost" id="payCancel">Отмена</button><button class="btn btn-white" id="payConfirm">Подтвердить</button></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="sync.js"></script>
+<script src="files.js"></script>
+<script src="editor.js"></script>
+<script>
+(() => {
+'use strict';
+const ADMIN_PIN='2580';
+const LS_LEADS='lsa_leads',LS_CHAT='lsa_chat',LS_META='lsa_chat_meta',LS_TG='lsa_tg',LS_FUNNEL='lsa_funnel',LS_SETTINGS='lsa_settings',LS_CONTENT='lsa_content',LS_USERS='lsa_users',LS_ACADEMY='lsa_academy',LS_MANUAL='lsa_manual',LS_PAYOUTS='lsa_payouts';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escAttr=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const todayStr=()=>new Date().toISOString().slice(0,10);
+const channel=('BroadcastChannel' in window)?new BroadcastChannel('lsa-admin'):null;
+let filter='all',search='',quick={tg:false,overdue:false,next:false},activeTags=new Set();
+let knownLeadIds=new Set(),knownMsgIds=new Set(),firstRender=true,lastChatSig='',adminNotifiedLeads=new Set();
+let currentVid=null,activeTab='leads',currentLeadId=null,funnelPeriod='all',currentCTab='hero';
+let editDirIndex=-1,editModPath=null,editModFiles=[],editChIndex=-1,editChFiles=[],modEditor=null,chEditor=null;
+let payModalMode=null,payModalId=null,knownPayoutIds=null;
+let editSubIndex=null,editSubFiles=[],subEditor=null,editModSubs=[];
+const getLeads=()=>{try{return JSON.parse(localStorage.getItem(LS_LEADS))||[]}catch{return[]}};
+const saveLeads=l=>localStorage.setItem(LS_LEADS,JSON.stringify(l));
+const getChat=()=>{try{return (JSON.parse(localStorage.getItem(LS_CHAT))||[]).map((m,i)=>({id:m.id||('legacy'+i),vid:m.vid||'legacy',from:m.from||'user',text:m.text||'',t:m.t||Date.now()}))}catch{return[]}};
+const saveChat=list=>{localStorage.setItem(LS_CHAT,JSON.stringify(list));if(channel)channel.postMessage({type:'chat'})};
+const pushChat=msg=>{const l=getChat();msg.id=msg.id||uid('m');msg.t=msg.t||Date.now();l.push(msg);saveChat(l);return msg};
+const getMeta=()=>{try{return JSON.parse(localStorage.getItem(LS_META))||{read:{}}}catch{return{read:{}}}};
+const setRead=vid=>{const m=getMeta();m.read[vid]=Date.now();localStorage.setItem(LS_META,JSON.stringify(m))};
+const getFunnel=()=>{try{return JSON.parse(localStorage.getItem(LS_FUNNEL))||[]}catch{return[]}};
+const getTg=()=>{try{return JSON.parse(localStorage.getItem(LS_TG))||null}catch{return null}};
+const getUsers=()=>{try{return JSON.parse(localStorage.getItem(LS_USERS))||[]}catch{return[]}};
+const saveUsers=l=>localStorage.setItem(LS_USERS,JSON.stringify(l));
+const getPayouts=()=>{try{return JSON.parse(localStorage.getItem(LS_PAYOUTS))||[]}catch{return[]}};
+const savePayouts=l=>localStorage.setItem(LS_PAYOUTS,JSON.stringify(l));
+const STATUS={new:'Новая',processing:'В работе',done:'Закрыта'};
+const SOURCE={franchise:['Франшиза','fr'],academy:['Академия','ac']};
+const PAY_METHODS={'card':'Банковская карта','sbp':'СБП','usdt':'USDT TRC-20','other':'Другое'};
+const PAY_STATUS={pending:['На рассмотрении','var(--orange)'],paid:['Выплачено','var(--green)'],rejected:['Отклонено','var(--red)']};
+const fmtDT=iso=>new Date(iso).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const fmtT=t=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+const isOverdue=l=>l.nextStep&&l.status!=='done'&&l.nextStep<todayStr();
+const genRef=()=>('L'+Math.random().toString(36).slice(2,8)).toUpperCase();
+function cleanPreview(t){let s=String(t).replace(/!?\[[^\]]*\]\([^)]*\)/g,'[фото] ').replace(/^#{1,6}\s*/gm,'').replace(/[*_`]/g,'').replace(/\s*\n+\s*/g,' ').trim();return s.length>70?s.slice(0,70)+'…':(s||'без текста');}
+function msg(sel,text,cls){const el=$(sel);if(!el)return;el.style.color=cls==='ok'?'var(--green)':cls==='err'?'var(--red)':'var(--muted)';el.textContent=text;setTimeout(()=>{el.textContent='';},4000);}
+/* ---------- Академия / Мануал: дефолты ---------- */
+const DEFAULT_ACADEMY={directions:[
+{key:'body',title:'Тело & Энергия',subtitle:'Фундамент: физика определяет всё остальное',flow:'Тренировки → Питание → Восстановление → Энергия',modules:[
+{id:'b1',title:'Аудит энергии: сон, питание, стресс',desc:'Диагностика и стартовая точка.',article:'Зафиксируйте точку А: сколько спите, что едите, что выматывает.\nЗаполняйте трекер самочувствия 7 дней подряд — без изменений, только наблюдение.',files:[]},
+{id:'b2',title:'Протокол тренировок под ваш график',desc:'Программы по уровням и времени.',article:'Выберите уровень по аудиту и слоты в неделе (3×45 или 4×30).\nПервые 2 недели — только база: присед, тяга, жим, ходьба.',files:[]},
+{id:'b3',title:'Восстановление: сон и разгрузка',desc:'Протоколы глубокого восстановления.',article:'Правило отбоя: фиксированное время ±30 минут, экраны за час до сна.\nРаз в неделю — разгрузочный день: лёгкая активность, прогулка.',files:[]}]},
+{key:'style',title:'Стиль & Имидж',subtitle:'Внешний апгрейд: первое впечатление за 3 секунды',flow:'Гардероб → Груминг → Посадка → Впечатление',modules:[
+{id:'s1',title:'Ревизия гардероба за 60 минут',desc:'Что оставить, что убрать.',article:'Три корзины: ношу, переделать, убрать.\nОставляйте только то, что сидит хорошо и комбинируется минимум с тремя вещами.',files:[]},
+{id:'s2',title:'Капсула под задачу и бюджет',desc:'Схемы покупок без переплат.',article:'Соберите капсулу из 12–15 вещей: 2 пары обуви, 4 верха, 2 низа, верхний слой, аксессуары.\nПравило бюджета: 60% — база, 30% — обувь и верхний слой, 10% — акценты.',files:[]}]},
+{key:'mind',title:'Мышление & Цели',subtitle:'Операционная система головы',flow:'Убеждения → Цели → План → Фокус',modules:[
+{id:'m1',title:'Аудит убеждений и стоп-листов',desc:'Находим тормозящие установки.',article:'Выпишите 10 формулировок «у меня не получится, потому что…».\nПротив каждой — факт-опровержение из вашей жизни и рабочая переформулировка.',files:[]},
+{id:'m2',title:'Декомпозиция цели на 90 дней',desc:'Цель → шаги → недели.',article:'Одна цель на 90 дней, измеримая и с дедлайном.\nРазбейте на 3 этапа по 30 дней, каждый этап — на недельные результаты.',files:[]}]},
+{key:'relations',title:'Отношения & Коммуникация',subtitle:'Связи решают — и мы учим их строить',flow:'Стержень → Диалог → Близость → Связи',modules:[
+{id:'r1',title:'Внутренний стержень и границы',desc:'Опора и правила общения.',article:'Сформулируйте 5 личных границ: что приемлемо, что нет, и как вы сообщаете об этом.\nТренируйте «нет» без оправданий: одна практика в день.',files:[]},
+{id:'r2',title:'Активное слушание и вопросы',desc:'Техники диалога.',article:'Правило 70/30: 70% слушаете, 30% говорите.\nТри типа вопросов: уточняющие, отражающие чувства, открывающие темы.',files:[]}]},
+{key:'money',title:'Заработок & Карьера',subtitle:'Связка: навык → трафик → деньги',flow:'Навыки → Позиционирование → Трафик → Доход',modules:[
+{id:'e1',title:'Аудит навыков и рынка',desc:'Что монетизировать сейчас.',article:'Список из 5 навыков, за которые вам платили или могли бы платить.\nСверьте с рынком: 3 вакансии/заказа под каждый навык, средний чек.',files:[]},
+{id:'e2',title:'Упаковка и позиционирование',desc:'Оффер и витрина.',article:'Формула оффера: кому + какой результат + за какой срок + гарантия.\nВитрина: один профиль/лендинг, 3 кейса или демо-работы, контакт в один клик.',files:[]}]}
+]};
+const DEFAULT_MANUAL={title:'Текстовый мануал LSA',intro:'Пошаговое руководство системы: 5 направлений, 60+ шагов.',chapters:[
+{id:'c1',title:'Глава 1. Система и диагностика',article:'Как пользоваться мануалом: точка А, метрики, ритм работы по трекам.\nНачните с диагностики каждого направления и зафиксируйте стартовые цифры.',files:[]},
+{id:'c2',title:'Глава 2. Тело и энергия',article:'Сон, тренировки, питание: базовые протоколы с чек-листами.\nПорядок внедрения: сон → тренировки → питание, по одной привычке за неделю.',files:[]},
+{id:'c3',title:'Глава 3. Стиль и имидж',article:'Гардероб, груминг, посадка: пошаговые инструкции и списки покупок.\nМинимальный набор на старт: 12 вещей, 2 пары обуви, 1 верхний слой.',files:[]},
+{id:'c4',title:'Глава 4. Мышление и цели',article:'Цели на 90 дней, планирование недели, протоколы фокуса.\nОдна цель на квартал, еженедельный час планирования, ретроспектива по воскресеньям.',files:[]},
+{id:'c5',title:'Глава 5. Отношения и доход',article:'Диалог, границы, нетворкинг; связка навык → трафик → деньги.\nФинансовый трекер ведётся ежедневно, сверка — раз в неделю.',files:[]}]};
+function getAcademy(){try{const a=JSON.parse(localStorage.getItem(LS_ACADEMY));return (a&&Array.isArray(a.directions)&&a.directions.length)?a:DEFAULT_ACADEMY;}catch(e){return DEFAULT_ACADEMY;}}
+function saveAcademy(a){localStorage.setItem(LS_ACADEMY,JSON.stringify(a));}
+function getManual(){try{const m=JSON.parse(localStorage.getItem(LS_MANUAL));return (m&&Array.isArray(m.chapters)&&m.chapters.length)?m:DEFAULT_MANUAL;}catch(e){return DEFAULT_MANUAL;}}
+function saveManual(m){localStorage.setItem(LS_MANUAL,JSON.stringify(m));}
+/* ---------- Telegram ---------- */
+function tgSend(text){const cfg=getTg();if(!cfg||!cfg.enabled||!cfg.token||!cfg.chatId)return Promise.reject('disabled');
+return fetch('https://api.telegram.org/bot'+cfg.token+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:cfg.chatId,text:text})});}
+function tgLeadText(l){const u=l.utm&&Object.keys(l.utm).length?'\n🔗 UTM: '+Object.values(l.utm).join(' / '):'';
+return '📇 ЗАЯВКА '+l.id+' (из админки)\n👤 '+l.name+'\n📞 '+l.contact+(l.email?'\n✉️ '+l.email:'')+'\n🎯 '+l.goal+'\n📦 '+((SOURCE[l.source]||['Сайт'])[0])+u;}
+function tgNewLeadText(l){const u=l.utm&&Object.keys(l.utm).length?'\n🔗 UTM: '+Object.values(l.utm).join(' / '):'';
+return '🟢 НОВАЯ ЗАЯВКА '+l.id+'\n👤 '+l.name+'\n📞 '+l.contact+(l.email?'\n✉️ '+l.email:'')+'\n🎯 Цель: '+l.goal+'\n📦 Источник: '+((SOURCE[l.source]||['Сайт'])[0])+(l.refCode?'\n🔗 Реферал: '+l.refCode:'')+u;}
+function refreshTgState(){const cfg=getTg(),el=$('#tgState');el.classList.toggle('on',!!(cfg&&cfg.enabled&&cfg.token&&cfg.chatId));}
+/* ---------- Auth ---------- */
+function tryLogin(){if($('#pinInput').value===ADMIN_PIN){sessionStorage.setItem('lsa_admin','1');showDash();}
+else{$('#pinErr').textContent='Неверный PIN-код';$('#loginBox').classList.remove('shake');void $('#loginBox').offsetWidth;$('#loginBox').classList.add('shake');}}
+function showDash(){$('#loginScreen').hidden=true;$('#dash').hidden=false;
+knownMsgIds=new Set(getChat().map(m=>m.id));
+adminNotifiedLeads=new Set(getLeads().map(l=>l.id));
+refreshTgState();renderAll();listenRealtime();if($('#priceFranchise'))renderSettings();}
+$('#pinBtn').addEventListener('click',tryLogin);
+$('#pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin();});
+$('#logoutBtn').addEventListener('click',()=>{sessionStorage.removeItem('lsa_admin');location.reload();});
+setTimeout(()=>{if(sessionStorage.getItem('lsa_admin')==='1')showDash();},0);
+/* ---------- Табы (включая payouts) ---------- */
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+activeTab=b.dataset.tab;
+$$('.tabs button').forEach(x=>x.classList.toggle('active',x===b));
+['leads','chat','analytics','academy','manual','settings','content','users','payouts'].forEach(t=>{const el=$('#view'+t.charAt(0).toUpperCase()+t.slice(1));if(el)el.hidden=(t!==activeTab);});
+if(activeTab==='chat'){renderConvs();renderThread();}
+if(activeTab==='analytics')renderAnalytics();
+if(activeTab==='academy')renderAcademy();
+if(activeTab==='manual')renderManual();
+if(activeTab==='settings')renderSettings();
+if(activeTab==='content')renderContentEditor(currentCTab);
+if(activeTab==='users')renderUsers();
+if(activeTab==='payouts')renderPayouts();
+}));
+/* ---------- Заявки ---------- */
+function filteredLeads(){return getLeads().filter(l=>{
+if(filter!=='all'&&l.status!==filter)return false;
+if(search){const hay=[l.name,l.contact,l.email,l.goal,(l.tags||[]).join(' ')].join(' ').toLowerCase();if(!hay.includes(search))return false;}
+if(quick.tg&&!String(l.contact).startsWith('@'))return false;
+if(quick.overdue&&!isOverdue(l))return false;
+if(quick.next&&!l.nextStep)return false;
+if(activeTags.size&&!(l.tags||[]).some(t=>activeTags.has(t)))return false;
+return true;});}
+function renderTagCloud(){const counts={};getLeads().forEach(l=>(l.tags||[]).forEach(t=>counts[t]=(counts[t]||0)+1));
+$('#tagCloud').innerHTML=Object.entries(counts).map(([t,c])=>'<button data-tag="'+escAttr(t)+'" class="'+(activeTags.has(t)?'active':'')+'">#'+esc(t)+' · '+c+'</button>').join('')||'<span style="font-size:.72rem;color:#555">тегов пока нет</span>';}
+function renderLeads(){const leads=getLeads();
+$('#stTotal').textContent=leads.length;$('#stNew').textContent=leads.filter(l=>l.status==='new').length;
+$('#stProc').textContent=leads.filter(l=>l.status==='processing').length;$('#stDone').textContent=leads.filter(l=>l.status==='done').length;
+const td=new Date().toDateString();$('#stToday').textContent=leads.filter(l=>new Date(l.createdAt).toDateString()===td).length;
+const list=filteredLeads();$('#empty').hidden=list.length>0;
+$('#rows').innerHTML=list.map(l=>{const src=SOURCE[l.source]||['Сайт','fr'];const tags=(l.tags||[]).map(t=>'<span class="mini-tag">#'+esc(t)+'</span>').join('');
+return '<tr data-id="'+l.id+'"><td style="white-space:nowrap;color:var(--muted)">'+fmtDT(l.createdAt)+'</td>'+
+'<td><span class="l-name">'+esc(l.name)+'</span>'+(isOverdue(l)?'<span class="od-icon">⏰</span>':'')+tags+(l.about?'<span class="l-about">'+esc(l.about)+'</span>':'')+'</td>'+
+'<td><a class="contact" href="'+(String(l.contact).startsWith('@')?'https://t.me/'+String(l.contact).slice(1):'tel:'+escAttr(l.contact))+'" target="_blank" rel="noopener">'+esc(l.contact)+'</a>'+(l.email?'<span class="l-sub">'+esc(l.email)+'</span>':'')+'</td>'+
+'<td>'+esc(l.goal)+'</td><td><span class="badge '+src[1]+'">'+src[0]+'</span></td>'+
+'<td style="white-space:nowrap;color:'+(isOverdue(l)?'var(--orange)':'var(--muted)')+'">'+(l.nextStep?new Date(l.nextStep).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'}):'—')+'</td>'+
+'<td><select class="status" data-status="'+l.id+'">'+Object.keys(STATUS).map(s=>'<option value="'+s+'"'+(l.status===s?' selected':'')+'>'+STATUS[s]+'</option>').join('')+'</select></td>'+
+'<td><button class="del" data-del="'+l.id+'">✕</button></td></tr>';}).join('');
+if(!firstRender)list.forEach(l=>{if(!knownLeadIds.has(l.id)){const tr=document.querySelector('tr[data-id="'+l.id+'"]');if(tr)tr.classList.add('flash');beep();notifyLeadAdmin(l);}});
+knownLeadIds=new Set(leads.map(l=>l.id));firstRender=false;renderTagCloud();}
+/* TG-уведомление о заявке, прилетевшей по синку (админка открыта) */
+function notifyLeadAdmin(l){
+if(adminNotifiedLeads.has(l.id))return;
+adminNotifiedLeads.add(l.id);
+const cfg=getTg();
+if(cfg&&cfg.notifyLeads!==false){tgSend(tgNewLeadText(l)).catch(()=>{});}
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;$$('#filters button').forEach(x=>x.classList.toggle('active',x===b));renderLeads();});
+document.querySelector('.quickrow').addEventListener('click',e=>{const q=e.target.closest('[data-q]');const tg=e.target.closest('[data-tag]');
+if(q){quick[q.dataset.q]=!quick[q.dataset.q];q.classList.toggle('active',quick[q.dataset.q]);renderLeads();}
+if(tg){const t=tg.dataset.tag;if(activeTags.has(t))activeTags.delete(t);else activeTags.add(t);renderLeads();}});
+$('#search').addEventListener('input',e=>{search=e.target.value.trim().toLowerCase();renderLeads();});
+$('#rows').addEventListener('change',e=>{const sel=e.target.closest('[data-status]');if(!sel)return;mutateLead(sel.dataset.status,l=>{l.status=sel.value;},'Статус → '+STATUS[sel.value]);});
+$('#rows').addEventListener('click',e=>{const del=e.target.closest('[data-del]');
+if(del){e.stopPropagation();if(confirm('Удалить заявку?')){saveLeads(getLeads().filter(l=>l.id!==del.dataset.del));renderLeads();}return;}
+if(e.target.closest('select,a,input,button'))return;
+const tr=e.target.closest('tr[data-id]');if(tr)openDrawer(tr.dataset.id);});
+/* ---------- Реферальные начисления (20% при закрытии заявки) ---------- */
+const REF_PERCENT=20;
+function creditReferral(l){
+const list=getUsers();
+const u=list.find(x=>x.refCode&&x.refCode===l.refCode);
+if(!u)return;
+const s=loadSettings();
+const price=l.source==='academy'?(+s.priceAcademy||99):(+s.priceFranchise||39);
+const amount=+(price*REF_PERCENT/100).toFixed(2);
+u.refStats=u.refStats||{count:0,earned:0,tx:[]};
+u.refStats.count=(u.refStats.count||0)+1;
+u.refStats.earned=+((u.refStats.earned||0)+amount).toFixed(2);
+u.refStats.tx=u.refStats.tx||[];
+u.refStats.tx.unshift({id:l.id,product:l.source==='academy'?'Академия':'Франшиза',amount:amount,date:new Date().toISOString()});
+saveUsers(list);
+l.refCredited=true;
+}
+function mutateLead(id,fn,hist){const leads=getLeads();const l=leads.find(x=>x.id===id);if(!l)return;fn(l);
+if(l.status==='done'&&l.refCode&&!l.refCredited)creditReferral(l);
+l.history=l.history||[];if(hist)l.history.unshift({t:Date.now(),text:hist});
+saveLeads(leads);renderLeads();if(currentLeadId===id)renderDrawer();}
+/* ---------- Карточка заявки ---------- */
+function openDrawer(id){currentLeadId=id;renderDrawer();$('#drawer').classList.add('open');$('#drawerBack').classList.add('open');}
+function closeDrawer(){currentLeadId=null;$('#drawer').classList.remove('open');$('#drawerBack').classList.remove('open');}
+$('#dClose').addEventListener('click',closeDrawer);$('#drawerBack').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('open'))closeDrawer();});
+function renderDrawer(){const l=getLeads().find(x=>x.id===currentLeadId);if(!l)return closeDrawer();
+$('#dName').textContent=l.name;$('#dSub').textContent=l.id+' · '+fmtDT(l.createdAt)+' · '+((SOURCE[l.source]||['Сайт'])[0]);
+const utm=l.utm&&Object.keys(l.utm).length?Object.entries(l.utm).map(([k,v])=>k.replace('utm_','')+': '+esc(v)).join(' · '):'<span class="d-muted">без меток</span>';
+$('#drawerBody').innerHTML=
+(isOverdue(l)?'<div class="od-warn">⏰ Просрочен следующий шаг: '+new Date(l.nextStep).toLocaleDateString('ru-RU')+'</div>':'')+
+'<div class="d-sec"><h4>Контакты и статус</h4><div class="d-row"><a class="contact" href="'+(String(l.contact).startsWith('@')?'https://t.me/'+String(l.contact).slice(1):'tel:'+escAttr(l.contact))+'" target="_blank" rel="noopener">'+esc(l.contact)+'</a>'+
+'<select class="status" data-act="status">'+Object.keys(STATUS).map(s=>'<option value="'+s+'"'+(l.status===s?' selected':'')+'>'+STATUS[s]+'</option>').join('')+'</select></div>'+
+(l.email?'<div class="d-row d-muted">✉️ '+esc(l.email)+'</div>':'')+'<div class="d-row d-muted">🎯 '+esc(l.goal)+'</div>'+
+(l.refCode?'<div class="d-row d-muted">🔗 Реферал: '+esc(l.refCode)+(l.refCredited?' · вознаграждение начислено':' · ждёт подтверждения покупки')+'</div>':'')+
+(l.about?'<div class="d-row d-muted">💬 '+esc(l.about)+'</div>':'')+'<div class="d-row d-muted">🔗 '+utm+'</div></div>'+
+'<div class="d-sec"><h4>Теги</h4><div>'+((l.tags||[]).map(t=>'<span class="tchip">#'+esc(t)+'<button data-act="untag" data-tag="'+escAttr(t)+'">✕</button></span>').join('')||'<span class="d-muted">нет тегов</span>')+'</div>'+
+'<form data-act-form="addtag" class="d-row" style="margin-top:10px"><input type="text" name="tag" placeholder="горячий, перезвонить…" style="flex:1"><button class="btn btn-ghost btn-sm" type="submit">＋</button></form>'+
+'<div class="d-row" style="margin-top:8px">'+['горячий','перезвонить','оплатил','спам'].map(t=>'<button class="btn btn-ghost btn-sm" data-act="quicktag" data-tag="'+t+'">#'+t+'</button>').join('')+'</div></div>'+
+'<div class="d-sec"><h4>Следующий шаг</h4><div class="d-row"><input type="date" id="dNext" value="'+(l.nextStep||'')+'"><button class="btn btn-ghost btn-sm" data-act="savenext">Сохранить</button>'+
+(l.nextStep?'<button class="btn btn-ghost btn-sm" data-act="clearnext">Сброс</button>':'')+'</div></div>'+
+'<div class="d-sec"><h4>Заметки</h4><form data-act-form="addnote"><textarea name="note" placeholder="Договорились созвониться…"></textarea><button class="btn btn-ghost btn-sm" type="submit" style="margin-top:8px">Добавить</button></form>'+
+'<div style="margin-top:12px">'+((l.notes||[]).map(n=>'<div class="note-item"><time>'+fmtDT(new Date(n.t).toISOString())+'</time>'+esc(n.text)+'</div>').join(''))+'</div></div>'+
+'<div class="d-sec"><h4>Действия</h4><div class="d-row"><button class="btn btn-ghost btn-sm" data-act="tg">📨 В Telegram</button><button class="btn btn-danger btn-sm" data-act="del">Удалить</button></div></div>'+
+'<div class="d-sec"><h4>История</h4>'+((l.history||[]).map(h=>'<div class="hist-item"><time>'+fmtDT(new Date(h.t).toISOString())+'</time>'+esc(h.text)+'</div>').join('')||'<span class="d-muted">изменений пока нет</span>')+'</div>';}
+$('#drawerBody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,id=currentLeadId;
+if(act==='untag')mutateLead(id,l=>{l.tags=(l.tags||[]).filter(t=>t!==b.dataset.tag);},'Тег удалён: #'+b.dataset.tag);
+if(act==='quicktag')mutateLead(id,l=>{l.tags=l.tags||[];if(!l.tags.includes(b.dataset.tag))l.tags.push(b.dataset.tag);},'Тег добавлен: #'+b.dataset.tag);
+if(act==='savenext'){const v=$('#dNext').value;mutateLead(id,l=>{l.nextStep=v||null;},v?'След. шаг: '+v:'След. шаг сброшен');}
+if(act==='clearnext')mutateLead(id,l=>{l.nextStep=null;},'След. шаг сброшен');
+if(act==='tg'){const lead=getLeads().find(x=>x.id===id);tgSend(tgLeadText(lead)).then(()=>{mutateLead(id,()=>{},'Отправлено в Telegram');b.textContent='✅ Отправлено';setTimeout(()=>renderDrawer(),1200);}).catch(()=>{b.textContent='⚠️ TG не настроен';setTimeout(()=>renderDrawer(),1500);});}
+if(act==='del'){if(confirm('Удалить заявку?')){saveLeads(getLeads().filter(l=>l.id!==id));closeDrawer();renderLeads();}}});
+$('#drawerBody').addEventListener('change',e=>{const sel=e.target.closest('[data-act="status"]');if(sel)mutateLead(currentLeadId,l=>{l.status=sel.value;},'Статус → '+STATUS[sel.value]);});
+$('#drawerBody').addEventListener('submit',e=>{const f=e.target.closest('[data-act-form]');if(!f)return;e.preventDefault();
+if(f.dataset.actForm==='addtag'){const v=f.tag.value.trim().toLowerCase();if(!v)return;mutateLead(currentLeadId,l=>{l.tags=l.tags||[];if(!l.tags.includes(v))l.tags.push(v);},'Тег добавлен: #'+v);}
+if(f.dataset.actForm==='addnote'){const v=f.note.value.trim();if(!v)return;mutateLead(currentLeadId,l=>{l.notes=l.notes||[];l.notes.unshift({t:Date.now(),text:v});},'Заметка добавлена');}});
+/* ---------- Чат ---------- */
+function conversations(){const map={};getChat().forEach(m=>{const v=m.vid||'legacy';(map[v]=map[v]||{vid:v,msgs:[],last:null,unread:0});map[v].msgs.push(m);map[v].last=m;});
+const read=getMeta().read||{};Object.values(map).forEach(c=>{c.unread=c.msgs.filter(m=>m.from==='user'&&m.t>(read[c.vid]||0)).length;});
+return Object.values(map).sort((a,b)=>b.last.t-a.last.t);}
+function renderBadge(){const total=conversations().reduce((s,c)=>s+c.unread,0);const b=$('#chatBadge');b.textContent=total;b.hidden=total===0;}
+function renderConvs(){const list=conversations(),box=$('#convList');
+if(!list.length){box.innerHTML='<div class="chat-empty"><b>Пока тихо</b>Диалоги появятся, когда клиент напишет.</div>';renderBadge();return;}
+box.innerHTML=list.map(c=>{const p=c.last.from==='user'?c.last.text:(c.last.from==='admin'?'Вы: '+c.last.text:'бот: '+c.last.text);
+return '<div class="conv '+(c.vid===currentVid?'active':'')+'" data-vid="'+c.vid+'"><div class="conv-top"><b>👤 '+esc(c.vid)+'</b><time>'+fmtT(c.last.t)+'</time></div><span>'+esc(p)+'</span>'+(c.unread?'<span class="c-unread">'+c.unread+'</span>':'')+'</div>';}).join('');renderBadge();}
+$('#convList').addEventListener('click',e=>{const c=e.target.closest('[data-vid]');if(!c)return;currentVid=c.dataset.vid;renderConvs();renderThread();});
+function renderThread(){const box=$('#threadMsgs');
+if(!currentVid){box.innerHTML='<div class="chat-empty"><b>Выберите диалог слева</b></div>';$('#threadTitle').textContent='Диалог не выбран';$('#threadHint').textContent='';return;}
+const msgs=getChat().filter(m=>m.vid===currentVid);$('#threadTitle').textContent='Диалог '+currentVid;$('#threadHint').textContent=msgs.length+' сообщ.';
+box.innerHTML=msgs.length?msgs.map(m=>'<div class="tm '+m.from+'">'+esc(m.text)+'<span class="tm-meta">'+(m.from==='admin'?'оператор':m.from==='bot'?'авто-бот':'клиент')+' · '+fmtT(m.t)+'</span></div>').join(''):'<div class="chat-empty"><b>Пусто</b></div>';
+box.scrollTop=box.scrollHeight;setRead(currentVid);renderBadge();}
+$('#replyForm').addEventListener('submit',e=>{e.preventDefault();const input=$('#replyText'),text=input.value.trim();if(!text||!currentVid)return;pushChat({from:'admin',vid:currentVid,text});input.value='';renderConvs();renderThread();});
+$('#simBtn').addEventListener('click',()=>{const vid=currentVid||('V-TEST'+Math.random().toString(36).slice(2,5).toUpperCase());const n=getChat().filter(m=>m.vid===vid).length+1;pushChat({from:'user',vid:vid,text:'Тестовое сообщение клиента #'+n});currentVid=vid;onNewUserMsg();});
+function onNewUserMsg(){renderConvs();if(activeTab==='chat')renderThread();beep();}
+/* ---------- Аналитика ---------- */
+function hbar(label,count,total,color){return '<div class="hbar"><span class="hb-label">'+esc(label)+'</span><div class="hb-track"><div class="hb-fill" style="width:'+(total?Math.round(count/total*100):0)+'%;background:'+color+'"></div></div><b>'+count+'</b></div>';}
+function renderAnalytics(){const leads=getLeads();const td=new Date().toDateString();
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return d;};
+const c7=leads.filter(l=>new Date(l.createdAt)>=daysAgo(6)).length,c30=leads.filter(l=>new Date(l.createdAt)>=daysAgo(29)).length;
+$('#kpiRow').innerHTML='<div class="stat glass"><b>'+leads.filter(l=>new Date(l.createdAt).toDateString()===td).length+'</b><span>Сегодня</span></div><div class="stat glass green"><b>'+c7+'</b><span>7 дней</span></div><div class="stat glass"><b>'+c30+'</b><span>30 дней</span></div><div class="stat glass"><b>'+leads.length+'</b><span>Всего</span></div><div class="stat glass orange"><b>'+conversations().length+'</b><span>Диалогов</span></div>';
+const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d);}
+const counts=days.map(d=>leads.filter(l=>new Date(l.createdAt).toDateString()===d.toDateString()).length);
+const max=Math.max(...counts,1);
+$('#chartDays').innerHTML=days.map((d,i)=>'<div class="col" title="'+d.toLocaleDateString('ru-RU')+' — '+counts[i]+'"><div class="col-fill" style="height:'+Math.max(counts[i]/max*100,counts[i]?8:2)+'%"></div><span>'+d.getDate()+'</span></div>').join('');
+const fr=leads.filter(l=>l.source!=='academy').length,ac=leads.length-fr;
+$('#chartSource').innerHTML=hbar('Франшиза',fr,leads.length,'#fff')+hbar('Академия',ac,leads.length,'var(--green)');
+const gc={};leads.forEach(l=>{gc[l.goal]=(gc[l.goal]||0)+1;});
+$('#chartGoals').innerHTML=Object.entries(gc).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([g,c])=>hbar(g,c,leads.length,'rgba(255,255,255,.55)')).join('')||'<span class="d-muted">нет данных</span>';
+renderFunnel();}
+function renderFunnel(){const evs=getFunnel().filter(e=>funnelPeriod==='today'?new Date(e.t).toDateString()===new Date().toDateString():true);
+const c=t=>evs.filter(e=>e.type===t).length;
+const stages=[['form_open','Форма открыта'],['step1','Шаг 1 → 2'],['step2','Шаг 2 → 3'],['success','Заявка создана']];
+const first=c('form_open');let prev=null;
+$('#funnelBox').innerHTML=stages.map(([k,label])=>{const n=c(k);const conv=prev===null?100:(prev?Math.round(n/prev*100):0);const w=first?Math.max(Math.round(n/first*100),n?4:0):0;prev=n;
+return '<div class="fun-stage"><div class="fun-top"><span>'+label+'</span><span><b>'+n+'</b> <span class="conv">'+conv+'%</span></span></div><div class="fun-bar"><div class="fun-fill" style="width:'+w+'%"></div></div></div>';}).join('')+
+(first?'<p style="font-size:.75rem;color:var(--muted);margin-top:6px">Сквозная конверсия: <b style="color:var(--green)">'+Math.round(c('success')/first*100)+'%</b></p>':'<p style="font-size:.78rem;color:var(--muted)">События появятся, когда кто-то откроет форму на сайте.</p>');}
+$('#funToggle').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;funnelPeriod=b.dataset.p;$$('#funToggle button').forEach(x=>x.classList.toggle('active',x===b));renderFunnel();});
+/* ---------- TG настройки ---------- */
+const tgModal=$('#tgModal');
+$('#tgBtn').addEventListener('click',()=>{const cfg=getTg()||{};$('#tgToken').value=cfg.token||'';$('#tgChatId').value=cfg.chatId||'';$('#tgOn').checked=!!cfg.enabled;$('#tgLeads').checked=cfg.notifyLeads!==false;$('#tgChat').checked=cfg.notifyChat!==false;$('#tgResult').textContent='';tgModal.classList.add('open');});
+$('#tgCancel').addEventListener('click',()=>tgModal.classList.remove('open'));
+tgModal.addEventListener('click',e=>{if(e.target===tgModal)tgModal.classList.remove('open');});
+$('#tgSave').addEventListener('click',()=>{localStorage.setItem(LS_TG,JSON.stringify({token:$('#tgToken').value.trim(),chatId:$('#tgChatId').value.trim(),enabled:$('#tgOn').checked,notifyLeads:$('#tgLeads').checked,notifyChat:$('#tgChat').checked}));refreshTgState();tgModal.classList.remove('open');});
+$('#tgTest').addEventListener('click',()=>{const res=$('#tgResult');res.className='tg-test-result';res.textContent='Отправляю…';
+const token=$('#tgToken').value.trim(),chatId=$('#tgChatId').value.trim();
+if(!token||!chatId){res.className='tg-test-result err';res.textContent='Заполните токен и chat_id';return;}
+fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chatId,text:'✅ Админка LSA подключена!'})}).then(r=>r.json()).then(j=>{res.className='tg-test-result '+(j.ok?'ok':'err');res.textContent=j.ok?'✅ Доставлено':'❌ '+j.description;}).catch(()=>{res.className='tg-test-result err';res.textContent='❌ Сеть/CORS';});});
+/* ---------- АКАДЕМИЯ ---------- */
+function renderAcademy(){const a=getAcademy();
+$('#dirList').innerHTML=a.directions.map((d,di)=>
+'<div class="glass an-card" style="margin-bottom:14px"><div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">'+
+'<div style="flex:1;min-width:220px"><h3 style="margin-bottom:4px">'+esc(d.title)+' <span class="badge fr" style="margin-left:6px">'+esc(d.key||('dir'+di))+'</span></h3>'+
+'<p style="color:var(--muted);font-size:.8rem">'+esc(d.subtitle||'')+(d.flow?' · '+esc(d.flow):'')+'</p></div>'+
+'<div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" data-diredit="'+di+'">✏️ Направление</button><button class="btn btn-danger btn-sm" data-dirdel="'+di+'">✕</button></div></div>'+
+'<div style="margin-top:14px;display:grid;gap:8px">'+
+(d.modules||[]).map((m,mi)=>'<div class="mod-row"><div style="flex:1;min-width:200px"><b>'+esc(m.title)+'</b>'+
+(m.desc?'<span class="md">'+esc(cleanPreview(m.desc))+'</span>':'')+
+'<span class="md">'+(m.article?'📄 статья':'без статьи')+((m.files||[]).length?' · 📎 '+m.files.length:'')+((m.subs||[]).length?' · 📚 подмодулей: '+m.subs.length:'')+'</span></div>'+
+'<button class="btn btn-ghost btn-sm" data-modedit="'+di+'.'+mi+'">✏️</button><button class="btn btn-danger btn-sm" data-moddel="'+di+'.'+mi+'">✕</button></div>').join('')+
+'<button class="add-item-btn" data-modadd="'+di+'">＋ Модуль в «'+esc(d.title)+'»</button></div></div>').join('');}
+$('#addDirBtn').addEventListener('click',()=>{editDirIndex=-1;$('#dirKey').value='';$('#dirTitle').value='';$('#dirSub').value='';$('#dirFlow').value='';$('#dirModal').classList.add('open');});
+$('#dirCancel').addEventListener('click',()=>$('#dirModal').classList.remove('open'));
+$('#dirSave').addEventListener('click',()=>{const a=getAcademy();
+const data={key:$('#dirKey').value.trim()||('dir'+Date.now().toString(36)),title:$('#dirTitle').value.trim()||'Новое направление',subtitle:$('#dirSub').value.trim(),flow:$('#dirFlow').value.trim()};
+if(editDirIndex>=0&&a.directions[editDirIndex])Object.assign(a.directions[editDirIndex],data);
+else a.directions.push(Object.assign({id:uid('d'),modules:[]},data));
+saveAcademy(a);$('#dirModal').classList.remove('open');renderAcademy();});
+$('#dirList').addEventListener('click',e=>{const a=getAcademy();
+const de=e.target.closest('[data-diredit]'),dd=e.target.closest('[data-dirdel]'),me=e.target.closest('[data-modedit]'),md=e.target.closest('[data-moddel]'),ma=e.target.closest('[data-modadd]');
+if(de){editDirIndex=+de.dataset.diredit;const d=a.directions[editDirIndex];$('#dirKey').value=d.key||'';$('#dirTitle').value=d.title||'';$('#dirSub').value=d.subtitle||'';$('#dirFlow').value=d.flow||'';$('#dirModal').classList.add('open');}
+if(dd){if(!confirm('Удалить направление вместе с модулями?'))return;a.directions.splice(+dd.dataset.dirdel,1);saveAcademy(a);renderAcademy();}
+if(me){const p=me.dataset.modedit.split('.');openModModal(+p[0],+p[1]);}
+if(md){if(!confirm('Удалить модуль?'))return;const p=md.dataset.moddel.split('.');a.directions[+p[0]].modules.splice(+p[1],1);saveAcademy(a);renderAcademy();}
+if(ma){openModModal(+ma.dataset.modadd,null);}});
+/* ---------- Файлы (геттеры) ---------- */
+function renderFilesList(boxId,arr){const box=$(boxId);if(!box)return;
+box.innerHTML=arr.length?arr.map((f,i)=>'<div class="att-row"><span>'+(f.type&&f.type.includes('pdf')?'📕':f.type&&f.type.includes('audio')?'🎧':'')+'</span><span class="nm">'+esc(f.name)+'</span><span class="sz">'+(window.LSAFiles?LSAFiles.fmtSize(f.size):'')+'</span><button class="del" data-fdel="'+i+'">✕</button></div>').join(''):'<p style="color:var(--muted);font-size:.78rem">Файлов нет</p>';}
+function bindFilesList(boxId,getArr,rerender){const box=$(boxId);if(!box)return;
+box.addEventListener('click',async e=>{const b=e.target.closest('[data-fdel]');if(!b)return;
+const arr=getArr();const f=arr[+b.dataset.fdel];
+if(f&&window.LSAFiles){try{await LSAFiles.del(f.id);}catch(err){}}
+arr.splice(+b.dataset.fdel,1);rerender();});}
+function bindUpload(inputId,getArr,rerender){const inp=$(inputId);if(!inp)return;
+inp.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+if(!window.LSAFiles){alert('Не подключён files.js');return;}
+const r=await LSAFiles.addFile(f);if(!r.ok){alert(r.err);}else{getArr().push(r.meta);}
+e.target.value='';rerender();});}
+function openModModal(di,mi){editModPath=[di,mi===null?null:mi];const a=getAcademy();
+const m=mi===null?{title:'',desc:'',article:'',files:[],subs:[]}:a.directions[di].modules[mi];
+editModFiles=JSON.parse(JSON.stringify(m.files||[]));
+editModSubs=JSON.parse(JSON.stringify(m.subs||[]));
+$('#modTitle').value=m.title||'';$('#modDesc').value=m.desc||'';
+modEditor=LSAEditor.mount($('#modArticleBox'),{value:m.article||''});
+renderFilesList('#modFilesList',editModFiles);
+renderSubsList();
+$('#modModal').classList.add('open');}
+/* ---------- Подмодули ---------- */
+const SUB_TYPE={'text':'📄 Текст','video':'🎬 Видео','audio':'🎧 Аудио'};
+function renderSubsList(){const box=$('#modSubsList');if(!box)return;
+box.innerHTML=editModSubs.length?editModSubs.map((s,i)=>'<div class="mod-row"><div style="flex:1;min-width:200px"><b>'+esc(s.title)+'</b><span class="md">'+(SUB_TYPE[s.type]||s.type)+(s.dur?' · '+s.dur+' мин':'')+((s.files||[]).length?' · 📎 '+s.files.length:'')+(s.article?' · 📄 текст':'')+'</span></div><button class="btn btn-ghost btn-sm" data-subedit="'+i+'">✏️</button><button class="btn btn-danger btn-sm" data-subdel="'+i+'">✕</button></div>').join(''):'<p style="color:var(--muted);font-size:.78rem">Подмодулей нет — модуль откроется как единая статья.</p>';}
+$('#modSubsList').addEventListener('click',e=>{
+const ed=e.target.closest('[data-subedit]'),dl=e.target.closest('[data-subdel]');
+if(ed){openSubModal(+ed.dataset.subedit);}
+if(dl){if(!confirm('Удалить подмодуль?'))return;editModSubs.splice(+dl.dataset.subdel,1);renderSubsList();}});
+$('#addSubBtn').addEventListener('click',()=>openSubModal(null));
+function openSubModal(si){editSubIndex=si;
+const s=si===null?{title:'',type:'text',dur:null,article:'',files:[]}:editModSubs[si];
+editSubFiles=JSON.parse(JSON.stringify(s.files||[]));
+$('#subTitle').value=s.title||'';$('#subType').value=s.type||'text';$('#subDur').value=s.dur||'';
+subEditor=LSAEditor.mount($('#subArticleBox'),{value:s.article||''});
+renderFilesList('#subFilesList',editSubFiles);
+$('#subModal').classList.add('open');}
+bindFilesList('#subFilesList',()=>editSubFiles,()=>renderFilesList('#subFilesList',editSubFiles));
+bindUpload('#subUpPdf',()=>editSubFiles,()=>renderFilesList('#subFilesList',editSubFiles));
+bindUpload('#subUpAudio',()=>editSubFiles,()=>renderFilesList('#subFilesList',editSubFiles));
+bindUpload('#subUpImg',()=>editSubFiles,()=>renderFilesList('#subFilesList',editSubFiles));
+$('#subCancel').addEventListener('click',()=>$('#subModal').classList.remove('open'));
+$('#subModal').addEventListener('click',e=>{if(e.target===$('#subModal'))$('#subModal').classList.remove('open');});
+$('#subSave').addEventListener('click',()=>{
+const title=$('#subTitle').value.trim();if(!title)return;
+const data={title:title,type:$('#subType').value,dur:+($('#subDur').value||0)||null,article:subEditor?subEditor.getValue().trim():'',files:editSubFiles};
+if(editSubIndex===null)editModSubs.push(Object.assign({id:uid('s')},data));
+else Object.assign(editModSubs[editSubIndex],data);
+$('#subModal').classList.remove('open');renderSubsList();});
+
+bindFilesList('#modFilesList',()=>editModFiles,()=>renderFilesList('#modFilesList',editModFiles));
+bindUpload('#modUpPdf',()=>editModFiles,()=>renderFilesList('#modFilesList',editModFiles));
+bindUpload('#modUpAudio',()=>editModFiles,()=>renderFilesList('#modFilesList',editModFiles));
+bindUpload('#modUpImg',()=>editModFiles,()=>renderFilesList('#modFilesList',editModFiles));
+$('#modCancel').addEventListener('click',()=>$('#modModal').classList.remove('open'));
+$('#modSave').addEventListener('click',()=>{const a=getAcademy();const di=editModPath[0],mi=editModPath[1];
+const title=$('#modTitle').value.trim();if(!title)return;
+const data={title:title,desc:$('#modDesc').value.trim(),article:modEditor?modEditor.getValue().trim():'',files:editModFiles,subs:editModSubs};
+if(mi===null){a.directions[di].modules=a.directions[di].modules||[];a.directions[di].modules.push(Object.assign({id:uid('m')},data));}
+else Object.assign(a.directions[di].modules[mi],data);
+saveAcademy(a);$('#modModal').classList.remove('open');renderAcademy();});
+/* ---------- МАНУАЛ ---------- */
+function renderManual(){const m=getManual();$('#manTitle').value=m.title||'';$('#manIntro').value=m.intro||'';
+$('#chList').innerHTML=(m.chapters||[]).map((c,ci)=>
+'<div class="glass an-card" style="margin-bottom:12px;display:flex;gap:12px;align-items:flex-start">'+
+'<div style="flex:1;min-width:220px"><h3 style="margin-bottom:6px">'+esc(c.title)+'</h3>'+
+'<span class="md" style="color:var(--muted);font-size:.75rem">'+esc(cleanPreview(c.article||''))+'</span></div>'+
+'<div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" data-chedit="'+ci+'">✏️</button><button class="btn btn-danger btn-sm" data-chdel="'+ci+'">✕</button></div></div>').join('');}
+$('#manSaveHead').addEventListener('click',()=>{const m=getManual();m.title=$('#manTitle').value.trim();m.intro=$('#manIntro').value.trim();saveManual(m);
+const btn=$('#manSaveHead'),old=btn.textContent;btn.textContent='✅ Сохранено';setTimeout(()=>{btn.textContent=old;},2000);});
+$('#addChBtn').addEventListener('click',()=>{editChIndex=-1;editChFiles=[];$('#chTitle').value='';chEditor=LSAEditor.mount($('#chArticleBox'),{value:''});renderFilesList('#chFilesList',editChFiles);$('#chModal').classList.add('open');});
+$('#chList').addEventListener('click',e=>{const m=getManual();
+const ce=e.target.closest('[data-chedit]'),cd=e.target.closest('[data-chdel]');
+if(ce){editChIndex=+ce.dataset.chedit;const c=m.chapters[editChIndex];editChFiles=JSON.parse(JSON.stringify(c.files||[]));$('#chTitle').value=c.title||'';chEditor=LSAEditor.mount($('#chArticleBox'),{value:c.article||''});renderFilesList('#chFilesList',editChFiles);$('#chModal').classList.add('open');}
+if(cd){if(!confirm('Удалить главу?'))return;m.chapters.splice(+cd.dataset.chdel,1);saveManual(m);renderManual();}});
+bindFilesList('#chFilesList',()=>editChFiles,()=>renderFilesList('#chFilesList',editChFiles));
+bindUpload('#chUpPdf',()=>editChFiles,()=>renderFilesList('#chFilesList',editChFiles));
+bindUpload('#chUpAudio',()=>editChFiles,()=>renderFilesList('#chFilesList',editChFiles));
+bindUpload('#chUpImg',()=>editChFiles,()=>renderFilesList('#chFilesList',editChFiles));
+$('#chCancel').addEventListener('click',()=>$('#chModal').classList.remove('open'));
+$('#chSave').addEventListener('click',()=>{const m=getManual();const title=$('#chTitle').value.trim();if(!title)return;
+const data={title:title,article:chEditor?chEditor.getValue().trim():'',files:editChFiles};
+if(editChIndex>=0&&m.chapters[editChIndex])Object.assign(m.chapters[editChIndex],data);
+else m.chapters.push(Object.assign({id:uid('c')},data));
+saveManual(m);$('#chModal').classList.remove('open');renderManual();});
+/* ---------- Настройки сайта ---------- */
+const defaultSettings={priceFranchise:39,priceFranchiseOld:99,priceAcademy:99,spotsTotal:20,spotsTaken:0,nextStartDate:'',announcementText:'',announcementActive:false};
+function loadSettings(){try{return Object.assign({},defaultSettings,JSON.parse(localStorage.getItem(LS_SETTINGS)));}catch(e){return Object.assign({},defaultSettings);}}
+function renderSettings(){const s=loadSettings();$('#priceFranchise').value=s.priceFranchise;$('#priceFranchiseOld').value=s.priceFranchiseOld;$('#priceAcademy').value=s.priceAcademy;$('#spotsTotal').value=s.spotsTotal;$('#spotsTaken').value=s.spotsTaken;$('#nextStartDate').value=s.nextStartDate||'';$('#announcementText').value=s.announcementText;$('#announcementActive').checked=s.announcementActive;}
+$('#saveSettings').addEventListener('click',()=>{localStorage.setItem(LS_SETTINGS,JSON.stringify({priceFranchise:+$('#priceFranchise').value||39,priceFranchiseOld:+$('#priceFranchiseOld').value||99,priceAcademy:+$('#priceAcademy').value||99,spotsTotal:+$('#spotsTotal').value||20,spotsTaken:+$('#spotsTaken').value||0,nextStartDate:$('#nextStartDate').value,announcementText:$('#announcementText').value.trim(),announcementActive:$('#announcementActive').checked}));msg('#settingsMsg','✅ Сохранено! Обновите сайт (Ctrl+F5).','ok');});
+$('#resetSettings').addEventListener('click',()=>{if(!confirm('Сбросить все настройки?'))return;localStorage.removeItem(LS_SETTINGS);renderSettings();msg('#settingsMsg','↺ Сброшено','ok');});
+$('#previewSettings').addEventListener('click',()=>window.open('index.html','_blank'));
+window.incrementSpotsTaken=function(){const s=loadSettings();if(s.spotsTaken<s.spotsTotal){s.spotsTaken++;localStorage.setItem(LS_SETTINGS,JSON.stringify(s));}};
+/* ---------- Контент лендинга ---------- */
+const defaultContent={'hero.eyebrow':'Система мужского развития','hero.title':'LIVE SYSTEM ATLAS','hero.sub':'От фундамента к результату: тело, мышление, отношения и доход — в одной операционной системе, а не в двадцати разрозненных курсах.','hero.cta1':'Купить Франшизу — $39','hero.cta2':'Смотреть программы','target.title':'Одна система вместо хаоса из курсов и видео','target.lead':'LSA — это операционная карта мужского развития. Вы не «смотрите курсы», а идёте по трекам: каждый модуль заканчивается действием, каждое действие — отметкой в трекере. Прогресс виден в цифрах, а не в ощущениях.','prog.body.title':'Тело & Энергия','prog.body.sub':'Фундамент: физика определяет всё остальное','prog.body.flow':'Тренировки → Питание → Восстановление → Энергия','prog.body.desc':'Протоколы сна, тренировок и питания под ваш график. Без «сушек» и марафонов — только то, что даёт энергию каждый день.','prog.body.tags':['12 модулей','Трекер 90 дней','Протоколы'],'prog.style.title':'Стиль & Имидж','prog.style.sub':'Внешний апгрейд: первое впечатление за 3 секунды','prog.style.flow':'Гардероб → Груминг → Посадка → Впечатление','prog.style.desc':'Ревизия гардероба, капсула под задачу и бюджет, протокол груминга и язык тела. Образ, который работает на вас.','prog.style.tags':['12 модулей','Капсула','Чек-листы'],'prog.mind.title':'Мышление & Цели','prog.mind.sub':'Операционная система головы','prog.mind.flow':'Убеждения → Цели → План → Фокус','prog.mind.desc':'Декомпозиция целей на 90 дней, система планирования недели, глубокий фокус и матрица решений. Голова как инструмент.','prog.mind.tags':['12 модулей','Цели 90 дней','Спринты'],'prog.relations.title':'Отношения & Коммуникация','prog.relations.sub':'Связи решают — и мы учим их строить','prog.relations.flow':'Стержень → Диалог → Близость → Связи','prog.relations.desc':'Внутренний стержень, активное слушание, протоколы конфликтов и честные сценарии свиданий. Без пикапа и скриптов лжи.','prog.relations.tags':['12 модулей','Сценарии','Практика'],'prog.money.title':'Заработок & Карьера','prog.money.sub':'Связка: навык → трафик → деньги','prog.money.flow':'Навыки → Позиционирование → Трафик → Доход','prog.money.desc':'Аудит навыков, выбор денежной связки, первые клиенты и вложения в трафик. С финансовым трекером и планом на 90 дней.','prog.money.tags':['12 модулей','Связки','Фин-трекер'],bonuses:[{title:'Трекер привычек',desc:'Шаблоны треков на 30, 60 и 90 дней — печатные и цифровые.',value:49},{title:'Прямые эфиры',desc:'Записи 12 разборов реальных кейсов участников системы.',value:79},{title:'Чек-листы',desc:'27 чек-листов — по одному на каждый трек системы.',value:29},{title:'Библиотека',desc:'Подборка из 40+ книг с выжимками под задачи системы.',value:99},{title:'Комьюнити',desc:'Год доступа к закрытому чату участников потока.',value:149},{title:'Доп. уроки',desc:'Мини-модули: сон, голос, осанка, цифровая гигиена.',value:59}],results:[{title:'Система вместо хаоса',desc:'Единый маршрут по 5 направлениям — больше не нужно искать, что учить следующим.'},{title:'Стабильная энергия',desc:'Протоколы сна, тренировок и восстановления — ресурс появляется каждый день.'},{title:'Крепкие отношения',desc:'Навыки диалога, границ и близости — без манипуляций и заученных фраз.'},{title:'Внешний апгрейд',desc:'Стиль и груминг под вашу задачу: образ, который открывает двери.'},{title:'Рост дохода',desc:'Рабочая связка «навык → трафик → деньги» и финансовый трекер.'}],faq:[{q:'Что такое LSA и кому она подойдёт?',a:'LIVE SYSTEM ATLAS — операционная система мужского развития: 5 направлений (тело, стиль, мышление, отношения, доход), собранные в единые треки с метриками. Подходит парням 18–35, которые устали от хаотичного саморазвития и хотят понятный маршрут с измеримым результатом.'},{q:'Чем Франшиза отличается от Академии?',a:'Это два разных продукта. Франшиза — входной билет за $39 единоразово: текстовый мануал, все инструменты и бонусы, доступ навсегда. Академия — живое сопровождение за $99/мес: эфиры, комьюнити, разборы и апдейты. Академия откроется в следующем потоке; держатели Франшизы получают приоритет.'},{q:'Сколько времени нужно уделять системе?',a:'Достаточно 30–45 минут в день. Треки построены по принципу малых шагов: один модуль — одно действие — одна отметка в трекере. Система рассчитана на занятых: работа, учёба и семья ей не помеха.'},{q:'А если мне не подойдёт?',a:'Если в течение 7 дней после старта вы поймёте, что система не ваша — напишите в поддержку, вернём оплату без вопросов. Дополнительно в пакете: личный разбор кейса при отсутствии результата за 14 дней трека.'}],reviews:[{result:'≈ +23% энергии / 1 месяц',meta:'Трек «Тело и Энергия» · Скриншот из Telegram',text:'Первую неделю просто следовал протоколу сна и утреннему чек-листу. К третьему треку перестал просыпаться разбитым, вечером остаются силы на зал.'},{result:'+$460 к доходу за 6 недель',meta:'Модуль «Заработок» · Отзыв в чате потока',text:'Собрал связку по модулю дохода, запустил первый трафик на $50. Через 2 недели — 3 клиента. Финансовый трекер теперь открываю чаще, чем соцсети.'},{result:'9 дней до первого свидания',meta:'Направление «Отношения» · Личное сообщение',text:'Работал по сценариям диалога и чек-листу образа. Впервые за долгое время общение строится легко, без заученных фраз.'}],'footer.legal':'ИП «ЛСА» · Оферта · Политика конфиденциальности · Поддержка: hello@lsa-atlas.com','footer.copy':'© 2025 LIVE SYSTEM ATLAS. Все права защищены.'};
+function loadContent(){try{return Object.assign({},defaultContent,JSON.parse(localStorage.getItem(LS_CONTENT)));}catch(e){return Object.assign({},defaultContent);}}
+function simpleFields(fields){return fields.map(([key,label,type])=>{const v=window._contentDraft[key]||'';
+return type==='textarea'?'<div class="content-row"><label>'+label+'</label><textarea data-cf="'+escAttr(key)+'">'+esc(v)+'</textarea></div>':'<div class="content-row"><label>'+label+'</label><input type="text" data-cf="'+escAttr(key)+'" value="'+escAttr(v)+'"></div>';}).join('');}
+function arrayItems(listName,fields,addId,addLabel){const arr=window._contentDraft[listName]||[];
+let out=arr.map((item,i)=>{const inner=fields.map(([k,label,type])=>{const v=item[k]??'';
+return type==='textarea'?'<div class="content-row"><label>'+label+'</label><textarea data-af="'+listName+'.'+i+'.'+k+'">'+esc(v)+'</textarea></div>':'<div class="content-row"><label>'+label+'</label><input type="'+type+'" data-af="'+listName+'.'+i+'.'+k+'" value="'+escAttr(v)+'"></div>';}).join('');
+return '<div class="content-array-item"><button class="del-item" data-del-item="'+listName+'.'+i+'">✕</button>'+inner+'</div>';}).join('');
+out+='<button class="add-item-btn" id="'+addId+'">'+addLabel+'</button>';return out;}
+function renderContentEditor(tab){currentCTab=tab;if(!window._keepDraft)window._contentDraft=JSON.parse(JSON.stringify(loadContent()));window._keepDraft=false;
+const box=$('#contentEditor');let html='';
+if(tab==='hero'){html+=simpleFields([['hero.eyebrow','Надзаголовок','text'],['hero.title','Заголовок','text'],['hero.sub','Подзаголовок','textarea'],['hero.cta1','Кнопка 1','text'],['hero.cta2','Кнопка 2','text'],['target.title','Заголовок «Система»','text'],['target.lead','Описание','textarea']]);}
+if(tab==='programs'){[['body','Тело & Энергия'],['style','Стиль & Имидж'],['mind','Мышление & Цели'],['relations','Отношения & Коммуникация'],['money','Заработок & Карьера']].forEach(([p,name])=>{html+='<h4 class="ct-head">'+name+'</h4>';html+=simpleFields([['prog.'+p+'.title','Заголовок','text'],['prog.'+p+'.sub','Подзаголовок','text'],['prog.'+p+'.flow','Flow','text'],['prog.'+p+'.desc','Описание','textarea']]);html+='<div class="content-row"><label>Теги</label><input type="text" data-ctag="prog.'+p+'.tags" value="'+escAttr((window._contentDraft['prog.'+p+'.tags']||[]).join(', '))+'"></div>';});}
+if(tab==='bonuses')html+=arrayItems('bonuses',[['title','Название','text'],['desc','Описание','textarea'],['value','Ценность ($)','number']],'addBonus','＋ Бонус');
+if(tab==='results')html+=arrayItems('results',[['title','Заголовок','text'],['desc','Описание','textarea']],'addResult','＋ Результат');
+if(tab==='faq')html+=arrayItems('faq',[['q','Вопрос','text'],['a','Ответ','textarea']],'addFaq','＋ Вопрос');
+if(tab==='reviews')html+=arrayItems('reviews',[['result','Результат','text'],['meta','Мета','text'],['text','Текст','textarea']],'addReview','＋ Отзыв');
+if(tab==='footer'){html+=simpleFields([['footer.legal','Юр. инфо','text'],['footer.copy','Копирайт','text']]);}
+box.innerHTML=html;bindContentEvents(tab);}
+function bindContentEvents(tab){$$('[data-cf]').forEach(el=>el.addEventListener('input',()=>{window._contentDraft[el.dataset.cf]=el.value;}));
+$$('[data-ctag]').forEach(el=>el.addEventListener('input',()=>{window._contentDraft[el.dataset.ctag]=el.value.split(',').map(s=>s.trim()).filter(Boolean);}));
+$$('[data-af]').forEach(el=>el.addEventListener('input',()=>{const p=el.dataset.af.split('.');const v=el.type==='number'?+el.value:el.value;if(window._contentDraft[p[0]]&&window._contentDraft[p[0]][+p[1]])window._contentDraft[p[0]][+p[1]][p[2]]=v;}));
+$$('[data-del-item]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.delItem.split('.');if(window._contentDraft[p[0]])window._contentDraft[p[0]].splice(+p[1],1);window._keepDraft=true;renderContentEditor(tab);}));
+const adders={addBonus:()=>window._contentDraft.bonuses.push({title:'Новый бонус',desc:'Описание',value:0}),addResult:()=>window._contentDraft.results.push({title:'Новый результат',desc:'Описание'}),addFaq:()=>window._contentDraft.faq.push({q:'Вопрос',a:'Ответ'}),addReview:()=>window._contentDraft.reviews.push({result:'Результат',meta:'Источник',text:'Текст'})};
+Object.keys(adders).forEach(id=>{const btn=$('#'+id);if(btn)btn.addEventListener('click',()=>{adders[id]();window._keepDraft=true;renderContentEditor(tab);});});}
+$('#contentTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ctab]');if(!b)return;$$('#contentTabs .ctab').forEach(x=>x.classList.toggle('active',x===b));renderContentEditor(b.dataset.ctab);});
+$('#saveContent').addEventListener('click',()=>{localStorage.setItem(LS_CONTENT,JSON.stringify(window._contentDraft||loadContent()));msg('#contentMsg','✅ Сохранено! Обновите сайт.','ok');});
+$('#resetContent').addEventListener('click',()=>{if(!confirm('Сбросить весь контент?'))return;localStorage.removeItem(LS_CONTENT);window._keepDraft=false;renderContentEditor(currentCTab);msg('#contentMsg','↺ Сброшено','ok');});
+$('#exportContent').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(loadContent(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lsa-content-'+todayStr()+'.json';a.click();});
+$('#importContentBtn').addEventListener('click',()=>$('#importFile').click());
+$('#importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const data=JSON.parse(ev.target.result);localStorage.setItem(LS_CONTENT,JSON.stringify(data));window._contentDraft=JSON.parse(JSON.stringify(data));window._keepDraft=true;renderContentEditor(currentCTab);msg('#contentMsg','📥 Импортировано','ok');}catch(err){msg('#contentMsg','❌ Ошибка чтения','err');}};r.readAsText(f);});
+/* ---------- Пользователи + рефералка ---------- */
+function uFallbackHash(str){let h=5381;for(let i=0;i<str.length;i++){h=((h<<5)+h+str.charCodeAt(i))|0;}return 'f'+(h>>>0).toString(16);}
+async function uHash(pass,salt){const s=salt+':'+pass;if(window.crypto&&crypto.subtle){try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');}catch(e){}}return uFallbackHash(s);}
+function renderUsers(){const list=getUsers();$('#usersEmpty').hidden=list.length>0;
+let partners=0,accrued=0,txCount=0;
+list.forEach(u=>{const st=u.refStats||{};const tx=(st.tx||[]).length;if(tx)partners++;accrued+=+(st.earned||0);txCount+=tx;});
+$('#refPartners').textContent=partners;$('#refAccrued').textContent='$'+(+accrued).toFixed(2);$('#refTx').textContent=txCount;
+$('#userRows').innerHTML=list.map(u=>{const st=u.refStats||{};
+return '<tr data-uid="'+u.id+'"><td style="white-space:nowrap;color:var(--muted)">'+fmtDT(u.createdAt)+'</td><td><span class="l-name">'+esc(u.name)+'</span></td><td>'+esc(u.email)+'</td><td>'+esc(u.tg||'—')+'</td>'+
+'<td style="white-space:nowrap">'+(u.refCode?'<b style="color:var(--green)">'+esc(u.refCode)+'</b> <span style="color:var(--muted);font-size:.75rem">· приведено: '+new Set(getLeads().filter(l=>l.refCode===u.refCode).map(l=>String(l.contact||'').toLowerCase()||l.id)).size+'</span>':'—')+((st.earned||0)>0?' <span style="color:var(--muted);font-size:.75rem">· $'+(+st.earned).toFixed(2)+'</span>':'')+'</td>'+
+'<td><select class="status" data-ufr="'+u.id+'"><option value="0"'+(!u.franchise?' selected':'')+'>Нет</option><option value="1"'+(u.franchise?' selected':'')+'>Да</option></select></td>'+
+'<td><select class="status" data-uac="'+u.id+'"><option value="0"'+(!u.academy?' selected':'')+'>Нет</option><option value="1"'+(u.academy?' selected':'')+'>Да</option></select></td>'+
+'<td><select class="status" data-uact="'+u.id+'"><option value="1"'+(u.active!==false?' selected':'')+'>Разрешён</option><option value="0"'+(u.active===false?' selected':'')+'>Заблокирован</option></select></td>'+
+'<td><button class="del" data-udel="'+u.id+'">✕</button></td></tr>';}).join('');}
+const userModal=$('#userModal');
+$('#addUserBtn').addEventListener('click',()=>{['uName','uEmail','uTg','uPass'].forEach(id=>$('#'+id).value='');$('#uFr').checked=true;$('#uAc').checked=false;$('#uErr').textContent='';userModal.classList.add('open');});
+$('#uCancel').addEventListener('click',()=>userModal.classList.remove('open'));
+userModal.addEventListener('click',e=>{if(e.target===userModal)userModal.classList.remove('open');});
+$('#uSave').addEventListener('click',async()=>{const err=$('#uErr');err.textContent='';
+const name=$('#uName').value.trim(),email=$('#uEmail').value.trim().toLowerCase(),tg=$('#uTg').value.trim(),pass=$('#uPass').value;
+if(name.length<2){err.className='tg-test-result err';err.textContent='Укажите имя';return;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.className='tg-test-result err';err.textContent='Email некорректен';return;}
+if(pass.length<6){err.className='tg-test-result err';err.textContent='Пароль мин. 6 символов';return;}
+if(getUsers().some(u=>u.email===email)){err.className='tg-test-result err';err.textContent='Email уже есть';return;}
+const salt=Math.random().toString(36).slice(2,10);const list=getUsers();
+list.unshift({id:'U-'+Date.now().toString(36).toUpperCase(),name:name,email:email,tg:tg,salt:salt,passHash:await uHash(pass,salt),createdAt:new Date().toISOString(),franchise:$('#uFr').checked,academy:$('#uAc').checked,active:true,progress:{},done:{},refCode:genRef(),refStats:{count:0,earned:0,tx:[]}});
+saveUsers(list);userModal.classList.remove('open');renderUsers();});
+$('#userRows').addEventListener('change',e=>{const fr=e.target.closest('[data-ufr]'),ac=e.target.closest('[data-uac]'),act=e.target.closest('[data-uact]');const list=getUsers();
+if(fr){const u=list.find(x=>x.id===fr.dataset.ufr);if(u){u.franchise=fr.value==='1';saveUsers(list);renderUsers();}}
+if(ac){const u=list.find(x=>x.id===ac.dataset.uac);if(u){u.academy=ac.value==='1';saveUsers(list);renderUsers();}}
+if(act){const u=list.find(x=>x.id===act.dataset.uact);if(u){u.active=act.value==='1';saveUsers(list);renderUsers();}}});
+$('#userRows').addEventListener('click',e=>{const b=e.target.closest('[data-udel]');if(!b)return;if(!confirm('Удалить аккаунт?'))return;saveUsers(getUsers().filter(u=>u.id!==b.dataset.udel));renderUsers();});
+/* ---------- ВЫПЛАТЫ ---------- */
+function renderPayouts(){
+const list=getPayouts().slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+const pend=list.filter(p=>p.status==='pending');
+const paidSum=list.filter(p=>p.status==='paid').reduce((s,p)=>s+(+p.amount||0),0);
+const pendSum=pend.reduce((s,p)=>s+(+p.amount||0),0);
+$('#payStats').innerHTML=
+'<div class="stat glass orange"><b>'+pend.length+'</b><span>На рассмотрении</span></div>'+
+'<div class="stat glass"><b>$'+pendSum.toFixed(2)+'</b><span>Сумма ожидания</span></div>'+
+'<div class="stat glass green"><b>$'+paidSum.toFixed(2)+'</b><span>Выплачено всего</span></div>';
+$('#payList').innerHTML=list.length?list.map(p=>{const st=PAY_STATUS[p.status]||['—','var(--muted)'];
+return '<div class="pay-req glass">'+
+'<div class="pq-top"><span class="pq-sum">$'+(+p.amount).toFixed(2)+'</span><span class="badge '+(p.status==='paid'?'ac':p.status==='rejected'?'fr':'fr')+'" style="color:'+st[1]+';border-color:'+st[1]+'">'+st[0]+'</span>'+
+'<span class="pq-meta">'+esc(p.userName||'—')+' · '+esc(p.userEmail||'—')+' · '+fmtDT(p.createdAt)+'</span></div>'+
+'<div class="pq-meta">🏦 '+esc(PAY_METHODS[p.method]||p.method||'—')+'</div>'+
+'<div class="pq-req">📋 '+esc(p.requisites||'—')+' <button class="btn btn-ghost btn-sm" data-copyreq="'+escAttr(p.requisites||'')+'" style="margin-left:6px">Копировать</button></div>'+
+(p.comment?'<div class="pq-meta">💬 '+esc(p.comment)+'</div>':'')+
+(p.adminNote?'<div class="pq-meta" style="color:'+(p.status==='rejected'?'var(--red)':'var(--green)')+'">'+(p.status==='rejected'?'Причина: ':'Комментарий: ')+esc(p.adminNote)+'</div>':'')+
+(p.processedAt?'<div class="pq-meta">Обработано: '+fmtDT(p.processedAt)+'</div>':'')+
+(p.status==='pending'?'<div class="pq-actions"><button class="btn btn-white btn-sm" data-payapprove="'+p.id+'">✅ Подтвердить выплату</button><button class="btn btn-danger btn-sm" data-payreject="'+p.id+'">✕ Отклонить</button></div>':'')+
+'</div>';}).join(''):'<div class="empty"><b>Заявок пока нет</b>Запросы на выплату из кабинетов появятся здесь.</div>';
+}
+$('#viewPayouts').addEventListener('click',e=>{
+const cp=e.target.closest('[data-copyreq]');
+if(cp){const t=cp.getAttribute('data-copyreq');
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{cp.textContent='✅ Скопировано';setTimeout(()=>cp.textContent='Копировать',1500);});}
+else prompt('Скопируйте:',t);
+return;}
+const ap=e.target.closest('[data-payapprove]');if(ap){openPayModal('approve',ap.getAttribute('data-payapprove'));return;}
+const rj=e.target.closest('[data-payreject]');if(rj){openPayModal('reject',rj.getAttribute('data-payreject'));return;}
+});
+function openPayModal(mode,id){
+payModalMode=mode;payModalId=id;
+const p=getPayouts().find(x=>x.id===id);if(!p)return;
+$('#payModalTitle').textContent=mode==='approve'?'Подтвердить выплату':'Отклонить заявку';
+$('#payModalBody').innerHTML=
+'<p style="color:var(--muted);font-size:.85rem;margin-bottom:12px">'+esc(p.userName||'—')+' · $'+(+p.amount).toFixed(2)+' · '+esc(PAY_METHODS[p.method]||p.method||'—')+'</p>'+
+'<p style="font-size:.9rem;word-break:break-all;margin-bottom:14px">📋 '+esc(p.requisites||'—')+'</p>'+
+(mode==='approve'
+?'<label for="payNote">Комментарий (необязательно: номер операции)</label><input type="text" id="payNote" placeholder="Например: переведено СБП, чек 123456">'
+:'<label for="payNote">Причина отказа *</label><input type="text" id="payNote" placeholder="Например: ошибка в реквизитах — укажите корректные">');
+$('#payModal').classList.add('open');
+}
+function closePayModal(){$('#payModal').classList.remove('open');payModalMode=null;payModalId=null;}
+$('#payCancel').addEventListener('click',closePayModal);
+$('#payModal').addEventListener('click',e=>{if(e.target===$('#payModal'))closePayModal();});
+$('#payConfirm').addEventListener('click',()=>{
+const noteEl=$('#payNote');const note=noteEl?noteEl.value.trim():'';
+if(payModalMode==='reject'&&note.length<3){if(noteEl){noteEl.style.borderColor='var(--red)';noteEl.focus();}return;}
+if(noteEl)noteEl.style.borderColor='';
+const list=getPayouts();const p=list.find(x=>x.id===payModalId);if(!p){closePayModal();return;}
+p.status=payModalMode==='approve'?'paid':'rejected';
+p.adminNote=note;p.processedAt=new Date().toISOString();
+savePayouts(list);
+closePayModal();
+renderPayouts();
+});
+function checkPayouts(){
+const list=getPayouts();
+if(knownPayoutIds===null){knownPayoutIds=new Set(list.map(p=>p.id));return;}
+list.forEach(p=>{
+if(knownPayoutIds.has(p.id))return;
+knownPayoutIds.add(p.id);
+if(p.status==='pending'){
+beep();
+const cfg=getTg();
+if(cfg&&cfg.notifyLeads!==false){
+tgSend('💸 ЗАЯВКА НА ВЫПЛАТУ\n👤 '+(p.userName||'—')+' ('+(p.userEmail||'—')+')\n💰 $'+(+p.amount).toFixed(2)+'\n🏦 '+(PAY_METHODS[p.method]||p.method||'—')+'\n📋 '+(p.requisites||'—'));
+}
+}
+});
+}
+/* ---------- Сервисное ---------- */
+$('#demoBtn').addEventListener('click',()=>{const leads=getLeads(),n=leads.length+1;
+leads.unshift({id:'LSA-DEMO'+n,createdAt:new Date().toISOString(),status:'new',name:'Тест Тестов '+n,contact:'@test'+n,email:'test'+n+'@mail.com',about:'Демо-заявка',goal:n%2?'Система целиком':'Рост дохода',source:n%2?'franchise':'academy',utm:{utm_source:'demo'},tags:[],notes:[],history:[],nextStep:n%3?null:todayStr()});
+saveLeads(leads);renderLeads();beep();if(typeof window.incrementSpotsTaken==='function')window.incrementSpotsTaken();});
+$('#clearBtn').addEventListener('click',()=>{if(!confirm('Удалить ВСЕ заявки, переписку и воронку?'))return;saveLeads([]);localStorage.removeItem(LS_CHAT);localStorage.removeItem(LS_META);localStorage.removeItem(LS_FUNNEL);renderAll();});
+$('#exportBtn').addEventListener('click',()=>{const heads=['ID','Дата','Имя','Контакт','Email','Цель','О себе','Источник','Теги','След. шаг','Статус','UTM','Реф. код'];
+const rows=getLeads().map(l=>[l.id,fmtDT(l.createdAt),l.name,l.contact,l.email,l.goal,l.about,(SOURCE[l.source]||['Сайт'])[0],(l.tags||[]).join(', '),l.nextStep||'',STATUS[l.status],Object.values(l.utm||{}).join(' / '),l.refCode||'']);
+const csv='\uFEFF'+[heads].concat(rows).map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='lsa-leads-'+todayStr()+'.csv';a.click();});
+function renderAll(){renderLeads();renderConvs();renderThread();if(activeTab==='analytics')renderAnalytics();if(activeTab==='payouts')renderPayouts();}
+function syncChat(){const msgs=getChat();let newUser=false;
+msgs.forEach(m=>{if(knownMsgIds.has(m.id))return;knownMsgIds.add(m.id);if(m.from==='user')newUser=true;});
+const sig=msgs.length+'|'+(msgs.length?msgs[msgs.length-1].id:'')+'|'+currentVid+'|'+activeTab;
+if(newUser){onNewUserMsg();lastChatSig=sig;return;}
+if(sig===lastChatSig){if(activeTab!=='chat')renderBadge();return;}
+lastChatSig=sig;
+if(activeTab==='chat'){const box=$('#threadMsgs');const keep=box?(box.scrollHeight-box.scrollTop-box.clientHeight)>80:false;const pos=box?box.scrollTop:0;renderConvs();renderThread();if(keep&&box)box.scrollTop=pos;}
+else renderBadge();}
+function listenRealtime(){
+window.addEventListener('storage',e=>{
+if(e.key===LS_LEADS)renderLeads();
+if(e.key===LS_CHAT)syncChat();
+if(e.key===LS_FUNNEL&&activeTab==='analytics')renderAnalytics();
+if(e.key===LS_PAYOUTS){checkPayouts();if(activeTab==='payouts')renderPayouts();}
+if(e.key===LS_USERS&&activeTab==='users')renderUsers();
+});
+if(channel)channel.addEventListener('message',ev=>{
+if(!ev.data)return;
+if(ev.data.type==='new-lead'){renderLeads();beep();}
+if(ev.data.type==='chat')syncChat();
+if(ev.data.type==='funnel'&&activeTab==='analytics')renderAnalytics();
+});
+setInterval(()=>{
+const editing=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#rows select,.drawer input,.drawer textarea,.drawer select');
+if(!editing)renderLeads();
+syncChat();
+checkPayouts();
+if(activeTab==='analytics')renderAnalytics();
+if(activeTab==='payouts')renderPayouts();
+},2500);
+window.addEventListener('focus',renderAll);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll();});
+}
+function beep(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.06;o.start();g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.25);o.stop(ctx.currentTime+.25);}catch(e){}}
+})();
+</script>
+</body>
+</html>

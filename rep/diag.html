@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LSA Diag v2</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{background:#0a0a0a;color:#eee;font:14px/1.6 system-ui,sans-serif;padding:16px;word-break:break-word}
+.ok{color:#4ade80;margin:6px 0}.err{color:#f87171;margin:6px 0}.warn{color:#f59e0b;margin:6px 0}.mut{color:#9ca3af;margin:6px 0}
+pre{background:#111;border:1px solid #333;border-radius:10px;padding:10px;overflow:auto;font-size:12px;white-space:pre-wrap}
+button{margin:8px 8px 0 0;padding:12px 16px;border-radius:12px;border:1px solid #444;background:#1a1a1a;color:#eee;font-size:15px}
+button:disabled{opacity:.5}
+h1{font-size:18px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<h1>🩺 LSA Diag v2</h1>
+<div id="out"></div>
+<button id="bRun" onclick="runAll()">🔄 Полная проверка</button>
+<button id="bNet" onclick="netTest()">🌐 Сеть-тест</button>
+<button id="bWrite" onclick="testWrite()">✍️ Тест записи</button>
+<button id="bRead" onclick="testRead()">📖 Тест чтения</button>
+<script>
+const out=document.getElementById('out');
+const log=(cls,msg)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=msg;out.appendChild(d);};
+const pre=o=>{const p=document.createElement('pre');p.textContent=typeof o==='string'?o:JSON.stringify(o,null,2);out.appendChild(p);};
+const TO=10000;
+function withTimeout(p,ms,label){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(label+': нет ответа за '+(ms/1000)+' с (таймаут)')),ms))]);}
+let CFG=null,sb=null;
+async function getCfg(){
+const txt=await (await fetch('sync.js?'+Date.now())).text();
+const u=txt.match(/SUPABASE_URL\s*=\s*['"]([^'"]+)['"]/);
+const k=txt.match(/SUPABASE_KEY\s*=\s*['"]([^'"]+)['"]/);
+if(!u||!k)throw new Error('не нашёл SUPABASE_URL/KEY в sync.js');
+return {url:u[1],key:k[1]};
+}
+async function runAll(){
+out.innerHTML='';
+log('mut','<b>Устройство:</b> '+navigator.userAgent.slice(0,90));
+log('mut','<b>Online:</b> '+navigator.onLine+' · <b>Время устройства:</b> '+new Date().toString().slice(0,24));
+try{CFG=await getCfg();log('ok','✅ Конфиг: '+CFG.url);}catch(e){log('err','❌ Конфиг: '+e.message);return;}
+if(!window.supabase){log('err','❌ SDK Supabase не загрузился (cdn.jsdelivr.net недоступен на этом устройстве)');return;}
+sb=supabase.createClient(CFG.url,CFG.key);
+log('mut','⏳ Запрашиваю kv (таймаут 10 с)…');
+try{
+const r=await withTimeout(sb.from('kv').select('key,value'),TO,'kv');
+if(r.error)throw r.error;
+log('ok','✅ kv читается: строк '+r.data.length);
+if(r.data.length)pre(r.data.map(x=>x.key+' · '+String(x.value).slice(0,60)+'…'));
+}catch(e){log('err','❌ kv: '+e.message);}
+for(const t of ['leads','chat','funnel']){
+try{const q=await withTimeout(sb.from(t).select('*',{count:'exact'}),TO,t);
+if(q.error)throw q.error;
+log('ok','✅ '+t+': строк '+q.count);}catch(e){log('err','❌ '+t+': '+e.message);}
+}
+}
+async function netTest(){
+if(!CFG){try{CFG=await getCfg();}catch(e){log('err','❌ Конфиг: '+e.message);return;}}
+let t0=Date.now();
+try{const r=await withTimeout(fetch(CFG.url+'/rest/v1/',{headers:{apikey:CFG.key}}),8000,'REST');
+log('ok','✅ Supabase REST доступен: HTTP '+r.status+' за '+(Date.now()-t0)+' мс');}
+catch(e){log('err','❌ Supabase REST НЕдоступен: '+e.message);}
+t0=Date.now();
+try{const r=await withTimeout(fetch('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/package.json'),8000,'CDN');
+log('ok','✅ cdn.jsdelivr.net доступен: HTTP '+r.status+' за '+(Date.now()-t0)+' мс');}
+catch(e){log('err','❌ cdn.jsdelivr.net НЕдоступен: '+e.message);}
+}
+async function testWrite(){
+if(!sb){await runAll();if(!sb)return;}
+try{const r=await withTimeout(sb.from('kv').upsert({key:'diag_test',value:'ping-'+Date.now(),updated_at:new Date().toISOString(),device:'diag'}),TO,'upsert');
+if(r.error)throw r.error;
+log('ok','✅ ЗАПИСЬ в kv прошла');}catch(e){log('err','❌ Запись kv: '+e.message);}
+}
+async function testRead(){
+if(!sb){await runAll();if(!sb)return;}
+try{const r=await withTimeout(sb.from('kv').select('key,value').eq('key','diag_test'),TO,'select');
+if(r.error)throw r.error;
+log(r.data&&r.data.length?'ok':'warn',(r.data&&r.data.length?'✅ diag_test: '+r.data[0].value:'⚠️ diag_test не найден'));}catch(e){log('err','❌ Чтение kv: '+e.message);}
+}
+runAll();
+</script>
+</body>
+</html>

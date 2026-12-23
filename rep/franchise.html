@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Франшиза LSA — свой канал и первые деньги · $19</title>
+<meta name="description" content="Франшиза LSA — метод создания канала и заработка на контенте. От концепта до первых продаж. $19 единоразово, доступ в закрытый канал навсегда.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== продажный слой франшизы-канала поверх системной базы (style.css не трогаем) ===== */
+[hidden]{display:none !important}
+.fr-wrap{width:min(1120px,92%);margin-inline:auto}
+.fr-head{position:sticky;top:0;z-index:60;background:rgba(5,5,5,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
+.fr-head-in{display:flex;align-items:center;gap:14px}
+.fr-logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+.fr-logo img{width:40px;height:40px;border-radius:11px;object-fit:cover;border:1px solid var(--border-strong)}
+.fr-logo b{font:800 .72rem/1.1 var(--font-display);letter-spacing:1px;display:block}
+.fr-logo span{color:var(--muted);font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase}
+.fr-head .fr-cta{margin-left:auto}
+.fr-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:800 .92rem/1 var(--font-display);letter-spacing:.3px;padding:16px 28px;border-radius:14px;cursor:pointer;text-decoration:none;border:1px solid transparent;background:var(--green);color:#04150a;transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .2s}
+.fr-cta:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(74,222,128,.4);filter:brightness(1.05)}
+.fr-cta:active{transform:translateY(0) scale(.98)}
+.fr-cta.block{width:100%}
+.fr-ghost{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:700 .9rem/1 var(--font-display);padding:16px 24px;border-radius:14px;cursor:pointer;text-decoration:none;border:1px solid var(--border-strong);background:rgba(255,255,255,.04);color:#fff;transition:background .2s,border-color .2s}
+.fr-ghost:hover{background:rgba(255,255,255,.09);border-color:#fff}
+/* Блок 1: Первый экран + цена */
+.fr-hero{padding:70px 0 40px;position:relative}
+.fr-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.fr-eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(74,222,128,.35);background:rgba(74,222,128,.08);color:var(--green);border-radius:50px;padding:7px 15px;font:800 .66rem/1 var(--font-display);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:18px}
+.fr-hero h1{font:900 clamp(2rem,5vw,3.5rem)/1.03 var(--font-display);letter-spacing:-1.5px;margin:0 0 16px;text-transform:uppercase}
+.fr-hero h1 em{font-style:normal;color:var(--green)}
+.fr-hero .lead{color:#cfcfcf;font-size:clamp(1rem,2vw,1.14rem);line-height:1.6;max-width:52ch;margin:0 0 22px}
+.fr-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.fr-chips li{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:rgba(255,255,255,.03);border-radius:50px;padding:8px 14px;font:700 .68rem/1 var(--font-display);letter-spacing:.6px;color:#dcdcdc}
+.fr-chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(74,222,128,.7)}
+.fr-hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+/* Карточка-воронка метода справа в герое */
+.fr-funnel{border:1px solid var(--border-strong);border-radius:22px;padding:22px;background:radial-gradient(120% 120% at 30% 10%,rgba(74,222,128,.14),rgba(255,255,255,.03) 55%,transparent 78%);position:relative}
+.fr-funnel .fh{font:800 .72rem/1 var(--font-display);letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.fr-funnel .fh b{color:var(--green)}
+.fr-step{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.fr-step:last-child{border-bottom:0}
+.fr-step .sn{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);color:var(--green);font:800 .8rem/30px var(--font-display);text-align:center}
+.fr-step .st b{font:700 .92rem/1.2 var(--font-display);display:block}
+.fr-step .st span{color:var(--muted);font-size:.74rem}
+.fr-funnel .badge{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:8px;background:rgba(10,10,10,.8);backdrop-filter:blur(10px);border:1px solid var(--border-strong);border-radius:12px;padding:8px 12px}
+.fr-funnel .badge .ic{width:26px;height:26px;border-radius:8px;background:var(--green);color:#04150a;display:grid;place-items:center;font-size:.85rem}
+.fr-funnel .badge b{font:800 .72rem/1.1 var(--font-display);display:block}
+.fr-funnel .badge span{color:var(--muted);font-size:.62rem}
+/* Полоса фактов */
+.fr-stats{margin:34px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:18px;background:var(--card);backdrop-filter:blur(20px);overflow:hidden}
+.fr-stats .st{padding:20px;border-right:1px solid rgba(255,255,255,.06)}
+.fr-stats .st:last-child{border-right:0}
+.fr-stats .st b{display:block;font:900 clamp(1.2rem,2.4vw,1.7rem)/1 var(--font-display);letter-spacing:-.5px;color:var(--green);margin-bottom:6px}
+.fr-stats .st span{color:var(--muted);font-size:.74rem;line-height:1.4;display:block}
+/* Секции */
+.fr-sec{padding:62px 0;position:relative}
+.fr-kicker{display:inline-block;border:1px solid rgba(74,222,128,.4);background:rgba(74,222,128,.08);color:var(--green);border-radius:50px;padding:6px 13px;font:800 .64rem/1 var(--font-display);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:14px}
+.fr-h2{font:900 clamp(1.6rem,3.8vw,2.6rem)/1.05 var(--font-display);letter-spacing:-1px;text-transform:uppercase;margin:0 0 10px}
+.fr-h2 em{font-style:normal;color:var(--green)}
+.fr-sub{color:#bdbdbd;font-size:1rem;line-height:1.6;max-width:64ch;margin:0 0 30px}
+/* Блок 2: Мои результаты (заглушка) */
+.fr-results-placeholder{border:2px dashed var(--border-strong);border-radius:22px;padding:60px 40px;text-align:center;background:rgba(255,255,255,.02)}
+.fr-results-placeholder .ic{font-size:3rem;margin-bottom:16px;opacity:.4}
+.fr-results-placeholder h3{font:800 1.3rem/1.3 var(--font-display);margin-bottom:10px;color:#fff}
+.fr-results-placeholder p{color:var(--muted);font-size:.95rem;line-height:1.6;max-width:500px;margin:0 auto}
+/* Блок 3: 3 шага */
+.fr-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fr-step-card{border:1px solid var(--border);border-radius:18px;padding:28px 24px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));backdrop-filter:blur(14px);position:relative;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.fr-step-card:hover{transform:translateY(-4px);border-color:rgba(74,222,128,.4);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.fr-step-card .num{position:absolute;top:20px;right:20px;font:900 2rem/1 var(--font-display);color:var(--green);opacity:.3}
+.fr-step-card .ic{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;font-size:1.5rem;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);margin-bottom:18px}
+.fr-step-card b{font:800 1.1rem/1.3 var(--font-display);display:block;margin-bottom:10px}
+.fr-step-card span{color:var(--muted);font-size:.88rem;line-height:1.6;display:block}
+/* Блок 4: Цена */
+.fr-offer-sec{padding:70px 0 80px;position:relative}
+.fr-offer-single{max-width:640px;margin:0 auto;border:1px solid rgba(74,222,128,.35);border-radius:22px;padding:34px;background:linear-gradient(180deg,rgba(74,222,128,.06),rgba(255,255,255,.02));display:flex;flex-direction:column;position:relative}
+.fr-offer-single::before{content:"";position:absolute;inset:-30% -10% auto;height:140%;background:radial-gradient(50% 50% at 50% 30%,rgba(74,222,128,.18),transparent 70%);z-index:-1;pointer-events:none}
+.fr-offer-single .pname{font:800 .8rem/1 var(--font-display);letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.fr-offer-single .price{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
+.fr-offer-single .price b{font:900 3.4rem/1 var(--font-display);color:var(--green);letter-spacing:-2px}
+.fr-offer-single .once{color:#cfcfcf;font-size:.85rem;margin-bottom:22px}
+.fr-offer-single .gets{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:11px}
+.fr-offer-single .gets li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:#e2e2e2;line-height:1.5}
+.fr-offer-single .gets li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,.16);border:1px solid rgba(74,222,128,.4);color:var(--green);font:800 .68rem/20px var(--font-display);text-align:center}
+.fr-offer-single .tgline{margin-top:16px;text-align:center;color:var(--muted);font-size:.78rem;line-height:1.5}
+.fr-offer-single .tgline a{color:var(--green);text-decoration:none;border-bottom:1px dashed rgba(74,222,128,.5)}
+/* Блок 5: Программа */
+.fr-prog{display:flex;flex-direction:column;gap:12px;max-width:900px}
+.fr-prog .row{display:flex;align-items:center;gap:18px;border:1px solid var(--border);border-radius:16px;padding:18px 20px;background:rgba(255,255,255,.02);transition:border-color .25s,background .25s}
+.fr-prog .row:hover{border-color:var(--border-strong);background:rgba(255,255,255,.04)}
+.fr-prog .num{flex:none;font:900 1.5rem/1 var(--font-display);color:var(--green);width:42px;letter-spacing:-1px}
+.fr-prog .txt{flex:1;min-width:0}
+.fr-prog .txt b{font:800 1.02rem/1.2 var(--font-display);display:block;margin-bottom:4px}
+.fr-prog .txt span{color:var(--muted);font-size:.85rem;line-height:1.5}
+.fr-prog .tag{flex:none;border:1px solid var(--border-strong);border-radius:50px;padding:6px 13px;font:700 .66rem/1 var(--font-display);letter-spacing:1px;text-transform:uppercase;color:#dcdcdc;background:rgba(255,255,255,.04)}
+.fr-extra{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.fr-extra span{border:1px dashed var(--border-strong);border-radius:50px;padding:7px 14px;font:600 .76rem var(--font-body);color:#cfcfcf}
+/* Блок 7: FAQ */
+.fr-faq{display:flex;flex-direction:column;gap:10px;max-width:840px}
+.fr-faq .it{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02)}
+.fr-faq .q{width:100%;text-align:left;background:none;border:0;color:#fff;font:700 .98rem/1.4 var(--font-display);padding:17px 18px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.fr-faq .q .pm{margin-left:auto;flex:none;color:var(--green);font-size:1.3rem;transition:transform .25s var(--ease)}
+.fr-faq .it.open .q .pm{transform:rotate(45deg)}
+.fr-faq .a{max-height:0;overflow:hidden;transition:max-height .3s var(--ease)}
+.fr-faq .a .in{padding:0 18px 17px;color:#cfcfcf;font-size:.9rem;line-height:1.65}
+/* Блок 8: Финал */
+.fr-final{text-align:center;padding:70px 0 90px}
+.fr-final h2{font:900 clamp(1.8rem,4vw,2.8rem)/1.1 var(--font-display);letter-spacing:-1px;text-transform:uppercase;margin:0 0 14px}
+.fr-final h2 em{font-style:normal;color:var(--green)}
+.fr-final p{color:#bdbdbd;font-size:1.05rem;line-height:1.6;max-width:560px;margin:0 auto 30px}
+.fr-final .fr-cta{font-size:1.05rem;padding:18px 36px}
+/* Футер */
+.fr-foot{border-top:1px solid var(--border);padding:30px 0 50px;color:#666;font-size:.78rem;line-height:1.7}
+.fr-foot .top{display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.fr-foot .top img{width:34px;height:34px;border-radius:9px;object-fit:cover;border:1px solid var(--border)}
+.fr-foot .disc{margin-top:10px;color:#555;font-size:.72rem;line-height:1.6;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+/* Липкая CTA моб */
+.fr-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:12px;padding:12px 16px;background:rgba(8,8,8,.94);backdrop-filter:blur(20px);border-top:1px solid var(--border);transform:translateY(130%);transition:transform .3s var(--ease)}
+.fr-bar.show{transform:none}
+.fr-bar .pr{font:900 1.1rem/1 var(--font-display);color:var(--green)}
+.fr-bar .fr-cta{margin-left:auto;padding:13px 18px}
+@media (max-width:900px){
+.fr-hero-grid,.fr-offer-single{grid-template-columns:1fr;gap:30px}
+.fr-stats{grid-template-columns:1fr 1fr}
+.fr-stats .st:nth-child(2){border-right:0}
+.fr-stats .st:nth-child(1),.fr-stats .st:nth-child(2){border-bottom:1px solid rgba(255,255,255,.06)}
+.fr-steps{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+.fr-wrap{width:94%}
+.fr-hero{padding:50px 0 20px}
+.fr-hero h1{font-size:1.8rem}
+.fr-hero .lead{font-size:.95rem}
+.fr-chips{gap:6px}
+.fr-chips li{padding:6px 10px;font-size:.62rem}
+.fr-hero-btns{flex-direction:column}
+.fr-hero-btns .fr-cta,.fr-hero-btns .fr-ghost{width:100%}
+.fr-sec{padding:40px 0}
+.fr-h2{font-size:1.6rem}
+.fr-sub{font-size:.9rem}
+.fr-offer-single{padding:24px}
+.fr-offer-single .price b{font-size:2.6rem}
+.fr-cta,.fr-ghost{width:100%;justify-content:center}
+.fr-bar{display:flex}
+}
+@media (max-width:380px){
+.fr-hero h1{font-size:1.5rem}
+.fr-stats .st{padding:14px}
+.fr-stats .st b{font-size:1.2rem}
+.fr-offer-single .price b{font-size:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="fr-head">
+<div class="fr-wrap fr-head-in">
+<a class="fr-logo" href="#top" aria-label="LSA — наверх">
+<img src="newimg/lsalogo.webp" alt="" onerror="this.style.display='none'">
+<span><b>LIVE SYSTEM ATLAS</b><span>Франшиза</span></span>
+</a>
+<a class="fr-cta" href="https://t.me/LeoAtlass" target="_blank" rel="noopener">Забрать за $19</a>
+</div>
+</header>
+
+<main id="top">
+
+<!-- БЛОК 1: ПЕРВЫЙ ЭКРАН + ЦЕНА -->
+<section class="fr-hero">
+<div class="fr-wrap fr-hero-grid">
+<div>
+<span class="fr-eyebrow">Мануал-метод · любая ниша</span>
+<h1>СВОЙ КАНАЛ. <em>СВОИ ДЕНЬГИ.</em> ПО МОЕЙ СИСТЕМЕ</h1>
+<p class="lead">Франшиза LSA — это текстовый мануал, который ведёт от и до: придумать концепт канала, чтобы не сливаться с серой массой → собрать контент-план → привести трафик → создать под свою аудиторию продукт → сделать так, чтобы его покупали. Не мотивация. Пошаговая инструкция.</p>
+<ul class="fr-chips">
+<li>Любая тематика</li>
+<li>От идеи до первых продаж</li>
+<li>Доступ в закрытый канал навсегда</li>
+<li>$19 один раз</li>
+</ul>
+<div class="fr-hero-btns">
+<a class="fr-cta" href="https://t.me/LeoAtlass" target="_blank" rel="noopener">Забрать франшизу · $19</a>
+<a class="fr-ghost" href="#inside">Что внутри ↓</a>
+</div>
+</div>
+<div class="fr-funnel">
+<div class="badge"><span class="ic">⚙</span><span><b>5 этапов</b><span>одна система</span></span></div>
+<div class="fh">Как устроена <b>система</b></div>
+<div class="fr-step"><span class="sn">1</span><div class="st"><b>Концепт и ниша</b><span>выделиться среди серой массы</span></div></div>
+<div class="fr-step"><span class="sn">2</span><div class="st"><b>Контент-план</b><span>какие посты, порядок, сколько</span></div></div>
+<div class="fr-step"><span class="sn">3</span><div class="st"><b>Трафик</b><span>как привести аудиторию</span></div></div>
+<div class="fr-step"><span class="sn">4</span><div class="st"><b>Продукт</b><span>собрать под свою аудиторию</span></div></div>
+<div class="fr-step"><span class="sn">5</span><div class="st"><b>Продажи</b><span>сделать так, чтобы покупали</span></div></div>
+</div>
+</div>
+<div class="fr-wrap">
+<div class="fr-stats">
+<div class="st"><b>5 этапов</b><span>системы: от концепта до продаж</span></div>
+<div class="st"><b>Любая ниша</b><span>юмор, игры, новости, что угодно</span></div>
+<div class="st"><b>Навсегда</b><span>доступ в закрытый канал, без подписки</span></div>
+<div class="st"><b>$19</b><span>один раз, без доплат</span></div>
+</div>
+</div>
+</section>
+
+<!-- БЛОК 2: МОИ РЕЗУЛЬТАТЫ (заглушка) -->
+<section class="fr-sec">
+<div class="fr-wrap">
+<span class="fr-kicker">Результаты</span>
+<h2 class="fr-h2">ЧТО ГОВОРЯТ <em>ТЕ, КТО ПРОШЁЛ</em></h2>
+<p class="fr-sub">Здесь будут реальные отзывы и скриншоты из закрытого канала покупателей франшизы.</p>
+<div class="fr-results-placeholder">
+<div class="ic">📊</div>
+<h3>Скоро здесь появятся результаты</h3>
+<p>Первые ученики франшизы LSA уже работают по системе. Как только они поделятся своими цифрами и скриншотами — мы опубликуем их здесь.</p>
+</div>
+</div>
+</section>
+
+<!-- БЛОК 3: 3 ШАГА -->
+<section class="fr-sec">
+<div class="fr-wrap">
+<span class="fr-kicker">Как проходит обучение</span>
+<h2 class="fr-h2">ТРИ ШАГА К <em>ПЕРВЫМ ДЕНЬГАМ</em></h2>
+<p class="fr-sub">Не нужно погружаться на месяц. Система рассчитана на занятых: работа идёт по этапам и малым шагам.</p>
+<div class="fr-steps">
+<div class="fr-step-card">
+<span class="num">01</span>
+<div class="ic">📖</div>
+<b>Изучаешь мануал</b>
+<span>Открываешь закрытый канал, читаешь главы по порядку. Каждая глава — конкретные действия, а не вода. Темп задаёшь сам.</span>
+</div>
+<div class="fr-step-card">
+<span class="num">02</span>
+<div class="ic">🛠️</div>
+<b>Делаешь по шагам</b>
+<span>Придумываешь концепт канала, собираешь контент-план, запускаешь трафик. Каждый этап заканчивается реальным действием.</span>
+</div>
+<div class="fr-step-card">
+<span class="num">03</span>
+<div class="ic">💰</div>
+<b>Выходишь на доход</b>
+<span>Создаёшь продукт под свою аудиторию и делаешь так, чтобы его покупали. Система работает при следовании ей от начала до конца.</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- БЛОК 4: ЦЕНА -->
+<section class="fr-offer-sec" id="offer">
+<div class="fr-wrap">
+<span class="fr-kicker">Оплата</span>
+<h2 class="fr-h2" style="margin-bottom:26px">ДЕШЕВЛЕ, <em>ЧЕМ УЖИН</em></h2>
+<div class="fr-offer-single">
+<div class="pname">Франшиза LSA · мануал-метод</div>
+<div class="price"><b>$19</b></div>
+<div class="once">Один платёж · доступ в закрытый канал навсегда · обновления включены</div>
+<ul class="gets">
+<li>Мануал по 5 этапам: концепт → контент → трафик → продукт → продажи</li>
+<li>Шаблоны, чек-листы и примеры постов/структур</li>
+<li>Любая ниша: подставляешь свою тему и идёшь по шагам</li>
+<li>Гарантия возврата 7 дней</li>
+<li>Доступ в закрытый Telegram-канал и куратор на связи</li>
+</ul>
+<a class="fr-cta block" href="https://t.me/LeoAtlass" target="_blank" rel="noopener">Забрать франшизу за $19</a>
+<div class="tgline">Оплата и доступ — через куратора в <a href="https://t.me/LeoAtlass" target="_blank" rel="noopener">Telegram</a>.</div>
+</div>
+</div>
+</section>
+
+<!-- БЛОК 5: ПРОГРАММА -->
+<section class="fr-sec" id="inside">
+<div class="fr-wrap">
+<span class="fr-kicker">Содержание мануала</span>
+<h2 class="fr-h2">ЧТО ВНУТРИ <em>ФРАНШИЗЫ</em></h2>
+<p class="fr-sub">Пять этапов — ровно тот путь, который проходит канал от пустой страницы до первых продаж. Каждый этап расписан от и до, с действиями, а не «вдохновляющими» абзацами.</p>
+<div class="fr-prog">
+<div class="row"><span class="num">01</span><div class="txt"><b>Концепт и ниша</b><span>Как придумать идею канала, которая выделяется среди серой массы, и выбрать тему, в которой ты не сгоришь.</span></div><span class="tag">идея</span></div>
+<div class="row"><span class="num">02</span><div class="txt"><b>Контент-план канала</b><span>Какие посты, в каком порядке, сколько выкладывать и как держать ритм, чтобы канал рос, а не стагнировал.</span></div><span class="tag">контент</span></div>
+<div class="row"><span class="num">03</span><div class="txt"><b>Трафик и аудитория</b><span>Как привести людей в канал и понять, кто твоя аудитория, — без слива бюджета на пустоту.</span></div><span class="tag">трафик</span></div>
+<div class="row"><span class="num">04</span><div class="txt"><b>Продукт под аудиторию</b><span>Как, проанализировав подписчиков, собрать свой инфопродукт — то, что у этой аудитории реально спросят.</span></div><span class="tag">продукт</span></div>
+<div class="row"><span class="num">05</span><div class="txt"><b>Продажи</b><span>Как сделать так, чтобы твой продукт покупали: упаковка, оффер, доверие и первая продажа.</span></div><span class="tag">продажи</span></div>
+</div>
+<div class="fr-extra">
+<span>＋ шаблоны и чек-листы</span>
+<span>＋ примеры постов и структуры</span>
+<span>＋ обновления мануала включены</span>
+<span>＋ доступ в закрытый канал</span>
+</div>
+</div>
+</section>
+
+<!-- БЛОК 7: FAQ -->
+<section class="fr-sec" id="faq">
+<div class="fr-wrap">
+<span class="fr-kicker">Вопросы</span>
+<h2 class="fr-h2">ЧАСТЫЕ <em>ВОПРОСЫ</em></h2>
+<p class="fr-sub">Коротко о главном перед покупкой.</p>
+<div class="fr-faq" id="faqBox">
+<div class="it"><button class="q" type="button" aria-expanded="false">Что такое франшиза LSA?<span class="pm">+</span></button><div class="a"><div class="in">Это текстовый мануал-метод: пошаговая инструкция, как создать свой канал (концепт, контент-план), привлечь трафик и аудиторию, собрать под неё продукт и сделать так, чтобы его покупали. Не видеокурс и не мотивация — руководство «от и до», по которому ты идёшь и делаешь.</div></div></div>
+<div class="it"><button class="q" type="button" aria-expanded="false">Подойдёт ли моя тема?<span class="pm">+</span></button><div class="a"><div class="in">Да, любая. Юмор, видеоигры, новости, экспертный блог, что угодно — система не привязана к нише. Ты подставляешь свою тему в те же этапы: концепт → контент → трафик → продукт → продажи.</div></div></div>
+<div class="it"><button class="q" type="button" aria-expanded="false">Нужен ли опыт, лицо или камера?<span class="pm">+</span></button><div class="a"><div class="in">Нет. Метод про структуру, контент и монетизацию, а не про съёмку. Опыт в SMM не требуется — мануал разложен так, чтобы новичок шёл по шагам без догадок.</div></div></div>
+<div class="it"><button class="q" type="button" aria-expanded="false">Сколько времени нужно?<span class="pm">+</span></button><div class="a"><div class="in">Зависит от твоего темпа, но система рассчитана на занятых: работа идёт по этапам и малым шагам, а не «погрузись на месяц». Главное — идти до конца, а не бросить на втором этапе.</div></div></div>
+<div class="it"><button class="q" type="button" aria-expanded="false">Как я получу доступ?<span class="pm">+</span></button><div class="a"><div class="in">После подтверждения оплаты ты получаешь доступ в закрытый Telegram-канал, где опубликован мануал. Оплата и доступ — через куратора. Доступ навсегда, обновления включены.</div></div></div>
+<div class="it"><button class="q" type="button" aria-expanded="false">Чем франшиза отличается от Академии?<span class="pm">+</span></button><div class="a"><div class="in">Это два разных слоя. Франшиза ($19 единоразово) — входной продукт: метод канала и заработка на контенте. Академия — основной продукт с живым сопровождением по той же системе развития. Франшиза самостоятельна: покупаешь её, чтобы запустить канал и выйти на доход, а не «чтобы потом докупить Академию».</div></div></div>
+<div class="it"><button class="q" type="button" aria-expanded="false">А если не подойдёт / я не заработаю?<span class="pm">+</span></button><div class="a"><div class="in">В течение 7 дней вернём оплату без вопросов. По доходу честно: система даёт результат при следовании ей от начала до конца, но сумма зависит от твоей работы — это инструмент, а не гарантия конкретной цифры.</div></div></div>
+</div>
+</div>
+</section>
+
+<!-- БЛОК 8: ФИНАЛ -->
+<section class="fr-final">
+<div class="fr-wrap">
+<h2>ТВОЙ КАНАЛ МОЖЕТ ВЫЙТИ <em>НА ДОХОД УЖЕ СЕГОДНЯ</em></h2>
+<p>Не откладывай на «когда будет время». Система работает при следовании ей. Начни с первого этапа — и через несколько недель увидишь первые результаты.</p>
+<a class="fr-cta" href="https://t.me/LeoAtlass" target="_blank" rel="noopener">Забрать франшизу за $19</a>
+</div>
+</section>
+
+</main>
+
+<!-- ФУТЕР -->
+<footer class="fr-foot">
+<div class="fr-wrap">
+<div class="top">
+<img src="newimg/lsalogo.webp" alt="" onerror="this.style.display='none'">
+<b style="font:800 .8rem var(--font-display);letter-spacing:1px;color:#fff">LIVE SYSTEM ATLAS</b>
+</div>
+<div>ИП «ЛСА» · Оферта · Политика конфиденциальности · Поддержка: hello@lsa-atlas.com</div>
+<div style="margin-top:6px">© 2025 LIVE SYSTEM ATLAS. Все права защищены.</div>
+<div class="disc">Франшиза LSA — образовательный мануал-метод по созданию и монетизации канала. Не является гарантией дохода: результат зависит от применения системы и индивидуальных усилий автора. Упоминание канала «Лео Атлас» — иллюстрация метода, а не обещание повторить конкретные показатели.</div>
+</div>
+</footer>
+
+<!-- ЛИПКАЯ CTA (моб.) -->
+<div class="fr-bar" id="frBar">
+<div class="pr">$19</div>
+<a class="fr-cta" href="https://t.me/LeoAtlass" target="_blank" rel="noopener">Забрать франшизу</a>
+</div>
+
+<script>
+/* ===== продажный лендинг франшизы-канала: FAQ + липкая CTA. Без sync/чата/кабинета/рефералки/формы. ===== */
+(() => {
+'use strict';
+const $=s=>document.querySelector(s);
+/* FAQ */
+const faq=$('#faqBox');
+if(faq)faq.addEventListener('click',e=>{
+const q=e.target.closest('.q');if(!q)return;
+const it=q.parentElement,open=it.classList.toggle('open');
+q.setAttribute('aria-expanded',open?'true':'false');
+const a=it.querySelector('.a');a.style.maxHeight=open?(a.scrollHeight+'px'):'0';
+});
+/* липкая CTA */
+const bar=$('#frBar'),offer=$('#offer'),hero=$('.fr-hero');
+let atOffer=false;
+if(bar&&offer&&'IntersectionObserver' in window){
+new IntersectionObserver(es=>{atOffer=es[0].isIntersecting;upd();},{threshold:.15}).observe(offer);
+}
+function upd(){if(!bar)return;const y=window.scrollY>(hero?hero.offsetHeight*.55:380);bar.classList.toggle('show',y&&!atOffer);}
+window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>

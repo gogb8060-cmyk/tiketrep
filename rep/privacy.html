@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Политика конфиденциальности — LIVE SYSTEM ATLAS</title>
+<meta name="description" content="Политика обработки персональных данных в системе LIVE SYSTEM ATLAS (LSA). Соответствие 152-ФЗ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#050505;--card:rgba(17,17,17,.6);--card-strong:rgba(14,14,14,.85);
+--text:#fff;--muted:#a0a0a0;--green:#4ade80;--orange:#f59e0b;--red:#ef4444;
+--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.3);
+--r-lg:24px;--r-md:18px;--r-sm:12px;
+--font-display:'Montserrat',system-ui,sans-serif;
+--font-body:'Manrope',system-ui,sans-serif;
+--ease:cubic-bezier(.22,.61,.36,1);
+--shadow:0 10px 40px rgba(0,0,0,.8);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);color:var(--text);
+font:400 1rem/1.7 var(--font-body);
+overflow-x:hidden;-webkit-font-smoothing:antialiased;
+min-height:100vh;position:relative;
+}
+body::before{
+content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+background:
+  radial-gradient(60vw 60vw at 15% -10%,rgba(255,255,255,.05),transparent 60%),
+  radial-gradient(50vw 50vw at 90% 110%,rgba(74,222,128,.05),transparent 60%);
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:rgba(74,222,128,.35)}
+.container{width:min(920px,92%);margin-inline:auto;position:relative;z-index:1}
+
+.site-header{
+position:sticky;top:0;z-index:50;
+background:rgba(10,10,10,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+border-bottom:1px solid var(--border);padding:14px 0;
+}
+.header-inner{display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{
+width:36px;height:36px;display:grid;place-items:center;color:#fff;
+border:1px solid var(--border-strong);border-radius:50%;
+background:rgba(255,255,255,.04);overflow:hidden;flex:none;
+}
+.brand-mark img{width:100%;height:100%;object-fit:cover}
+.brand-fallback{font:900 .62rem/1 var(--font-display);letter-spacing:.5px;color:#fff}
+.brand-text{font:800 .8rem/1.1 var(--font-display);letter-spacing:1.5px}
+.brand-text b{color:var(--green)}
+.header-meta{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;gap:8px;
+font:700 .85rem/1 var(--font-display);letter-spacing:.3px;
+padding:14px 26px;border-radius:12px;cursor:pointer;text-decoration:none;
+border:1px solid transparent;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;
+}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-primary{background:#fff;color:#000}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 34px rgba(255,255,255,.28)}
+.btn-ghost{background:rgba(255,255,255,.04);color:#fff;border-color:var(--border-strong)}
+.btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.09)}
+
+.doc-hero{padding:70px 0 40px;text-align:center}
+.doc-kicker{
+display:inline-flex;align-items:center;gap:12px;
+font:700 .72rem/1 var(--font-display);letter-spacing:2.5px;text-transform:uppercase;
+color:var(--green);margin-bottom:18px;
+}
+.doc-kicker::before,.doc-kicker::after{content:"";width:28px;height:1px;background:var(--green)}
+.doc-title{font:800 2.6rem/1.1 var(--font-display);letter-spacing:-1px;margin-bottom:14px}
+.doc-sub{color:var(--muted);line-height:1.7;max-width:620px;margin:0 auto;font-size:1.02rem}
+.doc-updated{
+display:inline-block;margin-top:20px;padding:8px 16px;border-radius:50px;
+border:1px solid var(--border);background:rgba(255,255,255,.03);
+font-size:.78rem;color:var(--muted);letter-spacing:.4px;
+}
+
+.doc-article{
+background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+border:1px solid var(--border);border-radius:var(--r-lg);
+padding:54px 56px;margin-bottom:40px;box-shadow:var(--shadow);
+}
+.doc-article h2{
+font:800 1.45rem/1.25 var(--font-display);letter-spacing:-.3px;
+margin:36px 0 14px;color:#fff;
+display:flex;align-items:center;gap:14px;
+}
+.doc-article h2:first-child{margin-top:0}
+.doc-article h2 .num{
+width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;
+background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35);
+color:var(--green);font:800 .95rem/1 var(--font-display);
+}
+.doc-article h3{
+font:700 1.05rem/1.35 var(--font-display);
+margin:22px 0 10px;color:#e8e8e8;
+}
+.doc-article p{color:#d5d5d5;font-size:.95rem;line-height:1.75;margin-bottom:12px}
+.doc-article ul,.doc-article ol{margin:8px 0 14px 22px;color:#d5d5d5;font-size:.95rem;line-height:1.7}
+.doc-article li{margin-bottom:6px}
+.doc-article strong{color:#fff;font-weight:700}
+.doc-article em{color:var(--green);font-style:normal;font-weight:600}
+.doc-article a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+
+.data-table{
+width:100%;border-collapse:collapse;margin:16px 0 20px;
+font-size:.9rem;
+}
+.data-table th,.data-table td{
+text-align:left;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06);
+vertical-align:top;
+}
+.data-table th{
+font:800 .72rem/1.3 var(--font-display);letter-spacing:1px;text-transform:uppercase;
+color:var(--muted);
+}
+.data-table td b{color:#fff;font-weight:600;display:block;margin-bottom:3px}
+.data-table td span{color:var(--muted);font-size:.85rem}
+
+.callout{
+display:flex;gap:14px;align-items:flex-start;
+background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.28);
+border-radius:var(--r-sm);padding:18px 22px;margin:18px 0;
+}
+.callout svg{width:22px;height:22px;flex:none;color:var(--green);margin-top:2px}
+.callout p{margin:0;color:#cdeed8;font-size:.88rem;line-height:1.6}
+
+.site-footer{
+border-top:1px solid var(--border);padding:40px 0 30px;margin-top:60px;
+background:rgba(255,255,255,.015);position:relative;z-index:1;
+}
+.footer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;margin-bottom:20px}
+.footer-nav a{
+font:700 .72rem/1 var(--font-display);letter-spacing:2px;text-transform:uppercase;
+color:var(--muted);text-decoration:none;transition:color .25s;
+}
+.footer-nav a:hover,.footer-nav a.active{color:var(--green)}
+.footer-legal{text-align:center;color:var(--muted);font-size:.78rem;margin-bottom:8px;line-height:1.6}
+.footer-copy{text-align:center;color:#555;font-size:.72rem;letter-spacing:.5px}
+
+@media (max-width:700px){
+.doc-article{padding:32px 22px}
+.doc-title{font-size:1.9rem}
+.doc-article h2{font-size:1.2rem}
+.data-table{font-size:.82rem}
+.data-table th,.data-table td{padding:10px 8px}
+.header-meta .btn{padding:9px 14px;font-size:.75rem}
+.brand-text{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="LSA — на главную">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="newimg/lsalogo.webp" alt="" onerror="this.outerHTML='<b class=&quot;brand-fallback&quot;>LSA</b>'">
+      </span>
+      <span class="brand-text">LIVE SYSTEM <b>ATLAS</b></span>
+    </a>
+    <div class="header-meta">
+      <a class="btn btn-ghost" href="offer.html">Оферта</a>
+      <a class="btn btn-primary" href="index.html#franchise">Франшиза — $39</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="doc-hero">
+    <div class="container">
+      <div class="doc-kicker">Защита персональных данных</div>
+      <h1 class="doc-title">Политика конфиденциальности</h1>
+      <p class="doc-sub">
+        Настоящая Политика описывает, как ИП «ЛСА» (оператор) собирает, использует и защищает
+        персональные данные пользователей сайта lsa-atlas.com и системы LIVE SYSTEM ATLAS.
+        Документ составлен в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».
+      </p>
+      <span class="doc-updated">Редакция от 11 октября 2026 г.</span>
+    </div>
+  </section>
+
+  <article class="container doc-article">
+
+    <h2><span class="num">1</span>Общие положения</h2>
+    <p>
+      <strong>1.1.</strong> Используя сайт lsa-atlas.com, заполняя формы или оплачивая продукты,
+      вы даёте согласие на обработку ваших персональных данных на условиях настоящей Политики.
+    </p>
+    <p>
+      <strong>1.2.</strong> Оператор принимает необходимые правовые, организационные и технические
+      меры для защиты данных от неправомерного доступа, изменения, блокирования и уничтожения.
+    </p>
+
+    <h2><span class="num">2</span>Какие данные мы собираем</h2>
+    <table class="data-table">
+      <thead>
+        <tr><th>Категория</th><th>Состав</th><th>Источник</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Контактные</b><span>Имя, email, Telegram-ник, телефон</span></td>
+          <td>Заполнение формы заявки, регистрация в кабинете</td>
+          <td>Пользователь</td>
+        </tr>
+        <tr>
+          <td><b>Платёжные</b><span>Факт оплаты, сумма, способ (без CVV и полных номеров карт)</span></td>
+          <td>Платёжный шлюз</td>
+          <td>Автоматически</td>
+        </tr>
+        <tr>
+          <td><b>Профильные</b><span>Цели, прогресс по трекам, заметки</span></td>
+          <td>Личный кабинет</td>
+          <td>Пользователь</td>
+        </tr>
+        <tr>
+          <td><b>Технические</b><span>IP, тип устройства, браузер, cookies, UTM-метки</span></td>
+          <td>Посещение сайта</td>
+          <td>Автоматически</td>
+        </tr>
+        <tr>
+          <td><b>Коммуникации</b><span>Сообщения в чате, переписка с куратором</span></td>
+          <td>Чат поддержки, Telegram</td>
+          <td>Пользователь</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2><span class="num">3</span>Цели обработки</h2>
+    <p>Персональные данные используются исключительно для следующих целей:</p>
+    <ul>
+      <li><strong>Исполнение договора</strong> — предоставление доступа к Франшизе и Академии;</li>
+      <li><strong>Связь с пользователем</strong> — доставка материалов, уведомления, поддержка;</li>
+      <li><strong>Улучшение сервиса</strong> — анализ метрик, работа над ошибками, обновления контента;</li>
+      <li><strong>Безопасность</strong> — защита от мошенничества и несанкционированного доступа;</li>
+      <li><strong>Выполнение требований закона</strong> — бухгалтерский и налоговый учёт.</li>
+    </ul>
+
+    <h2><span class="num">4</span>Правовые основания</h2>
+    <p>Обработка данных осуществляется на следующих основаниях:</p>
+    <ul>
+      <li>согласие субъекта (ст. 6 ч. 1 п. 1 ФЗ-152);</li>
+      <li>исполнение договора, стороной которого является субъект (ст. 6 ч. 1 п. 5);</li>
+      <li>законные интересы оператора, не нарушающие права субъекта (ст. 6 ч. 1 п. 7).</li>
+    </ul>
+
+    <h2><span class="num">5</span>Срок хранения</h2>
+    <p>
+      <strong>5.1.</strong> Данные хранятся в течение срока действия договорных отношений
+      и 3 лет после их прекращения — для защиты возможных претензий.
+    </p>
+    <p>
+      <strong>5.2.</strong> Платёжные документы хранятся 5 лет в соответствии с требованиями
+      налогового законодательства.
+    </p>
+    <p>
+      <strong>5.3.</strong> Технические данные (cookies, логи) хранятся не более 12 месяцев.
+    </p>
+
+    <h2><span class="num">6</span>Передача данных третьим лицам</h2>
+    <p>
+      <strong>6.1.</strong> Оператор не продаёт и не передаёт данные третьим лицам,
+      за исключением случаев:
+    </p>
+    <ul>
+      <li>по запросу уполномоченных государственных органов в установленном законом порядке;</li>
+      <li>партнёрам-подрядчикам (хостинг, платёжные шлюзы, email-сервисы) — исключительно
+        для выполнения договорных обязательств и на условиях конфиденциальности;</li>
+      <li>для защиты прав и законных интересов оператора в судебном порядке.</li>
+    </ul>
+
+    <div class="callout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v6c0 4.5 3.2 8 7.5 10 4.3-2 7.5-5.5 7.5-10v-6z"/><path d="m9 12 2 2 4-4.5"/></svg>
+      <p><strong>Важно.</strong> Telegram-чат поддержки работает через инфраструктуру
+      Telegram Messenger. Сообщения обрабатываются Telegram согласно их собственной политике
+      конфиденциальности.</p>
+    </div>
+
+    <h2><span class="num">7</span>Права субъекта ПДн</h2>
+    <p>В соответствии со ст. 14 ФЗ-152 вы вправе:</p>
+    <ul>
+      <li>получить информацию о факте и объёме обработки своих данных;</li>
+      <li>требовать уточнения, блокирования или уничтожения данных;</li>
+      <li>отозвать ранее данное согласие на обработку;</li>
+      <li>обжаловать действия оператора в Роскомнадзор или суд.</li>
+    </ul>
+    <p>
+      Для реализации прав напишите на <a href="mailto:hello@lsa-atlas.com">hello@lsa-atlas.com</a>
+      с пометкой «Персональные данные». Ответ — в течение 10 рабочих дней.
+    </p>
+
+    <h2><span class="num">8</span>Cookies и аналитика</h2>
+    <p>
+      <strong>8.1.</strong> Сайт использует собственные cookie для сохранения сессии,
+      прогресса по трекам и настроек интерфейса. Данные хранятся локально в браузере
+      пользователя.
+    </p>
+    <p>
+      <strong>8.2.</strong> UTM-метки используются только для понимания эффективности
+      маркетинговых каналов и не содержат идентифицирующей информации.
+    </p>
+    <p>
+      <strong>8.3.</strong> Вы можете отключить cookies в настройках браузера, однако это
+      может повлиять на работу личного кабинета и чата поддержки.
+    </p>
+
+    <h2><span class="num">9</span>Безопасность</h2>
+    <p>Оператор применяет следующие меры защиты:</p>
+    <ul>
+      <li>шифрование трафика по протоколу HTTPS;</li>
+      <li>хеширование паролей пользователей с «солью» (SHA-256);</li>
+      <li>ограничение доступа сотрудников к данным по принципу необходимости;</li>
+      <li>регулярный аудит систем хранения и передачи информации;</li>
+      <li>защищённое хранилище файлов (IndexedDB + облачная репликация).</li>
+    </ul>
+
+    <h2><span class="num">10</span>Изменения Политики</h2>
+    <p>
+      <strong>10.1.</strong> Оператор вправе обновлять настоящую Политику. Актуальная
+      редакция всегда доступна на этой странице.
+    </p>
+    <p>
+      <strong>10.2.</strong> Существенные изменения вступают в силу через 7 дней после
+      публикации и сопровождаются уведомлением в личном кабинете или через email-рассылку.
+    </p>
+
+    <h2><span class="num">11</span>Контакты оператора</h2>
+    <p>По всем вопросам, связанным с обработкой персональных данных, обращайтесь:</p>
+    <ul>
+      <li><strong>Email:</strong> <a href="mailto:hello@lsa-atlas.com">hello@lsa-atlas.com</a></li>
+      <li><strong>Telegram-куратор:</strong> <a href="https://t.me/lsa_curator" target="_blank" rel="noopener">@lsa_curator</a></li>
+      <li><strong>Сайт:</strong> <a href="index.html">lsa-atlas.com</a></li>
+    </ul>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-nav">
+      <a href="index.html">Главная</a>
+      <a href="index.html#system">Система</a>
+      <a href="index.html#programs">Направления</a>
+      <a href="index.html#franchise">Франшиза</a>
+      <a href="offer.html">Оферта</a>
+      <a href="privacy.html" class="active">Политика</a>
+    </nav>
+    <p class="footer-legal">ИП «ЛСА» · Поддержка: <a href="mailto:hello@lsa-atlas.com" style="color:var(--green)">hello@lsa-atlas.com</a></p>
+    <p class="footer-copy">© 2025–2026 LIVE SYSTEM ATLAS. Все права защищены.</p>
+  </div>
+</footer>
+
+</body>
+</html>

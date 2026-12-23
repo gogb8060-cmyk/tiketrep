@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSA — LIVE SYSTEM ATLAS | Система мужского развития</title>
+<meta name="description" content="LIVE SYSTEM ATLAS — система мужского развития: тело, стиль, мышление, отношения и доход в одной операционной системе. Франшиза — $19 единоразово.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+<div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+<div class="container header-inner">
+<a class="brand" href="#hero" aria-label="LSA — на главную">
+<span class="brand-mark" aria-hidden="true">
+<img src="newimg/lsalogo.webp" alt="" onerror="this.outerHTML='<b class=&quot;brand-fallback&quot;>LSA</b>'">
+</span>
+<span class="brand-text">LIVE SYSTEM <b>ATLAS</b></span>
+</a>
+<nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+<a href="#system">Система</a>
+<a href="#compare">Сравнение</a>
+<a href="#programs">Направления</a>
+<a href="#franchise">Франшиза</a>
+<a href="#academy">Академия</a>
+<a href="#faq">FAQ</a>
+</nav>
+<a class="btn btn-primary btn-sm header-cta" href="#franchise">Франшиза — <span class="pf">$19</span></a>
+<a class="btn btn-ghost btn-sm" id="loginBtn" href="cabinet.html">Войти</a>
+<button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+<span></span><span></span>
+</button>
+</div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+<div class="container hero-grid">
+<div class="hero-left">
+<div class="hero-logo">
+<img class="hero-logo-img" src="newimg/lsalogo.webp" alt="Логотип LIVE SYSTEM ATLAS"
+onerror="this.outerHTML='<span class=&quot;hero-logo-fallback&quot;>LSA</span>'">
+</div>
+<p class="hero-eyebrow" data-edit="hero.eyebrow">Система мужского развития</p>
+<h1 class="hero-title" data-scramble data-edit="hero.title">LIVE SYSTEM ATLAS</h1>
+<p class="hero-sub" data-edit="hero.sub">От фундамента к результату: тело, мышление, отношения и доход — в одной операционной системе, а не в двадцати разрозненных курсах.</p>
+<div class="hero-cta">
+<a href="#franchise" class="btn btn-primary" data-edit="hero.cta1">Купить Франшизу</a>
+<a href="#programs" class="btn btn-ghost" data-edit="hero.cta2">Смотреть программы</a>
+</div>
+</div>
+<div class="hero-right">
+<div class="live-badge" data-reveal>
+<span class="live-dot" aria-hidden="true"></span>
+Система в работе — показатели обновляются
+</div>
+<div class="hero-stats" aria-label="Живая статистика системы">
+<article class="stat glass" data-reveal data-delay="0.05">
+<div class="stat-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H13L13 2z"/></svg>
+</div>
+<div class="stat-body"><span class="stat-label">Уровень энергии</span><span class="stat-value" data-live="energy">0%</span></div>
+</article>
+<article class="stat glass" data-reveal data-delay="0.1">
+<div class="stat-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg>
+</div>
+<div class="stat-body"><span class="stat-label">Освоено навыков</span><span class="stat-value" data-live="skills">0</span></div>
+</article>
+<article class="stat glass" data-reveal data-delay="0.15">
+<div class="stat-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M16.5 5.5H9.75a3.25 3.25 0 0 0 0 6.5h4.5a3.25 3.25 0 0 1 0 6.5H6.5"/></svg>
+</div>
+<div class="stat-body"><span class="stat-label">Доход в месяц</span><span class="stat-value stat-value--green" data-live="income">$0</span></div>
+</article>
+<article class="stat glass" data-reveal data-delay="0.2">
+<div class="stat-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 4.6a5.5 5.5 0 0 0-7.8 0L12 5.2l-.6-.6a5.5 5.5 0 0 0-7.8 7.8l.6.6L12 20.8l7.8-7.8.6-.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+</div>
+<div class="stat-body"><span class="stat-label">Качество отношений</span><span class="stat-value" data-live="relations">0/10</span></div>
+</article>
+</div>
+</div>
+</div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+<div class="ticker-track">
+<span>Тело</span><i>✦</i><span>Энергия</span><i>✦</i><span>Стиль</span><i>✦</i><span>Мышление</span><i>✦</i><span>Отношения</span><i>✦</i><span>Доход</span><i>✦</i><span>Цели</span><i>✦</i><span>Дисциплина</span><i>✦</i><span>Трекинг</span><i>✦</i>
+<span>Тело</span><i>✦</i><span>Энергия</span><i>✦</i><span>Стиль</span><i>✦</i><span>Мышление</span><i>✦</i><span>Отношения</span><i>✦</i><span>Доход</span><i>✦</i><span>Цели</span><i>✦</i><span>Дисциплина</span><i>✦</i><span>Трекинг</span><i>✦</i>
+</div>
+</div>
+
+<section class="section target" id="system">
+<div class="container target-grid">
+<div class="target-left">
+<p class="kicker" data-reveal>01 · Система</p>
+<h2 class="section-title" data-reveal data-edit="target.title">Одна система вместо хаоса из курсов и видео</h2>
+<p class="section-lead" data-reveal data-edit="target.lead">
+LSA — это операционная карта мужского развития. Вы не «смотрите курсы»,
+а идёте по трекам: каждый модуль заканчивается действием, каждое действие —
+отметкой в трекере. Прогресс виден в цифрах, а не в ощущениях.
+</p>
+<ul class="check-list" data-reveal>
+<li>Единая система вместо 20 разрозненных источников</li>
+<li>Метрики: прогресс виден в цифрах каждую неделю</li>
+<li>Практика встроена в каждый модуль</li>
+<li>Обновления и инструменты — без доплат</li>
+</ul>
+</div>
+<div class="target-right">
+<div class="approaches glass" data-reveal>
+<p class="approaches-title">12 подходов внутри системы</p>
+<div class="tag-cloud">
+<span class="tag"><i class="tag-dot"></i>Спорт & тело</span>
+<span class="tag"><i class="tag-dot"></i>Стиль & груминг</span>
+<span class="tag"><i class="tag-dot"></i>Мышление</span>
+<span class="tag"><i class="tag-dot"></i>Отношения</span>
+<span class="tag"><i class="tag-dot"></i>Заработок</span>
+<span class="tag"><i class="tag-dot"></i>Энергия</span>
+<span class="tag"><i class="tag-dot"></i>Цели</span>
+<span class="tag"><i class="tag-dot"></i>Время</span>
+<span class="tag"><i class="tag-dot"></i>Навыки</span>
+<span class="tag"><i class="tag-dot"></i>Коммуникация</span>
+<span class="tag"><i class="tag-dot"></i>Мотивация</span>
+<span class="tag"><i class="tag-dot"></i>Трекинг</span>
+</div>
+</div>
+<div class="arrow-down" aria-hidden="true"></div>
+<div class="income-stat glass" data-reveal>
+<span class="income-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M16.5 5.5H9.75a3.25 3.25 0 0 0 0 6.5h4.5a3.25 3.25 0 0 1 0 6.5H6.5"/></svg>
+</span>
+<div>
+<span class="income-label">Средний рост дохода участников</span>
+<span class="income-value" data-count="240" data-suffix="%">0%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section compare" id="compare">
+<div class="container">
+<div class="section-head">
+<p class="kicker" data-reveal>02 · Сравнение</p>
+<h2 class="section-title" data-reveal>Почему система, а не «самообразование»</h2>
+<p class="section-lead" data-reveal>Честное сравнение четырёх путей к одному результату.</p>
+</div>
+<div class="cmp-wrap glass" data-reveal>
+<table class="cmp">
+<colgroup><col class="c-label"><col class="c-us"><col class="c-self"><col class="c-inf"><col class="c-exp"></colgroup>
+<thead>
+<tr>
+<th scope="col">Критерий</th>
+<th scope="col" class="col-us"><span class="badge-us">★ Выбор LSA</span>Мы (LSA)</th>
+<th scope="col">Учиться самому</th>
+<th scope="col">Инфоцигане</th>
+<th scope="col">Другие эксперты</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Проверенные результаты</td><td class="col-us"><b class="ok">✓</b> Метрики и треки: прогресс в цифрах</td><td><b class="no">✗</b> Месяцы проб и ошибок</td><td><b class="no">✗</b> Обещания без доказательств</td><td><b class="warn">⚠</b> Разрозненные кейсы</td></tr>
+<tr><td>Собственные инструменты</td><td class="col-us"><b class="ok">✓</b> Трекеры, чек-листы, шаблоны</td><td><b class="no">✗</b> Ищешь сам по всему интернету</td><td><b class="no">✗</b> Вода без инструментов</td><td><b class="warn">⚠</b> Только видео-лекции</td></tr>
+<tr><td>Практика против теории</td><td class="col-us"><b class="ok">✓</b> Задание после каждого модуля</td><td><b class="warn">⚠</b> Сложно держать дисциплину</td><td><b class="no">✗</b> «Посмотри и вдохновись»</td><td><b class="warn">⚠</b> Лекции без внедрения</td></tr>
+<tr><td>Поддержка на пути</td><td class="col-us"><b class="ok">✓</b> Комьюнити и прямые эфиры</td><td><b class="no">✗</b> Один на один с проблемами</td><td><b class="no">✗</b> Куратор по скрипту</td><td><b class="warn">⚠</b> Редкие ответы в личке</td></tr>
+<tr><td>Экономия времени</td><td class="col-us"><b class="ok">✓</b> Готовые маршруты без хаоса</td><td><b class="no">✗</b> Годы на сбор информации</td><td><b class="warn">⚠</b> Марафоны на месяцы</td><td><b class="warn">⚠</b> Нужно фильтровать контент</td></tr>
+<tr><td>Обновления материалов</td><td class="col-us"><b class="ok">✓</b> Система обновляется регулярно</td><td><b class="no">✗</b> Устаревшие подходы</td><td><b class="warn">⚠</b> Купил раз — и забыл</td><td><b class="warn">⚠</b> Зависит от автора</td></tr>
+<tr><td>Стоимость против ценности</td><td class="col-us"><b class="ok">✓</b> <span class="pf">$19</span> за вход в полную систему</td><td><b class="warn">⚠</b> Бесплатно, но ценой времени</td><td><b class="no">✗</b> $500+ за красивую обёртку</td><td><b class="warn">⚠</b> От $100 за один курс</td></tr>
+<tr><td>Прозрачность программы</td><td class="col-us"><b class="ok">✓</b> Понятно, что внутри и зачем</td><td><b class="warn">⚠</b> Нет структуры вовсе</td><td><b class="no">✗</b> Скрытые допродажи</td><td><b class="warn">⚠</b> Размытые программы</td></tr>
+<tr><td>Доступ к инструментам</td><td class="col-us"><b class="ok">✓</b> Все материалы в одном месте</td><td><b class="no">✗</b> 20 вкладок и заметок</td><td><b class="no">✗</b> Доступ сгорает за 14 дней</td><td><b class="warn">⚠</b> Ссылки в описании</td></tr>
+<tr><td>Вложения в трафик</td><td class="col-us"><b class="ok">✓</b> Встроены в модуль дохода</td><td><b class="no">✗</b> Неочевидно, с чего начать</td><td><b class="no">✗</b> «Просто поверь в себя»</td><td><b class="warn">⚠</b> Общие советы</td></tr>
+</tbody>
+</table>
+</div>
+<p class="cmp-legend" data-reveal><span class="ok">✓</span> входит в систему&nbsp;&nbsp;<span class="warn">⚠</span> частично&nbsp;&nbsp;<span class="no">✗</span> отсутствует</p>
+</div>
+</section>
+
+<section class="section programs" id="programs">
+<div class="container">
+<div class="section-head">
+<p class="kicker" data-reveal>03 · Направления</p>
+<h2 class="section-title" data-reveal>5 направлений. Один маршрут.</h2>
+<p class="section-lead" data-reveal>Каждое направление — это трек из 12 модулей с практикой, трекером и чек-поинтами.</p>
+</div>
+<div class="programs-list">
+<article class="program-card glass" data-reveal>
+<div class="program-content">
+<span class="program-num">01</span>
+<h3 class="program-title" data-edit="prog.body.title">Тело & Энергия</h3>
+<p class="program-sub" data-edit="prog.body.sub">Фундамент: физика определяет всё остальное</p>
+<p class="program-flow" data-edit="prog.body.flow">Тренировки → Питание → Восстановление → Энергия</p>
+<p class="program-desc" data-edit="prog.body.desc">Протоколы сна, тренировок и питания под ваш график. Без «сушек» и марафонов — только то, что даёт энергию каждый день.</p>
+<div class="program-tags" data-edit-tags="prog.body.tags"><span>12 модулей</span><span>Трекер 90 дней</span><span>Протоколы</span></div>
+<button class="btn btn-ghost btn-sm" data-open-program="body">Смотреть программу</button>
+</div>
+<figure class="program-media">
+<img src="newimg/program-body.webp" alt="Направление «Тело и Энергия»" loading="lazy">
+<span class="scanlines" aria-hidden="true"></span>
+</figure>
+</article>
+<article class="program-card glass" data-reveal>
+<div class="program-content">
+<span class="program-num">02</span>
+<h3 class="program-title" data-edit="prog.style.title">Стиль & Имидж</h3>
+<p class="program-sub" data-edit="prog.style.sub">Внешний апгрейд: первое впечатление за 3 секунды</p>
+<p class="program-flow" data-edit="prog.style.flow">Гардероб → Груминг → Посадка → Впечатление</p>
+<p class="program-desc" data-edit="prog.style.desc">Ревизия гардероба, капсула под задачу и бюджет, протокол груминга и язык тела. Образ, который работает на вас.</p>
+<div class="program-tags" data-edit-tags="prog.style.tags"><span>12 модулей</span><span>Капсула</span><span>Чек-листы</span></div>
+<button class="btn btn-ghost btn-sm" data-open-program="style">Смотреть программу</button>
+</div>
+<figure class="program-media">
+<img src="newimg/program-style.webp" alt="Направление «Стиль и Имидж»" loading="lazy">
+<span class="scanlines" aria-hidden="true"></span>
+</figure>
+</article>
+<article class="program-card glass" data-reveal>
+<div class="program-content">
+<span class="program-num">03</span>
+<h3 class="program-title" data-edit="prog.mind.title">Мышление & Цели</h3>
+<p class="program-sub" data-edit="prog.mind.sub">Операционная система головы</p>
+<p class="program-flow" data-edit="prog.mind.flow">Убеждения → Цели → План → Фокус</p>
+<p class="program-desc" data-edit="prog.mind.desc">Декомпозиция целей на 90 дней, система планирования недели, глубокий фокус и матрица решений. Голова как инструмент.</p>
+<div class="program-tags" data-edit-tags="prog.mind.tags"><span>12 модулей</span><span>Цели 90 дней</span><span>Спринты</span></div>
+<button class="btn btn-ghost btn-sm" data-open-program="mind">Смотреть программу</button>
+</div>
+<figure class="program-media">
+<img src="newimg/program-mindset.webp" alt="Направление «Мышление и Цели»" loading="lazy">
+<span class="scanlines" aria-hidden="true"></span>
+</figure>
+</article>
+<article class="program-card glass" data-reveal>
+<div class="program-content">
+<span class="program-num">04</span>
+<h3 class="program-title" data-edit="prog.relations.title">Отношения & Коммуникация</h3>
+<p class="program-sub" data-edit="prog.relations.sub">Связи решают — и мы учим их строить</p>
+<p class="program-flow" data-edit="prog.relations.flow">Стержень → Диалог → Близость → Связи</p>
+<p class="program-desc" data-edit="prog.relations.desc">Внутренний стержень, активное слушание, протоколы конфликтов и честные сценарии свиданий. Без пикапа и скриптов лжи.</p>
+<div class="program-tags" data-edit-tags="prog.relations.tags"><span>12 модулей</span><span>Сценарии</span><span>Практика</span></div>
+<button class="btn btn-ghost btn-sm" data-open-program="relations">Смотреть программу</button>
+</div>
+<figure class="program-media">
+<img src="newimg/program-relations.webp" alt="Направление «Отношения и Коммуникация»" loading="lazy">
+<span class="scanlines" aria-hidden="true"></span>
+</figure>
+</article>
+<article class="program-card glass" data-reveal>
+<div class="program-content">
+<span class="program-num">05</span>
+<h3 class="program-title" data-edit="prog.money.title">Заработок & Карьера</h3>
+<p class="program-sub" data-edit="prog.money.sub">Связка: навык → трафик → деньги</p>
+<p class="program-flow" data-edit="prog.money.flow">Навыки → Позиционирование → Трафик → Доход</p>
+<p class="program-desc" data-edit="prog.money.desc">Аудит навыков, выбор денежной связки, первые клиенты и вложения в трафик. С финансовым трекером и планом на 90 дней.</p>
+<div class="program-tags" data-edit-tags="prog.money.tags"><span>12 модулей</span><span>Связки</span><span>Фин-трекер</span></div>
+<button class="btn btn-ghost btn-sm" data-open-program="money">Смотреть программу</button>
+</div>
+<figure class="program-media">
+<img src="newimg/program-career.webp" alt="Направление «Заработок и Карьера»" loading="lazy">
+<span class="scanlines" aria-hidden="true"></span>
+</figure>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section bonuses" id="bonuses">
+<div class="container">
+<div class="section-head">
+<p class="kicker" data-reveal>04 · Бонусы</p>
+<h2 class="section-title" data-reveal>К Франшизе прилагается арсенал</h2>
+<p class="section-lead" data-reveal>6 бонусных блоков общей ценностью $465 — уже внутри пакета за <span class="pf">$19</span>.</p>
+</div>
+<div class="bonus-grid">
+<article class="bonus glass" data-reveal>
+<span class="bonus-ribbon">В подарок</span>
+<span class="bonus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.5h6v3H9z"/><path d="m8.5 12 2 2 4-4.5M8.5 17.5H15"/></svg></span>
+<h3>Трекер привычек</h3>
+<p>Шаблоны треков на 30, 60 и 90 дней — печатные и цифровые.</p>
+<div class="bonus-value"><span>Ценность</span><b>$49</b></div>
+</article>
+<article class="bonus glass" data-reveal>
+<span class="bonus-ribbon">В подарок</span>
+<span class="bonus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></span>
+<h3>Прямые эфиры</h3>
+<p>Записи 12 разборов реальных кейсов участников системы.</p>
+<div class="bonus-value"><span>Ценность</span><b>$79</b></div>
+</article>
+<article class="bonus glass" data-reveal>
+<span class="bonus-ribbon">В подарок</span>
+<span class="bonus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9l4 4V21.5H6z"/><path d="M15 2.5v4h4"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg></span>
+<h3>Чек-листы</h3>
+<p>27 чек-листов — по одному на каждый трек системы.</p>
+<div class="bonus-value"><span>Ценность</span><b>$29</b></div>
+</article>
+<article class="bonus glass" data-reveal>
+<span class="bonus-ribbon">В подарок</span>
+<span class="bonus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h3v18H6a2 2 0 0 1-2-1.5z"/><path d="M9 3h4v18H9zM13 5.5l4.5-1.5 3 16.5-4.5 1.5"/></svg></span>
+<h3>Библиотека</h3>
+<p>Подборка из 40+ книг с выжимками под задачи системы.</p>
+<div class="bonus-value"><span>Ценность</span><b>$99</b></div>
+</article>
+<article class="bonus glass" data-reveal>
+<span class="bonus-ribbon">В подарок</span>
+<span class="bonus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M14.8 20a4.7 4.7 0 0 1 6.2-4.4"/></svg></span>
+<h3>Комьюнити</h3>
+<p>Год доступа к закрытому чату участников потока.</p>
+<div class="bonus-value"><span>Ценность</span><b>$149</b></div>
+</article>
+<article class="bonus glass" data-reveal>
+<span class="bonus-ribbon">В подарок</span>
+<span class="bonus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg></span>
+<h3>Доп. уроки</h3>
+<p>Мини-модули: сон, голос, осанка, цифровая гигиена.</p>
+<div class="bonus-value"><span>Ценность</span><b>$59</b></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section results" id="results">
+<div class="container">
+<div class="section-head">
+<p class="kicker" data-reveal>05 · Результаты</p>
+<h2 class="section-title" data-reveal>Что меняется после прохождения треков</h2>
+</div>
+<div class="result-grid">
+<article class="result-card glass" data-reveal>
+<span class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+<h3>Система вместо хаоса</h3>
+<p>Единый маршрут по 5 направлениям — больше не нужно искать, что учить следующим.</p>
+</article>
+<article class="result-card glass" data-reveal>
+<span class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="16" height="8" rx="2"/><path d="M21.5 11v2"/><path d="m11 5.5 1.5 2.5M6.5 10.5l-2 1.5 2 1.5M12.5 10.5l-2 1.5 2 1.5"/></svg></span>
+<h3>Стабильная энергия</h3>
+<p>Протоколы сна, тренировок и восстановления — ресурс появляется каждый день.</p>
+</article>
+<article class="result-card glass" data-reveal>
+<span class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 4.6a5.5 5.5 0 0 0-7.8 0L12 5.2l-.6-.6a5.5 5.5 0 0 0-7.8 7.8l.6.6L12 20.8l7.8-7.8.6-.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+<h3>Крепкие отношения</h3>
+<p>Навыки диалога, границ и близости — без манипуляций и заученных фраз.</p>
+</article>
+<article class="result-card glass" data-reveal>
+<span class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5 12 3l4 2.5M8 5.5 4.5 8 8 21h8l3.5-13L16 5.5M8 5.5h8"/><path d="M12 8v5M9.5 10.5h5"/></svg></span>
+<h3>Внешний апгрейд</h3>
+<p>Стиль и груминг под вашу задачу: образ, который открывает двери.</p>
+</article>
+<article class="result-card glass" data-reveal>
+<span class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M16 7h5v5"/></svg></span>
+<h3>Рост дохода</h3>
+<p>Рабочая связка «навык → трафик → деньги» и финансовый трекер.</p>
+</article>
+<article class="result-card result-card--white" data-reveal>
+<span class="result-icon result-icon--black" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2v20M16.5 5.5H9.75a3.25 3.25 0 0 0 0 6.5h4.5a3.25 3.25 0 0 1 0 6.5H6.5"/></svg></span>
+<h3>Ценность в розницу</h3>
+<p>Стоимость всех блоков по отдельности</p>
+<span class="white-sum">≈ $2 400</span>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section franchise" id="franchise">
+<div class="container">
+<div class="franchise-card glass" data-reveal>
+<div class="franchise-left">
+<span class="franchise-badge">📘 Текстовый мануал</span>
+<h2 class="franchise-title">Франшиза LIVE SYSTEM ATLAS</h2>
+<p class="franchise-desc">Входной продукт в систему: полная текстовая версия LSA со всеми инструментами. Единоразовая оплата, без подписки, доступ — навсегда.</p>
+<ul class="check-list check-list--two">
+<li>Мануал системы: 5 направлений, 60+ шагов</li>
+<li>Все трекеры и чек-листы в готовом виде</li>
+<li>Бонусный блок стоимостью $465</li>
+<li>Обновления мануала — навсегда</li>
+<li>Доставка в Telegram и на email за 15 минут</li>
+<li>Приоритет в лист ожидания Академии</li>
+</ul>
+<div class="limited-box">
+<span class="limited-badge">⚡ Ограниченный выпуск</span>
+<p class="limited-main">В этом потоке только 20 мест</p>
+<p class="limited-sub">Наборы проходят 2–3 раза в месяц</p>
+</div>
+</div>
+<div class="franchise-right">
+<div class="franchise-price">
+<span class="price-now">$19</span>
+<span class="price-old">$99</span>
+<span class="price-note">единоразово · без подписки</span>
+</div>
+<button class="btn btn-primary btn-block" data-open-legendary="franchise">Купить Франшизу</button>
+<button class="btn btn-ghost btn-block" data-open="franchiseModal">Посмотреть инфо по франшизе</button>
+<p class="franchise-hint">Оплата картой или криптой · Возврат 7 дней</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section academy" id="academy">
+<div class="container">
+<div class="academy-panel glass" data-reveal>
+<span class="academy-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 13v-3M11 13V8M15 13V6M19 13v-4"/><path d="M9 21h6M12 17v4"/></svg>
+</span>
+<span class="academy-soon">Открытие скоро</span>
+<h2 class="academy-title">Академия LSA</h2>
+<p class="academy-desc">
+Академия — отдельный продукт: живое сопровождение внутри системы.
+Прямые эфиры, комьюнити, разборы кейсов и еженедельные апдейты.
+Сейчас доступен только входной продукт — Франшиза за <span class="pf">$19</span>.
+</p>
+<div class="academy-price"><b>$99</b><span>/ месяц</span></div>
+<button class="btn btn-primary" data-open-legendary="academy">Подписаться на обновления</button>
+<p class="academy-hint">Держатели Франшизы получают приоритетный доступ и скидку первого месяца.</p>
+</div>
+</div>
+</section>
+
+<section class="section reviews" id="reviews">
+<div class="container">
+<div class="section-head">
+<p class="kicker" data-reveal>08 · Отзывы</p>
+<h2 class="section-title" data-reveal>Результаты потока в скриншотах</h2>
+</div>
+<div class="review-grid">
+<article class="review glass" data-reveal>
+<figure class="review-shot"><img src="https://picsum.photos/seed/lsa-result-energy/640/420" alt="Скриншот результата участника: рост энергии" loading="lazy"></figure>
+<p class="review-result">≈ +23% энергии / 1 месяц</p>
+<p class="review-meta">Трек «Тело и Энергия» · Скриншот из Telegram</p>
+<p class="review-text">«Первую неделю просто следовал протоколу сна и утреннему чек-листу. К третьему треку перестал просыпаться разбитым, вечером остаются силы на зал».</p>
+</article>
+<article class="review glass" data-reveal>
+<figure class="review-shot"><img src="https://picsum.photos/seed/lsa-result-income/640/420" alt="Скриншот результата участника: рост дохода" loading="lazy"></figure>
+<p class="review-result">+$460 к доходу за 6 недель</p>
+<p class="review-meta">Модуль «Заработок» · Отзыв в чате потока</p>
+<p class="review-text">«Собрал связку по модулю дохода, запустил первый трафик на $50. Через 2 недели — 3 клиента. Финансовый трекер теперь открываю чаще, чем соцсети».</p>
+</article>
+<article class="review glass" data-reveal>
+<figure class="review-shot"><img src="https://picsum.photos/seed/lsa-result-relations/640/420" alt="Скриншот результата участника: отношения" loading="lazy"></figure>
+<p class="review-result">9 дней до первого свидания</p>
+<p class="review-meta">Направление «Отношения» · Личное сообщение</p>
+<p class="review-text">«Работал по сценариям диалога и чек-листу образа. Впервые за долгое время общение строится легко, без заученных фраз».</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section faq" id="faq">
+<div class="container faq-container">
+<div class="section-head">
+<p class="kicker" data-reveal>09 · Вопросы</p>
+<h2 class="section-title" data-reveal>Частые вопросы</h2>
+</div>
+<div class="faq-list" data-reveal>
+<div class="faq-item">
+<button class="faq-q" aria-expanded="false"><span>Что такое LSA и кому она подойдёт?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-a"><p>LIVE SYSTEM ATLAS — операционная система мужского развития: 5 направлений (тело, стиль, мышление, отношения, доход), собранные в единые треки с метриками. Подходит парням 18–35, которые устали от хаотичного саморазвития и хотят понятный маршрут с измеримым результатом.</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" aria-expanded="false"><span>Чем Франшиза отличается от Академии?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-a"><p>Это два разных продукта. Франшиза — входной билет за <span class="pf">$19</span> единоразово: текстовый мануал, все инструменты и бонусы, доступ навсегда. Академия — живое сопровождение за <span class="pa">$99</span>/мес: эфиры, комьюнити, разборы и апдейты. Академия откроется в следующем потоке; держатели Франшизы получают приоритет.</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" aria-expanded="false"><span>Сколько времени нужно уделять системе?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-a"><p>Достаточно 30–45 минут в день. Треки построены по принципу малых шагов: один модуль — одно действие — одна отметка в трекере. Система рассчитана на занятых: работа, учёба и семья ей не помеха.</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" aria-expanded="false"><span>А если мне не подойдёт?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-a"><p>Если в течение 7 дней после старта вы поймёте, что система не ваша — напишите в поддержку, вернём оплату без вопросов. Дополнительно в пакете: личный разбор кейса при отсутствии результата за 14 дней трека.</p></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="container">
+<nav class="footer-nav" aria-label="Навигация в подвале">
+<a href="#system">Система</a><a href="#programs">Направления</a><a href="#franchise">Франшиза</a><a href="#academy">Академия</a><a href="#reviews">Отзывы</a><a href="#faq">FAQ</a>
+</nav>
+<p class="footer-legal" data-edit="footer.legal">
+  ИП «ЛСА» ·
+  <a href="offer.html" style="color:var(--green);text-decoration:underline;text-underline-offset:3px">Оферта</a> ·
+  <a href="privacy.html" style="color:var(--green);text-decoration:underline;text-underline-offset:3px">Политика конфиденциальности</a> ·
+  Поддержка: <a href="mailto:hello@lsa-atlas.com" style="color:var(--green)">hello@lsa-atlas.com</a>
+</p>
+<p class="footer-copy" data-edit="footer.copy">© 2025 LIVE SYSTEM ATLAS. Все права защищены.</p>
+</div>
+</footer>
+
+<div class="modal-overlay" id="programModal" aria-hidden="true">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+<button class="modal-close" data-close aria-label="Закрыть">✕</button>
+<header class="modal-header">
+<span class="pm-icon" id="pmIcon" aria-hidden="true"></span>
+<div>
+<h3 class="modal-title" id="pmTitle"></h3>
+<p class="modal-sub" id="pmSubtitle"></p>
+</div>
+</header>
+<div class="pm-progress" id="pmProgress"></div>
+<div class="modal-body">
+<div class="pm-flow" id="pmFlow"></div>
+<h4 class="pm-h">Что внутри:</h4>
+<ul class="pm-modules" id="pmModules"></ul>
+<div class="pm-guarantee">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.5 3.2 8 7.5 10 4.3-2 7.5-5.5 7.5-10v-6z"/><path d="m9 12 2 2 4-4.5"/></svg>
+<p id="pmGuarantee"></p>
+</div>
+</div>
+<footer class="modal-footer">
+<button class="btn btn-ghost" data-close>Закрыть</button>
+<a class="btn btn-primary" href="#franchise" data-close>Купить Франшизу — <span class="pf">$19</span></a>
+</footer>
+</div>
+</div>
+
+<div class="modal-overlay" id="franchiseModal" aria-hidden="true">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+<button class="modal-close" data-close aria-label="Закрыть">✕</button>
+<header class="modal-header">
+<span class="fm-icon" aria-hidden="true">📘</span>
+<div>
+<h3 class="modal-title" id="fmTitle">Франшиза LIVE SYSTEM ATLAS</h3>
+<p class="modal-sub">Текстовый мануал + инструменты · <span class="pf">$19</span> единоразово</p>
+</div>
+</header>
+<div class="modal-body">
+<h4 class="pm-h">Вы получите:</h4>
+<ul class="pm-modules">
+<li>Полный мануал системы: 5 направлений и 60+ практических шагов</li>
+<li>Все трекеры, чек-листы и шаблоны в готовом формате</li>
+<li>Бонусный блок на $465: эфиры, библиотека, комьюнити</li>
+<li>Обновления мануала — бесплатно и навсегда</li>
+<li>Доставка в Telegram и на email в течение 15 минут</li>
+<li>Приоритетный доступ к Академии на старте</li>
+</ul>
+<div class="pm-guarantee">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.5 3.2 8 7.5 10 4.3-2 7.5-5.5 7.5-10v-6z"/><path d="m9 12 2 2 4-4.5"/></svg>
+<p>Средний результат участников: +23% энергии и +240% к доходу за первые 90 дней работы по трекам.</p>
+</div>
+</div>
+<footer class="modal-footer">
+<button class="btn btn-ghost" data-close>Закрыть</button>
+<button class="btn btn-primary" data-close data-open-legendary="franchise">Купить сейчас — <span class="pf">$19</span></button>
+</footer>
+</div>
+</div>
+
+<div class="modal-overlay" id="legendaryModal" aria-hidden="true">
+<div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="lgTitle">
+<button class="modal-close" data-close aria-label="Закрыть">✕</button>
+<div class="lg-step" data-lg-step="1">
+<header class="modal-header">
+<span class="lg-badge" aria-hidden="true">LSA</span>
+<div>
+<h3 class="modal-title" id="lgTitle">Оформление Франшизы</h3>
+<p class="modal-sub" id="lgSubtitle">Шаг 1 из 3 — контактные данные</p>
+</div>
+</header>
+<form id="lgForm" novalidate>
+<div class="lg-grid">
+<div class="field"><label for="lgName">Имя *</label><input type="text" id="lgName" name="name" placeholder="Как к вам обращаться" autocomplete="name"><span class="field-err" data-err="name"></span></div>
+<div class="field"><label for="lgContact">Telegram или телефон *</label><input type="text" id="lgContact" name="contact" placeholder="@username или +7…" autocomplete="tel"><span class="field-err" data-err="contact"></span></div>
+<div class="field field--wide"><label for="lgEmail">Email <small>(необязательно)</small></label><input type="email" id="lgEmail" name="email" placeholder="you@mail.com" autocomplete="email"><span class="field-err" data-err="email"></span></div>
+<div class="field field--wide"><label for="lgAbout">Пара слов о себе</label><textarea id="lgAbout" name="about" rows="3" placeholder="Возраст, чем занимаетесь, что хотите изменить"></textarea></div>
+<fieldset class="field field--wide field-goals">
+<legend>Главная цель работы с системой *</legend>
+<div class="goal-row">
+<label class="goal-opt"><input type="radio" name="lgGoal" value="Энергия и тело"><span>Энергия и тело</span></label>
+<label class="goal-opt"><input type="radio" name="lgGoal" value="Рост дохода"><span>Рост дохода</span></label>
+<label class="goal-opt"><input type="radio" name="lgGoal" value="Отношения"><span>Отношения</span></label>
+<label class="goal-opt"><input type="radio" name="lgGoal" value="Система целиком"><span>Система целиком</span></label>
+</div>
+<span class="field-err" data-err="goal"></span>
+</fieldset>
+<div class="field field--wide">
+<label class="agree"><input type="checkbox" id="lgAgree"><span>Согласен на обработку данных и условия оферты *</span></label>
+<span class="field-err" data-err="agree"></span>
+</div>
+</div>
+<button type="submit" class="btn btn-primary btn-block" id="lgNext">Продолжить <span class="btn-spinner" aria-hidden="true"></span></button>
+</form>
+</div>
+<div class="lg-step" data-lg-step="2" hidden>
+<header class="modal-header">
+<span class="lg-badge" aria-hidden="true">LSA</span>
+<div>
+<h3 class="modal-title">Как это работает</h3>
+<p class="modal-sub">Шаг 2 из 3 — путь от оплаты до первого трека</p>
+</div>
+</header>
+<div class="how-list">
+<div class="how-item"><span class="how-num">1</span><div><b>Оплата</b><p>После подтверждения вы получаете защищённую ссылку на оплату (<span class="pf">$19</span>).</p></div></div>
+<div class="how-item"><span class="how-num">2</span><div><b>Доступ</b><p>Мануал и материалы приходят в Telegram и на email в течение 15 минут.</p></div></div>
+<div class="how-item"><span class="how-num">3</span><div><b>Старт</b><p>Открываете диагностику, собираете личный план и входите в первый трек.</p></div></div>
+</div>
+<div class="lg-actions">
+<button class="btn btn-ghost" data-lg-back>Назад</button>
+<button class="btn btn-primary" id="lgToSuccess">Понятно, оформляем</button>
+</div>
+</div>
+<div class="lg-step" data-lg-step="3" hidden>
+<div class="lg-success">
+<span class="lg-check" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+</span>
+<h3 class="modal-title lg-success-title">Заявка принята!</h3>
+<p class="modal-sub">Мы свяжемся с вами в ближайшее время.</p>
+<ol class="lg-timeline">
+<li>Оплата получена</li>
+<li>Доступ отправлен в Telegram</li>
+<li>Диагностика и личный план</li>
+<li>Первый трек — день 1</li>
+</ol>
+<a class="btn btn-primary btn-block" href="https://t.me/" target="_blank" rel="noopener">Перейти в Telegram</a>
+<button class="lg-reset" id="lgReset" type="button">Оставить ещё одну заявку</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="support" id="support">
+<button class="support-fab" id="supportFab" aria-label="Открыть чат поддержки" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.9 8.9 0 0 1-3.8-.9L3 20l1-5.4a8.2 8.2 0 0 1-.9-3.7A8.4 8.4 0 0 1 11.6 2.5 8.4 8.4 0 0 1 21 11.5z"/></svg>
+<span class="support-unread" id="supportUnread" hidden>0</span>
+</button>
+<div class="support-panel" id="supportPanel" role="dialog" aria-label="Чат с поддержкой">
+<header class="support-head">
+<img class="support-avatar" src="newimg/lsalogo.webp" alt="LSA" onerror="this.outerHTML='<span class=&quot;support-avatar&quot;>LSA</span>'">
+<div><b>Поддержка LSA</b><span class="support-status"><i aria-hidden="true"></i>онлайн, отвечаем быстро</span></div>
+<button class="support-close" id="supportClose" aria-label="Свернуть чат">✕</button>
+</header>
+<div class="support-body" id="supportBody" aria-live="polite"></div>
+<div class="support-chips" id="supportChips">
+<button type="button" data-q="price">Сколько стоит?</button>
+<button type="button" data-q="diff">Франшиза или Академия?</button>
+<button type="button" data-q="time">Сколько времени нужно?</button>
+<button type="button" data-q="human">Связаться с человеком</button>
+</div>
+<form class="support-input" id="supportForm">
+<input type="text" id="supportText" placeholder="Напишите сообщение…" autocomplete="off" aria-label="Сообщение в поддержку">
+<button type="submit" aria-label="Отправить">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-11 11M22 2 15 22l-4-9-9-4z"/></svg>
+</button>
+</form>
+</div>
+</div>
+
+<script src="support.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="sync.js"></script>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
