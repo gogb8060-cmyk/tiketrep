@@ -396,9 +396,9 @@ footer{padding:26px 0 40px;color:#555;font-size:.75rem;text-align:center}
 </aside>
 <div class="modal-overlay" id="tgModal"><div class="modal">
 <h3>Telegram-уведомления</h3>
-<p>Токен от <b>@BotFather</b>; chat_id — через getUpdates после сообщения боту.</p>
-<label for="tgToken">Bot token</label><input type="text" id="tgToken">
-<label for="tgChatId">Chat ID</label><input type="text" id="tgChatId">
+<p>🔒 Bot token и chat_id больше <b>не хранятся в браузере</b>. Секреты находятся на сервере
+(Supabase Edge Function <code>notify-telegram</code>: секреты <code>TELEGRAM_BOT_TOKEN</code>, <code>TELEGRAM_CHAT_ID</code>),
+и сообщения отправляются только через неё.</p>
 <label class="chk"><input type="checkbox" id="tgOn"> Уведомления включены</label>
 <label class="chk"><input type="checkbox" id="tgLeads" checked> Новые заявки</label>
 <label class="chk"><input type="checkbox" id="tgChat" checked> Сообщения чата</label>
@@ -478,6 +478,7 @@ footer{padding:26px 0 40px;color:#555;font-size:.75rem;text-align:center}
 <div id="payModalBody"></div>
 <div class="modal-actions"><button class="btn btn-ghost" id="payCancel">Отмена</button><button class="btn btn-white" id="payConfirm">Подтвердить</button></div>
 </div></div>
+<script src="security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="sync.js"></script>
 <script src="files.js"></script>
@@ -485,11 +486,14 @@ footer{padding:26px 0 40px;color:#555;font-size:.75rem;text-align:center}
 <script>
 (() => {
 'use strict';
-const ADMIN_PIN='2580';
+/* SECURITY FIX: PIN больше не хранится в коде. Проверка — на сервере
+   (Supabase Edge Function notify-telegram), сессия — подписанный токен. */
 const LS_LEADS='lsa_leads',LS_CHAT='lsa_chat',LS_META='lsa_chat_meta',LS_TG='lsa_tg',LS_FUNNEL='lsa_funnel',LS_SETTINGS='lsa_settings',LS_CONTENT='lsa_content',LS_USERS='lsa_users',LS_ACADEMY='lsa_academy',LS_MANUAL='lsa_manual',LS_PAYOUTS='lsa_payouts';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const escAttr=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+/* SECURITY FIX: класс сообщения чата — только из белого списка */
+const safeCls=f=>['user','admin','bot'].includes(f)?f:'user';
+const escAttr=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/`/g,'&#96;');
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const todayStr=()=>new Date().toISOString().slice(0,10);
 const channel=('BroadcastChannel' in window)?new BroadcastChannel('lsa-admin'):null;
@@ -551,25 +555,40 @@ function getAcademy(){try{const a=JSON.parse(localStorage.getItem(LS_ACADEMY));r
 function saveAcademy(a){localStorage.setItem(LS_ACADEMY,JSON.stringify(a));}
 function getManual(){try{const m=JSON.parse(localStorage.getItem(LS_MANUAL));return (m&&Array.isArray(m.chapters)&&m.chapters.length)?m:DEFAULT_MANUAL;}catch(e){return DEFAULT_MANUAL;}}
 function saveManual(m){localStorage.setItem(LS_MANUAL,JSON.stringify(m));}
-/* ---------- Telegram ---------- */
-function tgSend(text){const cfg=getTg();if(!cfg||!cfg.enabled||!cfg.token||!cfg.chatId)return Promise.reject('disabled');
-return fetch('https://api.telegram.org/bot'+cfg.token+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:cfg.chatId,text:text})});}
+/* ---------- Telegram (SECURITY FIX: только через серверный прокси, токен в браузере не хранится) ---------- */
+function getTgFlags(){try{return JSON.parse(localStorage.getItem(LS_TG))||{}}catch(e){return{}}}
+function tgSend(text){const cfg=getTgFlags();if(cfg.enabled===false)return Promise.resolve({ok:false,skipped:true});
+if(!window.LSANotify)return Promise.reject('security.js not loaded');
+return LSANotify.send(text);}
 function tgLeadText(l){const u=l.utm&&Object.keys(l.utm).length?'\n🔗 UTM: '+Object.values(l.utm).join(' / '):'';
 return '📇 ЗАЯВКА '+l.id+' (из админки)\n👤 '+l.name+'\n📞 '+l.contact+(l.email?'\n✉️ '+l.email:'')+'\n🎯 '+l.goal+'\n📦 '+((SOURCE[l.source]||['Сайт'])[0])+u;}
 function tgNewLeadText(l){const u=l.utm&&Object.keys(l.utm).length?'\n🔗 UTM: '+Object.values(l.utm).join(' / '):'';
 return '🟢 НОВАЯ ЗАЯВКА '+l.id+'\n👤 '+l.name+'\n📞 '+l.contact+(l.email?'\n✉️ '+l.email:'')+'\n🎯 Цель: '+l.goal+'\n📦 Источник: '+((SOURCE[l.source]||['Сайт'])[0])+(l.refCode?'\n🔗 Реферал: '+l.refCode:'')+u;}
-function refreshTgState(){const cfg=getTg(),el=$('#tgState');el.classList.toggle('on',!!(cfg&&cfg.enabled&&cfg.token&&cfg.chatId));}
-/* ---------- Auth ---------- */
-function tryLogin(){if($('#pinInput').value===ADMIN_PIN){sessionStorage.setItem('lsa_admin','1');showDash();}
-else{$('#pinErr').textContent='Неверный PIN-код';$('#loginBox').classList.remove('shake');void $('#loginBox').offsetWidth;$('#loginBox').classList.add('shake');}}
+function refreshTgState(){const el=$('#tgState');if(!el)return;let on=false;try{on=(JSON.parse(localStorage.getItem(LS_TG))||{}).enabled!==false}catch(e){}el.classList.toggle('on',!!on);}
+/* ---------- Auth (SECURITY FIX: серверная проверка, rate-limit, подписанная сессия) ---------- */
+let loginBusy=false;
+async function tryLogin(){
+if(loginBusy)return;loginBusy=true;
+const errEl=$('#pinErr'),btn=$('#pinBtn'),input=$('#pinInput');
+errEl.textContent='';btn.disabled=true;btn.textContent='Проверяем…';
+try{
+await LSAAuth.login(input.value);
+input.value='';
+showDash();
+}catch(e){
+errEl.textContent=(e&&e.message)||'Ошибка входа';
+$('#loginBox').classList.remove('shake');void $('#loginBox').offsetWidth;$('#loginBox').classList.add('shake');
+}finally{loginBusy=false;btn.disabled=false;btn.textContent='Войти';}
+}
 function showDash(){$('#loginScreen').hidden=true;$('#dash').hidden=false;
 knownMsgIds=new Set(getChat().map(m=>m.id));
 adminNotifiedLeads=new Set(getLeads().map(l=>l.id));
 refreshTgState();renderAll();listenRealtime();if($('#priceFranchise'))renderSettings();}
 $('#pinBtn').addEventListener('click',tryLogin);
 $('#pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin();});
-$('#logoutBtn').addEventListener('click',()=>{sessionStorage.removeItem('lsa_admin');location.reload();});
-setTimeout(()=>{if(sessionStorage.getItem('lsa_admin')==='1')showDash();},0);
+$('#logoutBtn').addEventListener('click',()=>{LSAAuth.logout();location.reload();});
+/* SECURITY FIX: авто-вход только после подтверждения токена сервером (fail-closed) */
+setTimeout(async()=>{if(LSAAuth.hasLocalSession()&&await LSAAuth.verifySession())showDash();},0);
 /* ---------- Табы (включая payouts) ---------- */
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
 activeTab=b.dataset.tab;
@@ -603,7 +622,7 @@ const list=filteredLeads();$('#empty').hidden=list.length>0;
 $('#rows').innerHTML=list.map(l=>{const src=SOURCE[l.source]||['Сайт','fr'];const tags=(l.tags||[]).map(t=>'<span class="mini-tag">#'+esc(t)+'</span>').join('');
 return '<tr data-id="'+l.id+'"><td style="white-space:nowrap;color:var(--muted)">'+fmtDT(l.createdAt)+'</td>'+
 '<td><span class="l-name">'+esc(l.name)+'</span>'+(isOverdue(l)?'<span class="od-icon">⏰</span>':'')+tags+(l.about?'<span class="l-about">'+esc(l.about)+'</span>':'')+'</td>'+
-'<td><a class="contact" href="'+(String(l.contact).startsWith('@')?'https://t.me/'+String(l.contact).slice(1):'tel:'+escAttr(l.contact))+'" target="_blank" rel="noopener">'+esc(l.contact)+'</a>'+(l.email?'<span class="l-sub">'+esc(l.email)+'</span>':'')+'</td>'+
+'<td><a class="contact" href="'+(String(l.contact).startsWith('@')?'https://t.me/'+encodeURIComponent(String(l.contact).slice(1)):'tel:'+escAttr(l.contact))+'" target="_blank" rel="noopener">'+esc(l.contact)+'</a>'+(l.email?'<span class="l-sub">'+esc(l.email)+'</span>':'')+'</td>'+
 '<td>'+esc(l.goal)+'</td><td><span class="badge '+src[1]+'">'+src[0]+'</span></td>'+
 '<td style="white-space:nowrap;color:'+(isOverdue(l)?'var(--orange)':'var(--muted)')+'">'+(l.nextStep?new Date(l.nextStep).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'}):'—')+'</td>'+
 '<td><select class="status" data-status="'+l.id+'">'+Object.keys(STATUS).map(s=>'<option value="'+s+'"'+(l.status===s?' selected':'')+'>'+STATUS[s]+'</option>').join('')+'</select></td>'+
@@ -614,7 +633,7 @@ knownLeadIds=new Set(leads.map(l=>l.id));firstRender=false;renderTagCloud();}
 function notifyLeadAdmin(l){
 if(adminNotifiedLeads.has(l.id))return;
 adminNotifiedLeads.add(l.id);
-const cfg=getTg();
+const cfg=getTgFlags();
 if(cfg&&cfg.notifyLeads!==false){tgSend(tgNewLeadText(l)).catch(()=>{});}
 }
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;$$('#filters button').forEach(x=>x.classList.toggle('active',x===b));renderLeads();});
@@ -658,7 +677,7 @@ $('#dName').textContent=l.name;$('#dSub').textContent=l.id+' · '+fmtDT(l.create
 const utm=l.utm&&Object.keys(l.utm).length?Object.entries(l.utm).map(([k,v])=>k.replace('utm_','')+': '+esc(v)).join(' · '):'<span class="d-muted">без меток</span>';
 $('#drawerBody').innerHTML=
 (isOverdue(l)?'<div class="od-warn">⏰ Просрочен следующий шаг: '+new Date(l.nextStep).toLocaleDateString('ru-RU')+'</div>':'')+
-'<div class="d-sec"><h4>Контакты и статус</h4><div class="d-row"><a class="contact" href="'+(String(l.contact).startsWith('@')?'https://t.me/'+String(l.contact).slice(1):'tel:'+escAttr(l.contact))+'" target="_blank" rel="noopener">'+esc(l.contact)+'</a>'+
+'<div class="d-sec"><h4>Контакты и статус</h4><div class="d-row"><a class="contact" href="'+(String(l.contact).startsWith('@')?'https://t.me/'+encodeURIComponent(String(l.contact).slice(1)):'tel:'+escAttr(l.contact))+'" target="_blank" rel="noopener">'+esc(l.contact)+'</a>'+
 '<select class="status" data-act="status">'+Object.keys(STATUS).map(s=>'<option value="'+s+'"'+(l.status===s?' selected':'')+'>'+STATUS[s]+'</option>').join('')+'</select></div>'+
 (l.email?'<div class="d-row d-muted">✉️ '+esc(l.email)+'</div>':'')+'<div class="d-row d-muted">🎯 '+esc(l.goal)+'</div>'+
 (l.refCode?'<div class="d-row d-muted">🔗 Реферал: '+esc(l.refCode)+(l.refCredited?' · вознаграждение начислено':' · ждёт подтверждения покупки')+'</div>':'')+
@@ -691,12 +710,12 @@ function renderBadge(){const total=conversations().reduce((s,c)=>s+c.unread,0);c
 function renderConvs(){const list=conversations(),box=$('#convList');
 if(!list.length){box.innerHTML='<div class="chat-empty"><b>Пока тихо</b>Диалоги появятся, когда клиент напишет.</div>';renderBadge();return;}
 box.innerHTML=list.map(c=>{const p=c.last.from==='user'?c.last.text:(c.last.from==='admin'?'Вы: '+c.last.text:'бот: '+c.last.text);
-return '<div class="conv '+(c.vid===currentVid?'active':'')+'" data-vid="'+c.vid+'"><div class="conv-top"><b>👤 '+esc(c.vid)+'</b><time>'+fmtT(c.last.t)+'</time></div><span>'+esc(p)+'</span>'+(c.unread?'<span class="c-unread">'+c.unread+'</span>':'')+'</div>';}).join('');renderBadge();}
+return '<div class="conv '+(c.vid===currentVid?'active':'')+'" data-vid="'+escAttr(c.vid)+'"><div class="conv-top"><b>👤 '+esc(c.vid)+'</b><time>'+fmtT(c.last.t)+'</time></div><span>'+esc(p)+'</span>'+(c.unread?'<span class="c-unread">'+c.unread+'</span>':'')+'</div>';}).join('');renderBadge();}
 $('#convList').addEventListener('click',e=>{const c=e.target.closest('[data-vid]');if(!c)return;currentVid=c.dataset.vid;renderConvs();renderThread();});
 function renderThread(){const box=$('#threadMsgs');
 if(!currentVid){box.innerHTML='<div class="chat-empty"><b>Выберите диалог слева</b></div>';$('#threadTitle').textContent='Диалог не выбран';$('#threadHint').textContent='';return;}
 const msgs=getChat().filter(m=>m.vid===currentVid);$('#threadTitle').textContent='Диалог '+currentVid;$('#threadHint').textContent=msgs.length+' сообщ.';
-box.innerHTML=msgs.length?msgs.map(m=>'<div class="tm '+m.from+'">'+esc(m.text)+'<span class="tm-meta">'+(m.from==='admin'?'оператор':m.from==='bot'?'авто-бот':'клиент')+' · '+fmtT(m.t)+'</span></div>').join(''):'<div class="chat-empty"><b>Пусто</b></div>';
+box.innerHTML=msgs.length?msgs.map(m=>'<div class="tm '+safeCls(m.from)+'">'+esc(m.text)+'<span class="tm-meta">'+(m.from==='admin'?'оператор':m.from==='bot'?'авто-бот':'клиент')+' · '+fmtT(m.t)+'</span></div>').join(''):'<div class="chat-empty"><b>Пусто</b></div>';
 box.scrollTop=box.scrollHeight;setRead(currentVid);renderBadge();}
 $('#replyForm').addEventListener('submit',e=>{e.preventDefault();const input=$('#replyText'),text=input.value.trim();if(!text||!currentVid)return;pushChat({from:'admin',vid:currentVid,text});input.value='';renderConvs();renderThread();});
 $('#simBtn').addEventListener('click',()=>{const vid=currentVid||('V-TEST'+Math.random().toString(36).slice(2,5).toUpperCase());const n=getChat().filter(m=>m.vid===vid).length+1;pushChat({from:'user',vid:vid,text:'Тестовое сообщение клиента #'+n});currentVid=vid;onNewUserMsg();});
@@ -724,16 +743,16 @@ $('#funnelBox').innerHTML=stages.map(([k,label])=>{const n=c(k);const conv=prev=
 return '<div class="fun-stage"><div class="fun-top"><span>'+label+'</span><span><b>'+n+'</b> <span class="conv">'+conv+'%</span></span></div><div class="fun-bar"><div class="fun-fill" style="width:'+w+'%"></div></div></div>';}).join('')+
 (first?'<p style="font-size:.75rem;color:var(--muted);margin-top:6px">Сквозная конверсия: <b style="color:var(--green)">'+Math.round(c('success')/first*100)+'%</b></p>':'<p style="font-size:.78rem;color:var(--muted)">События появятся, когда кто-то откроет форму на сайте.</p>');}
 $('#funToggle').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;funnelPeriod=b.dataset.p;$$('#funToggle button').forEach(x=>x.classList.toggle('active',x===b));renderFunnel();});
-/* ---------- TG настройки ---------- */
+/* ---------- TG настройки (SECURITY FIX: без токена в браузере) ---------- */
 const tgModal=$('#tgModal');
-$('#tgBtn').addEventListener('click',()=>{const cfg=getTg()||{};$('#tgToken').value=cfg.token||'';$('#tgChatId').value=cfg.chatId||'';$('#tgOn').checked=!!cfg.enabled;$('#tgLeads').checked=cfg.notifyLeads!==false;$('#tgChat').checked=cfg.notifyChat!==false;$('#tgResult').textContent='';tgModal.classList.add('open');});
+$('#tgBtn').addEventListener('click',()=>{const cfg=getTgFlags()||{};$('#tgOn').checked=cfg.enabled!==false;$('#tgLeads').checked=cfg.notifyLeads!==false;$('#tgChat').checked=cfg.notifyChat!==false;$('#tgResult').textContent='';tgModal.classList.add('open');});
 $('#tgCancel').addEventListener('click',()=>tgModal.classList.remove('open'));
 tgModal.addEventListener('click',e=>{if(e.target===tgModal)tgModal.classList.remove('open');});
-$('#tgSave').addEventListener('click',()=>{localStorage.setItem(LS_TG,JSON.stringify({token:$('#tgToken').value.trim(),chatId:$('#tgChatId').value.trim(),enabled:$('#tgOn').checked,notifyLeads:$('#tgLeads').checked,notifyChat:$('#tgChat').checked}));refreshTgState();tgModal.classList.remove('open');});
-$('#tgTest').addEventListener('click',()=>{const res=$('#tgResult');res.className='tg-test-result';res.textContent='Отправляю…';
-const token=$('#tgToken').value.trim(),chatId=$('#tgChatId').value.trim();
-if(!token||!chatId){res.className='tg-test-result err';res.textContent='Заполните токен и chat_id';return;}
-fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chatId,text:'✅ Админка LSA подключена!'})}).then(r=>r.json()).then(j=>{res.className='tg-test-result '+(j.ok?'ok':'err');res.textContent=j.ok?'✅ Доставлено':'❌ '+j.description;}).catch(()=>{res.className='tg-test-result err';res.textContent='❌ Сеть/CORS';});});
+$('#tgSave').addEventListener('click',()=>{localStorage.setItem(LS_TG,JSON.stringify({enabled:$('#tgOn').checked,notifyLeads:$('#tgLeads').checked,notifyChat:$('#tgChat').checked}));refreshTgState();LSASec.audit('settings.tg','flags saved');tgModal.classList.remove('open');});
+$('#tgTest').addEventListener('click',async()=>{const res=$('#tgResult');res.className='tg-test-result';res.textContent='Отправляю через сервер…';
+try{const r=await LSANotify.test();res.className='tg-test-result '+(r&&r.ok?'ok':'err');
+res.textContent=(r&&r.ok)?'✅ Доставлено (через Edge Function)':(r&&r.skipped)?'⚠️ Сервер: Telegram не настроен (задайте секреты TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID)':'❌ Сервер отклонил запрос';}
+catch(e){res.className='tg-test-result err';res.textContent='❌ Сеть/сервер недоступен';}});
 /* ---------- АКАДЕМИЯ ---------- */
 function renderAcademy(){const a=getAcademy();
 $('#dirList').innerHTML=a.directions.map((d,di)=>
@@ -984,7 +1003,7 @@ if(knownPayoutIds.has(p.id))return;
 knownPayoutIds.add(p.id);
 if(p.status==='pending'){
 beep();
-const cfg=getTg();
+const cfg=getTgFlags();
 if(cfg&&cfg.notifyLeads!==false){
 tgSend('💸 ЗАЯВКА НА ВЫПЛАТУ\n👤 '+(p.userName||'—')+' ('+(p.userEmail||'—')+')\n💰 $'+(+p.amount).toFixed(2)+'\n🏦 '+(PAY_METHODS[p.method]||p.method||'—')+'\n📋 '+(p.requisites||'—'));
 }

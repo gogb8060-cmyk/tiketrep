@@ -55,20 +55,15 @@
     try { return JSON.parse(localStorage.getItem(LS_SETTINGS)) || {}; } catch { return {}; }
   }
 
-  /* ---------- Telegram-webhook ---------- */
+  /* ---------- Telegram (SECURITY FIX: только через серверный прокси, токен в браузере не используется) ---------- */
   function tgCfg() {
     try { return JSON.parse(localStorage.getItem(LS_TG)) || null; } catch { return null; }
   }
   function tgSend(text) {
     const cfg = tgCfg();
-    if (!cfg || !cfg.enabled || !cfg.token || !cfg.chatId) return;
-    fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: cfg.chatId, text }),
-    })
-      .then(r => { if (!r.ok) console.warn('[LSA] TG send failed:', r.status); })
-      .catch(e => console.warn('[LSA] TG network error:', e));
+    if (!cfg || cfg.enabled === false) return; // учтём: отсутствие конфига = включено (как раньше для notify*)
+    if (!window.LSANotify) { console.warn('[LSA] security.js не загружен — уведомление пропущено'); return; }
+    LSANotify.send(text);
   }
 
   /* ---------- Воронка ---------- */
@@ -231,8 +226,11 @@
 
     function renderMsg(m) {
       const div = document.createElement('div');
-      div.className = 'msg ' + m.from;
-      if (m.from === 'bot') div.innerHTML = m.text; else div.textContent = m.text;
+      const who = ['user','admin','bot'].includes(m.from) ? m.from : 'user';
+      div.className = 'msg ' + who;
+      /* SECURITY FIX: markdown бота прогоняется через sanitize — никакого сырого innerHTML */
+      if (who === 'bot') div.innerHTML = (window.LSASec ? LSASec.safeMarkdown(m.text) : String(m.text));
+      else div.textContent = m.text;
       body.appendChild(div);
     }
 
